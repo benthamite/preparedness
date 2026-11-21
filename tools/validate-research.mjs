@@ -342,6 +342,29 @@ function validate(doc) {
     for (const k of ['blockedSources', 'openQuestions']) if (!Array.isArray(doc[k])) err(k, 'must be an array');
   }
 
+  // One hazard's AI excess split into pace and level risk
+  // (research/BRIEF-AI-PACE-LEVEL.md).
+  function aiPaceLevel(doc) {
+    if (![...AI_HAZARDS, 'existential'].includes(doc.hazard)) err('hazard', `must be one of ${AI_HAZARDS.join(', ')}, existential`);
+    if (!isStr(doc.method)) err('method', 'must be a non-empty string');
+    for (const k of ['referenceLeadYears', 'safeLeadYears', 'steepness', 'defenceHalfTime']) Q(doc[k], k);
+    for (const k of ['levelShare', 'floor', 'onset', 'peak']) Q(doc[k], k, { max: 1 });
+    if (isObj(doc.onset) && isObj(doc.peak) && doc.peak.mid < doc.onset.mid) err('peak', 'mid is below onset mid');
+    if (doc.afterDependsOnLead !== null && !isStr(doc.afterDependsOnLead)) err('afterDependsOnLead', 'must be null or a non-empty string');
+    const leads = Array.isArray(doc.totalExposure) ? doc.totalExposure.map((x) => x && x.leadYears) : null;
+    if (JSON.stringify(leads) !== '[3,5,15,60]') err('totalExposure', 'leadYears must be exactly 3, 5, 15, 60, in order');
+    else doc.totalExposure.forEach((x, i) => { if (!isNum(x.relativeToReference) || x.relativeToReference < 0) err(`totalExposure[${i}].relativeToReference`, 'must be a number ≥ 0'); });
+    if (!Array.isArray(doc.drivers) || !doc.drivers.length) err('drivers', 'must be a non-empty array');
+    else doc.drivers.forEach((d, i) => {
+      const p = `drivers[${i}]`;
+      for (const k of ['actor', 'capability', 'defence']) if (!isStr(d && d[k])) err(`${p}.${k}`, 'must be a non-empty string');
+      for (const k of ['developYears', 'deployYears']) Q(d && d[k], `${p}.${k}`);
+    });
+    evidence(doc.evidence, 'evidence', false);
+    for (const k of ['blockedSources', 'openQuestions', 'briefFeedback']) if (!Array.isArray(doc[k])) err(k, 'must be an array');
+    strings(doc.briefFeedback, 'briefFeedback');
+  }
+
   // Country figures (research/BRIEF-COUNTRIES.md): every listed country, every
   // field of the family.
   function countries(d) {
@@ -389,7 +412,8 @@ function validate(doc) {
   else if (doc.kind === 'ai') ai(doc);
   else if (doc.kind === 'countries') countries(doc);
   else if (doc.kind === 'aiLeadTime') aiLeadTime(doc);
-  else err('kind', 'must be items, hazards, parameters, ai or countries');
+  else if (doc.kind === 'aiPaceLevel') aiPaceLevel(doc);
+  else err('kind', 'must be items, hazards, parameters, ai, countries, aiLeadTime or aiPaceLevel');
   strings(doc.blockedSources, 'blockedSources');
   strings(doc.openQuestions, 'openQuestions');
   return errors;
