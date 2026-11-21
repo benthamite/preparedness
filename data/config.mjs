@@ -120,8 +120,10 @@ export default {
     // The list is ranked on the average of every input, which is what
     // expected value means; the reader can ask for middle values instead.
     rankOn: 'mean',
-    // No year of full labour automation: AI is left out.
-    ai: { automationYear: null, horizonYears: 5 },
+    // No year of full labour automation: AI is left out. Concern runs from a
+    // careful sceptic (0) through the central view (0.5) to a highly
+    // concerned one (1).
+    ai: { automationYear: null, horizonYears: 5, concern: 0.5 },
   },
 
   parameters: {

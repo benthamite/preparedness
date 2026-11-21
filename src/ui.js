@@ -23,7 +23,9 @@ function migrate(old) {
   }
   // Settings from before the year of full automation replaced the AGI
   // timeline: AI is left out, and the planning horizon is kept.
-  if (old.ai && !('automationYear' in old.ai)) s.ai = { ...defaultSettings(DATA).ai, horizonYears: old.ai.horizonYears || AI_HORIZON };
+  if (old.ai && !('automationYear' in old.ai)) s.ai = { ...defaultSettings(DATA).ai, horizonYears: old.ai.horizonYears || AI_HORIZON, concern: typeof old.ai.concern === 'number' ? old.ai.concern : 0.5 };
+  // Settings from before the concern slider came back: the central view.
+  if (s.ai && typeof s.ai.concern !== 'number') s.ai = { ...s.ai, concern: 0.5 };
   for (const p of s.people || []) delete p.impactEndYear;
   return s;
 }
@@ -147,6 +149,7 @@ const HELP = {
   'tick-wildfire': 'Your home is near wildland that burns. Never ticked automatically, because ThinkHazard\'s rating measures fire weather, which is high even in Paris and London.',
   'tick-flood': 'Your home is in a river or coastal flood zone. Ticked only on a high rating; untick it if you live well above the flood plain.',
   'ai-year': 'Your best guess of the year by which AI systems, with robots where needed, can do essentially every job more cheaply than people. The sooner it comes, the less time the world has to prepare, and the more turbulent the years before it: cyberattacks, outages, financial crises, unrest, war and engineered pandemics. It also ends the value of impartial members\' work. Leave it empty to leave AI out and assume today\'s rates continue.',
+  'ai-concern': 'How much AI raises each risk, whenever automation comes. Left is a careful sceptic\'s view, the middle the central view, right a highly concerned view; the year sets when the risk rises and how sharply. It also sets the chance of an existential catastrophe. Used only when a year is given.',
   'ai-horizon': 'How many years ahead you are preparing for. The AI-driven rates are averaged over this period.',
   rankOn: 'Averages weigh rare catastrophes fully, which is what expected value means; middle values use the median of each uncertain input and so favour items that pay in ordinary years.',
   outlook: 'The probabilities of risks other than those driven by AI: base rates and public forecasts, or the view of a well-informed pessimist. A year of full labour automation replaces this for the hazards AI drives.',
@@ -318,6 +321,7 @@ function controls() {
   const aiPanel = !AI ? '' : `
     <div class="panel"><h3>Artificial intelligence</h3>
       <div class="field"><label for="ai-year">Year of full labour automation</label><input type="number" id="ai-year" min="${CURRENT_YEAR + 1}" max="2200" step="1" placeholder="none" value="${ai.automationYear > 0 ? ai.automationYear : ''}"></div>
+      <div class="field"><label for="ai-concern">How concerned you are</label><span class="range"><span class="meta">sceptic</span><input type="range" id="ai-concern" min="0" max="100" step="5" value="${Math.round(100 * (typeof ai.concern === 'number' ? ai.concern : 0.5))}"${ai.automationYear > 0 ? '' : ' disabled'}><span class="meta">very</span></span></div>
       ${numf('ai-horizon', 'Years you are planning for', ai.horizonYears || AI.horizonYears, 1, 30)}
       <div class="meta" id="ai-note"></div>
     </div>`;
@@ -405,6 +409,7 @@ function readControls() {
     s.ai = {
       automationYear: year > 0 ? Math.max(CURRENT_YEAR + 1, year) : null,
       horizonYears: Math.max(1, Math.min(30, Math.round(num0($('ai-horizon').value) || AI_HORIZON))),
+      concern: Number($('ai-concern').value) / 100,
     };
   }
 }
@@ -546,7 +551,7 @@ function listText() {
   let cutoff = r.entries.findIndex((e) => !(e.ratio > 1));
   if (cutoff < 0) cutoff = r.entries.length;
   const ticks = TICKS.filter(([k]) => s.ticks && s.ticks[k]).map(([, label]) => label.toLowerCase()).join(', ');
-  const timeline = !AI || !s.ai || !(s.ai.automationYear > 0) ? 'left out' : `full labour automation in ${s.ai.automationYear}; planning for ${s.ai.horizonYears || AI_HORIZON} years`;
+  const timeline = !AI || !s.ai || !(s.ai.automationYear > 0) ? 'left out' : `full labour automation in ${s.ai.automationYear}; concern ${Math.round(100 * (typeof s.ai.concern === 'number' ? s.ai.concern : 0.5))} of 100 (0 sceptic, 50 central, 100 very concerned); planning for ${s.ai.horizonYears || AI_HORIZON} years`;
   const rows = listRows(r, [cutoff]);
   const above = rows.filter((row) => row.side === 0).length;
   const several = s.people.length > 1;
@@ -624,6 +629,7 @@ function render() {
     : 'Nothing on the list pays for itself at these settings.';
   if (AI) {
     const on = settings.ai && settings.ai.automationYear > 0;
+    $('ai-concern').disabled = !on;
     $('ai-note').textContent = !on ? 'The probabilities below are base rates, with AI left out.'
       : `The probabilities below now reflect full automation in ${settings.ai.automationYear}.${r.survival < 0.995 ? ` Every value is scaled by ${num(r.survival, 2)}: the chance, over your horizon, that no existential catastrophe has made preparation moot.` : ''}`;
   }
@@ -735,7 +741,7 @@ $('controls').addEventListener('change', (ev) => {
     changed();
     return;
   }
-  if (['outlook', 'ai-year', 'ai-horizon'].includes(t.id)) {
+  if (['outlook', 'ai-year', 'ai-concern', 'ai-horizon'].includes(t.id)) {
     settings.probabilities = {};
   }
   // A member's age or standard changes which fields they have.
@@ -746,7 +752,8 @@ $('controls').addEventListener('change', (ev) => {
   changed();
 });
 $('controls').addEventListener('input', (ev) => {
-  if (ev.target.id === 'city') cityList(ev.target.value);
+  if (ev.target.id === 'ai-concern') changed();
+  else if (ev.target.id === 'city') cityList(ev.target.value);
 });
 
 // The city box: suggestions as the reader types, chosen with a click or the

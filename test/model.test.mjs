@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { rank, robustness, cumulative, windowDays, drawTriple, meanTriple, resolveModel, normInv, STRATA, leadFactor, valuePeople, annuity, defaultSettings } from '../src/model.mjs';
+import { rank, robustness, cumulative, windowDays, drawTriple, meanTriple, resolveModel, normInv, STRATA, leadFactor, atConcern, valuePeople, annuity, defaultSettings } from '../src/model.mjs';
 
 const flat = (v) => ({ lo: v, mid: v, hi: v });
 const fixed = (days) => ({ p50: days, p90: days, p99: days });
@@ -397,6 +397,39 @@ test('the year of full automation shifts hazard probabilities, more the sooner i
   near(run1({ automationYear: 2031 }).survival, 1 - (0.28125 / 1.28125) * 0.55, 1e-6);
   // A probability the reader sets by hand overrides all of it.
   near(run(d, { ai: { automationYear: 2031 }, probabilities: { storm: 0.07 } }).hazards[0].p, 0.07);
+});
+
+test('concern picks between the sceptic, central and concerned views of AI', () => {
+  // On a log scale between positive figures, straight at the ends.
+  const t = { lo: 0.001, mid: 0.01, hi: 0.1 };
+  near(atConcern(t, 0), 0.001);
+  near(atConcern(t, 0.25), 0.001 * Math.sqrt(10));
+  near(atConcern(t, 0.5), 0.01);
+  near(atConcern(t, 1), 0.1);
+  near(atConcern(0.3, 0.9), 0.3);
+  const d = fixture();
+  const leads = [1, 3, 5, 8, 12, 20, 30];
+  const f = [2, 1.5, 1, 0.8, 0.6, 0.5, 0.5];
+  d.ai = {
+    startYear: 2027, transitionYears: 5, horizonYears: 5, pExistential: { lo: 0.01, mid: 0.2, hi: 0.8 },
+    hazards: { storm: { all: { now: { lo: 0.15, mid: 0.2, hi: 0.3 }, transition: { lo: 0.2, mid: 0.4, hi: 0.9 }, after: 0.05 } } },
+    leadTime: { turbulentYears: 5, runUpYears: 2, leads, existential: f, hazards: { storm: { factors: f } }, afterShare: { leads: [1, 3, 5], values: [0.4, 0.15, 0] } },
+  };
+  const at = (concern, extra = {}) => run(d, { ai: { automationYear: 2031, concern }, ...extra });
+  // The central view gives the figures of the test above, even when the
+  // list is ranked on averages: concern, not averaging, picks the view.
+  near(at(0.5).hazards[0].p, 0.288747, 1e-6);
+  near(at(0.5, { rankOn: 'mean' }).hazards[0].p, 0.288747, 1e-6);
+  near(at(0.5).survival, 1 - (0.28125 / 1.28125) * 0.55, 1e-6);
+  // Settings without a concern get the central view.
+  near(run(d, { ai: { automationYear: 2031 } }).hazards[0].p, 0.288747, 1e-6);
+  // More concern, more risk and less survival.
+  assert.ok(at(0).hazards[0].p < at(0.5).hazards[0].p && at(0.5).hazards[0].p < at(1).hazards[0].p);
+  assert.ok(at(0).survival > at(0.5).survival && at(0.5).survival > at(1).survival);
+  // Sampling leaves the views alone: no spread from them.
+  const r = at(0.5);
+  const u = robustness(d, { ...d.defaults, ai: { automationYear: 2031, concern: 0.5 } }, r.entries, { samples: 10 });
+  near(u[0].p05, u[0].p95);
 });
 
 test('robustness: no uncertainty gives no spread; uncertainty gives some', () => {

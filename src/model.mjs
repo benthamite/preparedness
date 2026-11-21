@@ -63,9 +63,12 @@ export function resolveModel(data, draw, mean = false) {
       if (k === 'steps' && Array.isArray(v)) {
         const z = draw ? draw() : 0;
         out[k] = v.map((s) => walk(s, z));
-      } else if (k === 'ai' && shared === undefined) {
-        // One draw for every AI figure (section 9 of MODEL.md).
-        out[k] = walk(v, draw ? draw() : 0);
+      } else if (k === 'ai' && shared === undefined && v) {
+        // The AI rates and the existential chance stay as sceptic, central
+        // and concerned views, for the reader's concern to choose between;
+        // every other AI figure shares one draw (section 9 of MODEL.md).
+        const { hazards, pExistential, ...rest } = v;
+        out[k] = { ...walk(rest, draw ? draw() : 0), hazards, pExistential };
       } else out[k] = walk(v, shared);
     }
     return out;
@@ -347,6 +350,20 @@ function crf(r, years) {
 
 const aiOn = (ai, settings) => !!(ai && settings.ai && settings.ai.automationYear > 0);
 
+// The point between a careful sceptic's view (c = 0), the central view (0.5)
+// and a highly concerned one (1). Between two positive figures it moves on a
+// log scale, so halfway between 0.1% and 1% is about 0.3%.
+export function atConcern(t, c) {
+  if (typeof t === 'number' || t === undefined || t === null) return t;
+  const k = Math.max(0, Math.min(1, c));
+  const mix = (a, b, w) => (a > 0 && b > 0 ? a * Math.pow(b / a, w) : a + (b - a) * w);
+  return k <= 0.5 ? mix(t.lo, t.mid, 2 * k) : mix(t.mid, t.hi, 2 * k - 1);
+}
+const concernOf = (settings) => {
+  const c = settings.ai && settings.ai.concern;
+  return typeof c === 'number' && c >= 0 && c <= 1 ? c : 0.5;
+};
+
 // A lead-time factor at lead time L, from values at the lead times `leads`:
 // straight lines between them, flat beyond the ends. Without research, 1.
 export function leadFactor(leads, values, L) {
@@ -409,7 +426,8 @@ export function aiShift(ai, settings, hazardId, loc) {
   // `after` back towards `transition`, a share that fades to nothing over as
   // many years as the turbulence lasted.
   const share = afterShareAt(ai, tm.L);
-  const { now, transition: during, after } = r;
+  const c = concernOf(settings);
+  const [now, during, after] = [r.now, r.transition, r.after].map((x) => atConcern(x, c));
   const peak = Math.max(0, Math.min(1, now + (during - now) * f));
   const rate = (y) => {
     const x = excessShare(y, tm);
@@ -431,7 +449,7 @@ export function aiSurvival(ai, settings) {
   const tm = aiTiming(ai, settings);
   const ex = ai.leadTime && ai.leadTime.existential;
   // The factor acts on the odds, so that it cannot push a probability past 1.
-  const p0 = Math.min(ai.pExistential, 1 - 1e-9);
+  const p0 = Math.min(atConcern(ai.pExistential, concernOf(settings)), 1 - 1e-9);
   const odds = p0 / (1 - p0) * leadFactor(ai.leadTime && ai.leadTime.leads, ex, tm.L);
   const pX = odds / (1 + odds);
   const from = Math.max(ai.startYear, tm.A - tm.T);
