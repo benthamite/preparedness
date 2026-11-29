@@ -183,15 +183,17 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
 
 <section class="stop" data-title="9. Existential risk">
   <h2>9. Existential catastrophe</h2>
-  <p class="q">Question: when does the chance of a catastrophe that makes preparation worthless fall?</p>
+  <p class="q">Question: over which years should the chance of an existential catastrophe be spread?</p>
+  <p>The model has one figure for the total chance that such a catastrophe ever happens. It depends on the year and view chosen above, and it is not in question at this stop. The question is in which years that chance sits.</p>
+  <p>This matters because an item is worth something only while no such catastrophe has happened. The list plans for the next five years. So what counts is how much of the total chance lands inside those five years, and how early.</p>
   <div class="opts" id="o_ex">
-    <label><input type="radio" name="ex" value="new"> From one year before automation to three years after (recommended)</label>
-    <label><input type="radio" name="ex" value="old"> Spread evenly over the 3.5 years before automation (today)</label>
+    <label><input type="radio" name="ex" value="new"> From one year before automation to three years after, most of it just after (recommended)</label>
+    <label><input type="radio" name="ex" value="old"> Evenly over the 3.5 years before automation, none after (today's engine)</label>
   </div>
-  <p>The total chance already falls with a later year, on the odds scale; that stays, re-anchored on published figures. What changes is the timing. In the AI Futures Project's account, control is lost around superintelligence and the deaths come after people have become obsolete.</p>
   <div class="chart" id="c9"></div>
   <div class="read" id="r9"></div>
-  <div class="look"><b>What to look for.</b> Every item's value is multiplied by the chance that no such catastrophe has happened yet, averaged over the horizon. Moving the timing later raises that factor for near years, so preparation is worth more for short timelines than the engine says today.</div>
+  <p>Why later: in the AI Futures Project's account, people lose control around superintelligence, but the deaths come after people have stopped being needed for any work. That is at or after full automation, not in the years before it.</p>
+  <div class="look"><b>What to look for.</b> Move the year. For near years, today's engine puts most of the chance inside the next five years, so it marks every item down heavily. The proposal puts most of it later, so preparing is worth more for readers who expect automation soon. In both options the yearly chance is zero outside the period named.</div>
   <div class="decs" data-ids="13"></div>
 </section>
 
@@ -246,7 +248,7 @@ const DEC = {
   10: ['Fraud and unrest', 'Use the common form: fraud with all capability arriving only at automation and a large share never answered; unrest with a long catch-up time.'],
   11: ['After automation', 'A gradual pull from wherever the curve stands to the existing post-automation rate, half complete after one catch-up time. No drop, no corner.'],
   12: ['A worse world after a rush', 'Not built in.'],
-  13: ['Existential risk', 'A total that falls with the lead (anchored on Lifland\'s figures), spread from one year before automation to three years after.'],
+  13: ['Existential risk', 'Keep one total chance, lower for later years (anchored on Lifland\'s figures). Spread it from one year before automation to three years after, most of it just after.'],
   14: ['The year as a median', 'Spread it: 10th percentile at 0.4 of the lead, 90th at 3 times. One date shared by all hazards; survival computed inside each date. A switch for an exact year.'],
   15: ['Uncertainty in the shape figures', 'The headline uses each figure\'s average; the sampled pass draws them.'],
   16: ['Concern slider', 'Moves only the size of the risk, never the shape.'],
@@ -361,8 +363,9 @@ const leadOf = (yr) => yr + 0.5 - S;
 function pExist(L) { const p0 = Math.min(val(D.pX), 0.999999), o = p0 / (1 - p0) * leadFactor(D.leads, D.exF, L); return o / (1 + o); }
 function exCdf(kind, L) {
   if (kind === 'old') { const from = Math.max(0, L - D.T); return (u) => L > from ? clamp((u - from) / (L - from), 0, 1) : 1; }
-  const a = L - 1, m = L + 0.25, b = L + 3;
-  const C = (u) => u <= a ? 0 : u >= b ? 1 : u <= m ? (u - a) * (u - a) / ((b - a) * (m - a)) : 1 - (b - u) * (b - u) / ((b - a) * (b - m));
+  // A smooth hump over the four years, highest about half a year after automation.
+  const a = L - 1, b = L + 3;
+  const C = (u) => { const x = clamp((u - a) / (b - a), 0, 1), y = 1 - x; return 20 * x ** 3 * y ** 3 + 15 * x ** 4 * y ** 2 + 6 * x ** 5 * y + x ** 6; };
   const c0 = C(0);
   return (u) => (C(Math.max(u, 0)) - c0) / (1 - c0);
 }
@@ -471,10 +474,11 @@ function render() {
   shiftChart('c8b', [{ name: 'Proposal, exact year', color: col.s3, dash: '5 4', f: up(byYear(sExact)) }, { name: 'Proposal, with the spread chosen', color: col.s1, width: 3, f: up(byYear(sSpread)) }, { name: "Today's engine", color: col.s2, f: up(byYear(sToday)) }]);
 
   const pX = pExist(L), Fo = exCdf('old', L), Fn = exCdf('new', L);
-  chart('c9', { title: 'Chance that an existential catastrophe has happened by each date', x0: S, x1: Math.max(2036, st.yr + 5), band, vlines: vA, ymax: niceMax(pX * 1.05),
-    series: [{ name: 'One year before to three years after', color: col.s1, width: st.ex === 'new' ? 3 : 1.75, f: (x) => pX * Fn(x - S) }, { name: "Today's engine: the 3.5 years before", color: col.s2, width: st.ex === 'old' ? 3 : 1.75, f: (x) => pX * Fo(x - S) }] });
+  const perYear = (F) => (x) => pX * (F(x - S + 0.04) - F(x - S - 0.04)) / 0.08;
+  chart('c9', { title: 'Chance of an existential catastrophe in each year', x0: S, x1: Math.max(2036, st.yr + 5), band, vlines: vA,
+    series: [{ name: 'Proposal', color: col.s1, width: st.ex === 'new' ? 3 : 1.75, f: perYear(Fn) }, { name: "Today's engine", color: col.s2, width: st.ex === 'old' ? 3 : 1.75, f: perYear(Fo) }] });
   const surv = (F) => { let s = 0; for (let i = 0; i < 60; i++) s += 1 - pX * F((i + 0.5) / 12); return s / 60; };
-  reads('r9', [[pct(pX, 0), 'total chance at this year and view'], [pct(surv(Fo), 0), "value kept over 2027–31, today's timing"], [pct(surv(Fn), 0), 'value kept over 2027–31, new timing']]);
+  reads('r9', [[pct(pX, 0), 'total chance, at this year and view'], [pct(pX * Fo(5), 0) + ' / ' + pct(pX * Fn(5), 0), "of which inside the next five years: today's engine / proposal"], [pct(surv(Fo), 0) + ' / ' + pct(surv(Fn), 0), "share of an item's value that remains: today's engine / proposal"]]);
 
   shiftChart('c10', [{ name: 'Proposal', color: col.s1, width: 3, f: up(byYear(sSpread)) }, { name: "Today's engine", color: col.s2, f: up(byYear(sToday)) }]);
   document.getElementById('t10').innerHTML = `<tr><th>Hazard</th><th>Today's rate</th><th>Today's engine</th><th>Proposal</th></tr>` + Object.keys(NAMES).map((h) => {
