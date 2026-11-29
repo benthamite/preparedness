@@ -36,7 +36,7 @@ export const PROFILES = {
   'Buenos Aires apartment, two adults, full automation in 2035': { ...ba, ai },
 };
 
-function settingsOf(patch) {
+export function settingsOf(data, patch) {
   const s = defaultSettings(data);
   for (const [k, v] of Object.entries(patch)) s[k] = v !== null && typeof v === 'object' && !Array.isArray(v) ? { ...(s[k] || {}), ...v } : v;
   return s;
@@ -47,7 +47,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const [name, patch] of Object.entries(PROFILES)) {
     if (filter && !name.toLowerCase().includes(filter.toLowerCase())) continue;
     const t0 = performance.now();
-    const r = rank(data, settingsOf(patch));
+    const r = rank(data, settingsOf(data, patch));
     const above = r.entries.findIndex((e) => !(e.ratio > 1));
     const picked = r.entries.slice(0, above < 0 ? r.entries.length : above);
     const up = picked.length ? picked[picked.length - 1].cumulativeUpfrontUsd : 0;
