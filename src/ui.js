@@ -698,15 +698,15 @@ function fit() {
 
 // The engine runs on its own thread (src/worker.js), so the page answers
 // while the list is worked out, and shows its top as soon as it is known.
-// ENGINE_SRC is the engine and the thread's script, put in the page by
-// tools/build-page.mjs.
-const engineUrl = URL.createObjectURL(new Blob(['const DATA = ', JSON.stringify(DATA), ';\n', ENGINE_SRC], { type: 'text/javascript' }));
+// WORKER_URL, the file holding the engine and the thread's script, is put in
+// the page by tools/build-page.mjs.
 let engine = null;
 let ranking = false; // the engine is busy ranking, and would only see a new job once done
 let partial = null;
 let frame = 0;
 function startEngine() {
-  engine = new Worker(engineUrl);
+  engine = new Worker(WORKER_URL);
+  engine.postMessage({ data: DATA });
   engine.onmessage = (ev) => {
     const m = ev.data;
     if (m.job !== job) return;

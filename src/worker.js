@@ -1,5 +1,7 @@
-// The engine's thread. tools/build-page.mjs puts the engine and DATA in front
-// of this. The page sends {job, settings}; this thread answers with
+// The engine's thread. tools/build-page.mjs puts the engine in front of this
+// and writes both to a file beside the page (a worker made from a blob: URL
+// would be refused by the site's Content-Security-Policy header). The page
+// first sends {data}, then {job, settings}; this thread answers with
 //   {type: 'entry', job, head, entries}  new entries, in order, as taken;
 //   {type: 'done', job, result}          the whole ranking;
 //   {type: 'sure', job, sure}            how sure each entry is.
@@ -9,8 +11,10 @@
 
 const SLICE = 2, SAMPLES = 40;
 let current = 0;
+let DATA = null;
 
 onmessage = (ev) => {
+  if (ev.data.data) { DATA = ev.data.data; return; }
   const { job, settings } = ev.data;
   current = job;
   let batch = [];

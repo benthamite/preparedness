@@ -1,10 +1,12 @@
 #!/usr/bin/env node
-// Build the self-contained page: engine, data, interface and styles in one
-// HTML file, which the note embeds in an iframe.
+// Build the page: engine, data, interface and styles in one HTML file, which
+// the note embeds in an iframe, and beside it FILE.worker.js, the engine's
+// thread. Both must be served from the same place.
 // Usage: node tools/build-page.mjs [--data FILE] [--out FILE]
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, basename } from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -38,9 +40,13 @@ if (existsSync(cityFile) && data.places) {
 }
 const engine = readFileSync(join(root, 'src', 'model.mjs'), 'utf8').replace(/^export /gm, '');
 const ui = readFileSync(join(root, 'src', 'ui.js'), 'utf8');
-// The engine's thread runs the engine and src/worker.js; the page makes it
-// from this text (and DATA) when it starts.
+// The engine's thread runs the engine and src/worker.js, from a file beside
+// the page; the site's Content-Security-Policy header refuses a worker made
+// from a blob: URL. The file's address carries a hash of its contents, so a
+// browser never pairs a new page with an old cached copy.
 const workerSrc = engine + '\n' + readFileSync(join(root, 'src', 'worker.js'), 'utf8');
+const workerFile = outFile.replace(/\.html$/, '') + '.worker.js';
+const workerUrl = `${basename(workerFile)}?v=${createHash('sha256').update(workerSrc).digest('hex').slice(0, 12)}`;
 const css = readFileSync(join(root, 'src', 'ui.css'), 'utf8');
 // "</script" inside the data would end the script element early.
 const json = JSON.stringify(data).replace(/<\/(script)/gi, '<\\/$1');
@@ -64,7 +70,7 @@ ${css}</style>
 <div class="table-wrap" id="output"></div>
 <script type="module">
 const DATA = ${json};
-const ENGINE_SRC = ${JSON.stringify(workerSrc).replace(/<\/(script)/gi, '<\\/$1')};
+const WORKER_URL = ${JSON.stringify(workerUrl)};
 ${engine}
 ${ui}
 </script>
@@ -73,4 +79,5 @@ ${ui}
 `;
 mkdirSync(dirname(outFile), { recursive: true });
 writeFileSync(outFile, html);
-console.log(`${outFile}: ${(html.length / 1024).toFixed(0)} kB`);
+writeFileSync(workerFile, workerSrc);
+console.log(`${outFile}: ${(html.length / 1024).toFixed(0)} kB; ${basename(workerFile)}: ${(workerSrc.length / 1024).toFixed(0)} kB`);

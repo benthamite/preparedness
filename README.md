@@ -29,7 +29,8 @@ actions by cost-effectiveness, for a household and risk outlook the reader sets.
 - `data/model.json`: the built parameters the engine reads. Do not edit; run
   `node tools/build-data.mjs`.
 - `src/model.mjs`: the engine. It runs in the browser and under Node.
-- `src/ui.js`, `src/ui.css`: the page.
+- `src/ui.js`, `src/ui.css`: the page; `src/worker.js`: the thread it runs
+  the engine on.
 - `test/`: `node --test`.
 
 ## Commands
@@ -40,13 +41,15 @@ node --test                          # engine tests
 node tools/rank.mjs --top 30         # the list for the default household
 node tools/rank.mjs --robust 60 '{"location":"buenosAires"}'
 node tools/profiles.mjs 12           # thirteen test households side by side
-node tools/build-page.mjs            # -> dist/preparedness-list.html
+node tools/build-page.mjs            # -> dist/preparedness-list.html and .worker.js
+node tools/snapshot.mjs save|check   # guard a change meant to leave results alone
 node tools/validate-research.mjs research/step3/*.json research/ai/*.json research/countries/*.json research/impartial/*.json
 node tools/build-cities.mjs          # cities.json; downloads 2 GB on a first run
 ```
 
 To put the page on the site, build it into the site's static files, where the
-note's iframe expects it:
+note's iframe expects it. This writes `preparedness-list.worker.js` beside it;
+both files must be deployed.
 
 ```
 node tools/build-page.mjs --out ../stafforini.com/static/images/preparedness-list.html
