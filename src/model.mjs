@@ -1522,7 +1522,10 @@ function ratioOf(value, annual) {
 // The list. It is ranked on the middle value of every input, or, with
 // settings.rankOn = 'mean', on the average of every input, which is closer to
 // what "expected value" means and gives more weight to rare catastrophes.
-export function rank(data, settings) {
+// With `onEntry`, each entry is passed on as soon as it is taken, with the
+// parts of the result known before the first (`head`), so a page can show
+// the top of the list while the rest is worked out.
+export function rank(data, settings, { onEntry = null } = {}) {
   const m = resolveModel(data, null, settings.rankOn === 'mean');
   const W = buildWorld(m, settings);
   W.refresh(W.newLevel());
@@ -1530,6 +1533,15 @@ export function rank(data, settings) {
   const level = ownedLevels(W, settings);
   W.refresh(level);
   const start = W.total(level);
+  const head = {
+    micromortValueUsd: W.v,
+    timeValueUsdPerHour: W.timeValue,
+    survival: W.survival,
+    harm: { unprepared: baseline, start },
+    hazards: W.hazards.map((hz) => ({ id: hz.id, p: hz.p })),
+    people: W.people.map((p) => ({ key: p.key, label: p.label, age: p.age, impartial: p.impartial, micromortValueUsd: p.v, hourValueUsd: p.hv, workDayUsd: p.dv, impactEndYear: p.impartial ? p.impactEndYear : null })),
+    events: W.E,
+  };
   const entries = [];
   let cumUpfront = 0, cumAnnual = 0;
   // A candidate's value is kept from one round to the next unless the entry
@@ -1597,16 +1609,17 @@ export function rank(data, settings) {
       byHazard, breakEven,
       cumulativeUpfrontUsd: cumUpfront, cumulativeAnnualUsd: cumAnnual,
     });
+    if (onEntry) onEntry(entries[entries.length - 1], head);
   }
   return {
     entries,
-    micromortValueUsd: W.v,
-    timeValueUsdPerHour: W.timeValue,
-    survival: W.survival,
-    harm: { unprepared: baseline, start, end: W.total(level) },
-    hazards: W.hazards.map((hz) => ({ id: hz.id, p: hz.p })),
-    people: W.people.map((p) => ({ key: p.key, label: p.label, age: p.age, impartial: p.impartial, micromortValueUsd: p.v, hourValueUsd: p.hv, workDayUsd: p.dv, impactEndYear: p.impartial ? p.impactEndYear : null })),
-    events: W.E,
+    micromortValueUsd: head.micromortValueUsd,
+    timeValueUsdPerHour: head.timeValueUsdPerHour,
+    survival: head.survival,
+    harm: { ...head.harm, end: W.total(level) },
+    hazards: head.hazards,
+    people: head.people,
+    events: head.events,
   };
 }
 

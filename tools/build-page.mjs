@@ -38,6 +38,9 @@ if (existsSync(cityFile) && data.places) {
 }
 const engine = readFileSync(join(root, 'src', 'model.mjs'), 'utf8').replace(/^export /gm, '');
 const ui = readFileSync(join(root, 'src', 'ui.js'), 'utf8');
+// The engine's thread runs the engine and src/worker.js; the page makes it
+// from this text (and DATA) when it starts.
+const workerSrc = engine + '\n' + readFileSync(join(root, 'src', 'worker.js'), 'utf8');
 const css = readFileSync(join(root, 'src', 'ui.css'), 'utf8');
 // "</script" inside the data would end the script element early.
 const json = JSON.stringify(data).replace(/<\/(script)/gi, '<\\/$1');
@@ -61,6 +64,7 @@ ${css}</style>
 <div class="table-wrap" id="output"></div>
 <script type="module">
 const DATA = ${json};
+const ENGINE_SRC = ${JSON.stringify(workerSrc).replace(/<\/(script)/gi, '<\\/$1')};
 ${engine}
 ${ui}
 </script>

@@ -624,8 +624,10 @@ function render() {
   const upfront = picked.length ? picked[picked.length - 1].cumulativeUpfrontUsd : 0;
   const annual = picked.length ? picked[picked.length - 1].cumulativeAnnualUsd : 0;
 
-  $('summary').innerHTML = picked.length
-    ? `The <b>${nAbove} entries above the line</b> cost <b>${whole(upfront)} upfront</b>, or ${whole(annual)} a year with upkeep and your time. Each year they avert, in expectation, <b>${whole(averted$)} of hardship and loss and ${num(avertedM, avertedM >= 10 ? 0 : 1)} micromorts</b>: worth ${whole(picked.reduce((s, e) => s + e.valueUsd, 0))} in all, with deaths valued as shown for each member.`
+  $('summary').innerHTML = r.partial
+    ? `Working… the first ${r.entries.length} entries are ranked.`
+    : picked.length
+    ?`The <b>${nAbove} entries above the line</b> cost <b>${whole(upfront)} upfront</b>, or ${whole(annual)} a year with upkeep and your time. Each year they avert, in expectation, <b>${whole(averted$)} of hardship and loss and ${num(avertedM, avertedM >= 10 ? 0 : 1)} micromorts</b>: worth ${whole(picked.reduce((s, e) => s + e.valueUsd, 0))} in all, with deaths valued as shown for each member.`
     : 'Nothing on the list pays for itself at these settings.';
   if (AI) {
     const on = settings.ai && settings.ai.automationYear > 0;
@@ -694,32 +696,59 @@ function fit() {
 
 // ---- computing ----
 
-function compute() {
-  const mine = ++job;
-  result = rank(DATA, settings);
-  sure = null;
+// The engine runs on its own thread (src/worker.js), so the page answers
+// while the list is worked out, and shows its top as soon as it is known.
+// ENGINE_SRC is the engine and the thread's script, put in the page by
+// tools/build-page.mjs.
+const engineUrl = URL.createObjectURL(new Blob(['const DATA = ', JSON.stringify(DATA), ';\n', ENGINE_SRC], { type: 'text/javascript' }));
+let engine = null;
+let ranking = false; // the engine is busy ranking, and would only see a new job once done
+let partial = null;
+let frame = 0;
+function startEngine() {
+  engine = new Worker(engineUrl);
+  engine.onmessage = (ev) => {
+    const m = ev.data;
+    if (m.job !== job) return;
+    if (m.type === 'entry') {
+      const first = !partial;
+      partial = partial || [];
+      partial.push(...m.entries);
+      result = { ...m.head, entries: partial, partial: true };
+      if (first) { sure = null; heads(); }
+      if (!frame) frame = requestAnimationFrame(() => { frame = 0; if (result && result.partial) render(); });
+    } else if (m.type === 'done') {
+      ranking = false;
+      result = m.result;
+      if (!partial) { sure = null; heads(); }
+      render();
+      save();
+    } else if (m.type === 'sure') {
+      sure = m.sure;
+      render();
+    }
+  };
+  engine.onerror = (ev) => {
+    ranking = false;
+    $('summary').textContent = `The model failed: ${ev.message || 'unknown error'}. Reload the page to try again.`;
+  };
+}
+// The parts of the page that need only what is known before the first entry.
+function heads() {
   // Empty value fields show the figure the model is using.
   $('p-micromort').placeholder = Number(result.micromortValueUsd.toPrecision(3));
   hazardInputs();
   memberValues();
-  render();
-  save();
-  // The uncertainty pass runs in slices so the page stays responsive.
-  const N = 40, SLICE = 2;
-  const order = result.entries;
-  const all = order.map(() => []);
-  let done = 0;
-  const step = () => {
-    if (mine !== job) return;
-    const part = robustness(DATA, settings, order, { samples: SLICE, seed: 1 + done, raw: true });
-    part.forEach((list, i) => all[i].push(...list));
-    done += SLICE;
-    if (done >= N) {
-      sure = all.map((list) => ({ pAbove1: list.filter((x) => x > 1).length / list.length }));
-      render();
-    } else setTimeout(step, 0);
-  };
-  setTimeout(step, 50);
+}
+
+function compute() {
+  const mine = ++job;
+  // A ranking under way cannot be interrupted: its thread is replaced.
+  if (ranking) { engine.terminate(); engine = null; }
+  if (!engine) startEngine();
+  ranking = true;
+  partial = null;
+  engine.postMessage({ job: mine, settings });
 }
 
 function changed() {
