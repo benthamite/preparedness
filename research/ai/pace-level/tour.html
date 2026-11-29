@@ -41,7 +41,7 @@ ul { margin: 6px 0; padding-left: 20px; max-width: 74ch; }
 .warn { color: var(--warn); font-size: 14px; }
 .opts { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0; font-size: 14.5px; }
 .opts label { display: flex; gap: 5px; align-items: center; }
-.sl { display: grid; grid-template-columns: 190px 180px 70px; gap: 8px; align-items: center; font-size: 14px; margin: 4px 0; }
+.sl { display: grid; grid-template-columns: 210px 180px 140px; gap: 8px; align-items: center; font-size: 14px; margin: 4px 0; }
 .chart { margin: 14px 0 4px; }
 .chart h4 { font-size: 14px; margin: 0 0 2px; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--text2); margin: 2px 0; }
@@ -165,19 +165,24 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <div class="decs" data-ids="21,16,15"></div>
 </section>
 
-<section class="stop" data-title="8. The year as a median">
-  <h2>8. One year, or a spread around it</h2>
-  <p class="q">Question: is the reader's year exact, or the middle of a range?</p>
+<section class="stop" data-title="8. When automation arrives">
+  <h2>8. When automation arrives: the reader's own curve</h2>
+  <p class="q">Question: is the reader's year exact, or the middle of a range the reader can shape?</p>
+  <p>You asked for a curve the reader can shape, as on Metaculus. The reader gives three dates: the middle one (the year in the header), a date by which they give automation a 10% chance, and one by which they give it 90%. The page draws the smooth curve through them. The buttons are ready-made ranges; moving either slider makes the curve your own.</p>
   <div class="opts" id="o_spread">
     <label><input type="radio" name="spread" value="exact"> Exact year</label>
-    <label><input type="radio" name="spread" value="x2"> Half to double the lead</label>
-    <label><input type="radio" name="spread" value="aif"> 0.4 to 3 times the lead (recommended)</label>
-    <label><input type="radio" name="spread" value="wide"> A quarter to 8 times the lead</label>
+    <label><input type="radio" name="spread" value="x2"> Half to double the time left</label>
+    <label><input type="radio" name="spread" value="aif"> 0.4 to 3 times the time left (recommended default)</label>
+    <label><input type="radio" name="spread" value="wide"> A quarter to 8 times the time left</label>
+    <label><input type="radio" name="spread" value="custom"> My own curve</label>
   </div>
-  <p>The curve bends sharply around the automation year, so the curve at the middle year is not the average curve. The proposal runs ten possible dates around the reader's year and averages them. Each range above gives the 10th and 90th percentile of the time left.</p>
+  <div class="sl"><span>10% chance by</span><input type="range" id="q10" min="2027.5" max="2060" step="0.5"><b id="q10_v"></b></div>
+  <div class="sl"><span>90% chance by</span><input type="range" id="q90" min="2028" max="2100" step="0.5"><b id="q90_v"></b></div>
+  <div class="chart" id="c8c"></div>
+  <p>Why it matters: the risk curve bends sharply around the automation date, so the curve at the middle date is not the average curve. The model runs ten dates drawn evenly from the reader's curve and averages them.</p>
   <div class="chart" id="c8a"></div>
   <div class="chart" id="c8b"></div>
-  <div class="look"><b>What to look for.</b> In the second chart the exact-year line swings hard with the year entered. The spread line is flatter: a reader who says 2040 still gets some chance that automation falls inside the next five years.</div>
+  <div class="look"><b>What to look for.</b> Widen the curve and the average risk line flattens. In the last chart the exact-year line swings hard with the year entered; with a wide curve, a reader who says 2040 still gets some chance that automation comes inside the next five years.</div>
   <div class="decs" data-ids="14,19"></div>
 </section>
 
@@ -189,7 +194,13 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <div class="opts" id="o_ex">
     <label><input type="radio" name="ex" value="new"> From one year before automation to three years after, most of it just after (recommended)</label>
     <label><input type="radio" name="ex" value="old"> Evenly over the 3.5 years before automation, none after (today's engine)</label>
+    <label><input type="radio" name="ex" value="custom"> My own curve</label>
   </div>
+  <p>The reader can also shape this curve. They give the total chance and three dates: when a tenth, half and nine tenths of that chance has passed. Moving any slider makes the curve your own. It then replaces the model's figure, whatever the view chosen in the header.</p>
+  <div class="sl"><span>Total chance</span><input type="range" id="x_tot" min="0" max="0.95" step="0.01"><b id="x_tot_v"></b></div>
+  <div class="sl"><span>A tenth of it by</span><input type="range" id="x_10" min="2027" max="2070" step="0.5"><b id="x_10_v"></b></div>
+  <div class="sl"><span>Half of it by</span><input type="range" id="x_50" min="2027.5" max="2080" step="0.5"><b id="x_50_v"></b></div>
+  <div class="sl"><span>Nine tenths of it by</span><input type="range" id="x_90" min="2028" max="2100" step="0.5"><b id="x_90_v"></b></div>
   <div class="chart" id="c9"></div>
   <div class="read" id="r9"></div>
   <p>Why later: in the AI Futures Project's account, people lose control around superintelligence, but the deaths come after people have stopped being needed for any work. That is at or after full automation, not in the years before it.</p>
@@ -235,6 +246,9 @@ const SHAPE0 = {
   greatPowerWar:  { a0: 0.01, peak: 1.0, phi: 0.15, h: 3, s0: 0 },
 };
 const S = 2027, REF_L = 5, REF_FROM = 1.5;
+const leadOf = (yr) => yr + 0.5 - S;
+const half = (x) => Math.round(x * 2) / 2;
+const dateText = (d) => (d % 1 ? 'mid-' : 'start of ') + Math.floor(d);
 const DEC = {
   1: ['Form', 'Risk = the share never answered + the part defences have not caught up with.'],
   2: ['Pace', 'Risk proportional to pace everywhere; the steeper case for banking, supply, unrest and war only as a sensitivity when comparing scenarios.'],
@@ -248,8 +262,8 @@ const DEC = {
   10: ['Fraud and unrest', 'Use the common form: fraud with all capability arriving only at automation and a large share never answered; unrest with a long catch-up time.'],
   11: ['After automation', 'A gradual pull from wherever the curve stands to the existing post-automation rate, half complete after one catch-up time. No drop, no corner.'],
   12: ['A worse world after a rush', 'Not built in.'],
-  13: ['Existential risk', 'Keep one total chance, lower for later years (anchored on Lifland\'s figures). Spread it from one year before automation to three years after, most of it just after.'],
-  14: ['The year as a median', 'Spread it: 10th percentile at 0.4 of the lead, 90th at 3 times. One date shared by all hazards; survival computed inside each date. A switch for an exact year.'],
+  13: ['Existential risk', 'By default, one total chance, lower for later years (anchored on Lifland\'s figures), spread from one year before automation to three years after. The reader can replace it with their own curve: a total chance and three dates.'],
+  14: ['When automation arrives', 'The reader shapes a curve with three dates (10%, 50%, 90%). Default range: 0.4 to 3 times the time left. One date shared by all hazards; survival computed inside each date.'],
   15: ['Uncertainty in the shape figures', 'The headline uses each figure\'s average; the sampled pass draws them.'],
   16: ['Concern slider', 'Moves only the size of the risk, never the shape.'],
   17: ['Research plan', 'New brief (3 figures per hazard, 2 per family); pilot on payments outage, banking crisis and severe pandemic with independent checks; then one researcher per family.'],
@@ -345,11 +359,28 @@ function proposedRate(hz, L, kind) {
 }
 const Z10 = [-1.645, -1.036, -0.674, -0.385, -0.126, 0.126, 0.385, 0.674, 1.036, 1.645];
 const SPREADS = { exact: null, x2: [0.5, 2], aif: [0.4, 3], wide: [0.25, 8] };
+const KQ = 1.2816;
+function Phi(z) { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2), q = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - q : q; }
+// The smooth curve through three dates: 10%, 50% and 90%. It leans towards the longer side.
+function dist3(a, m, b) {
+  const d1 = m - a, d2 = b - m, r = d2 / d1;
+  if (Math.abs(Math.log(r)) < 1e-3) { const sg = d1 / KQ; return { X: (z) => m + sg * z, cdf: (u) => Phi((u - m) / sg) }; }
+  if (r > 1) { const sg = Math.log(r) / KQ, e = d1 * r / (r - 1), t0 = m - e; return { X: (z) => t0 + e * Math.exp(sg * z), cdf: (u) => u <= t0 ? 0 : Phi(Math.log((u - t0) / e) / sg) }; }
+  const sg = -Math.log(r) / KQ, e = d2 / (1 - r), t1 = m + e;
+  return { X: (z) => t1 - e * Math.exp(-sg * z), cdf: (u) => u >= t1 ? 1 : 1 - Phi(Math.log((t1 - u) / e) / sg) };
+}
+// The 10% and 90% dates as multiples of the time left, for the range chosen.
+function ratios(which) {
+  if (which === 'exact') return null;
+  if (which !== 'custom') return SPREADS[which];
+  const L = leadOf(st.yr);
+  return [clamp((st.q10 - S) / L, 0.03, 0.97), Math.max(1.03, (st.q90 - S) / L)];
+}
 function leadsFor(L, which) {
-  const sp = SPREADS[which];
-  if (!sp) return [L];
-  const s1 = Math.log(1 / sp[0]) / 1.2816, s2 = Math.log(sp[1]) / 1.2816;
-  return Z10.map((z) => Math.max(0.5, L * Math.exp((z < 0 ? s1 : s2) * z)));
+  const r = ratios(which);
+  if (!r) return [L];
+  const d = dist3(r[0] * L, L, r[1] * L);
+  return Z10.map((z) => Math.max(0.25, d.X(z)));
 }
 function spreadRate(hz, L, kind, which) {
   const fs = leadsFor(L, which).map((l) => proposedRate(hz, l, kind));
@@ -357,11 +388,11 @@ function spreadRate(hz, L, kind, which) {
   return (u) => fs.reduce((a, f) => a + f(u), 0) / fs.length;
 }
 const shift5 = (f, now) => { let s = 0; for (let i = 0; i < 60; i++) s += f((i + 0.5) / 12); return s / 60 - now; };
-const leadOf = (yr) => yr + 0.5 - S;
 
 // ---- Existential ----
 function pExist(L) { const p0 = Math.min(val(D.pX), 0.999999), o = p0 / (1 - p0) * leadFactor(D.leads, D.exF, L); return o / (1 + o); }
 function exCdf(kind, L) {
+  if (kind === 'custom') { const d = dist3(st.x.q10 - S, st.x.q50 - S, st.x.q90 - S), c0 = d.cdf(0); return (u) => c0 >= 1 ? 1 : (d.cdf(Math.max(u, 0)) - c0) / (1 - c0); }
   if (kind === 'old') { const from = Math.max(0, L - D.T); return (u) => L > from ? clamp((u - from) / (L - from), 0, 1) : 1; }
   // A smooth hump over the four years, highest about half a year after automation.
   const a = L - 1, b = L + 3;
@@ -458,6 +489,13 @@ function render() {
   chart('c7', { title: `${NAMES[hz]}: the reference road (automation in 2032)`, x0: S, x1: 2038, vlines: [{ x: 2032, label: 'automation' }],
     series: [{ name: 'Proposal', color: col.s1, f: refProp ? yearFn(refProp) : zero }, { name: 'Existing transition rate', color: col.n, dash: '2 4', width: 1.5, f: () => tr }, sNow] });
 
+  if (st.spread !== 'custom' || !st.q10) { const r0 = st.spread === 'custom' ? SPREADS.aif : ratios(st.spread) || [1, 1]; st.q10 = half(S + r0[0] * L); st.q90 = half(S + r0[1] * L); }
+  st.q10 = clamp(st.q10, S + 0.5, A - 0.5); st.q90 = Math.max(st.q90, A + 0.5);
+  for (const k of ['q10', 'q90']) { document.getElementById(k).value = st[k]; document.getElementById(k + '_v').textContent = st.spread === 'exact' ? '–' : dateText(st[k]); }
+  const rr = ratios(st.spread), dA = rr ? dist3(S + rr[0] * L, A, S + rr[1] * L) : null;
+  const dens = (x) => dA ? Math.max(0, (dA.cdf(x + 0.05) - dA.cdf(x - 0.05)) / 0.1) : 0;
+  chart('c8c', { title: 'Chance that automation arrives in each year' + (dA ? '' : ' (exact year: all of it in ' + st.yr + ')'), x0: S, x1: Math.min(2090, Math.max(2045, (dA ? S + rr[1] * L : A) + 4)), h: 200, vlines: [{ x: A, label: 'middle' }],
+    series: [{ name: 'The reader\'s curve', color: col.s1, width: 3, f: dens }] });
   const leads = leadsFor(L, st.spread), sprd = spreadRate(hz, L, st.road, st.spread);
   const fan = st.spread === 'exact' ? [] : leads.map((l) => { const f = proposedRate(hz, l, st.road); return { color: col.n, width: 1, faint: true, f: f ? yearFn(f) : zero }; });
   chart('c8a', { title: `${NAMES[hz]}: ten possible dates and their average`, x0: S, x1: xEnd, band, vlines: vA,
@@ -474,11 +512,18 @@ function render() {
   shiftChart('c8b', [{ name: 'Proposal, exact year', color: col.s3, dash: '5 4', f: up(byYear(sExact)) }, { name: 'Proposal, with the spread chosen', color: col.s1, width: 3, f: up(byYear(sSpread)) }, { name: "Today's engine", color: col.s2, f: up(byYear(sToday)) }]);
 
   const pX = pExist(L), Fo = exCdf('old', L), Fn = exCdf('new', L);
-  const perYear = (F) => (x) => pX * (F(x - S + 0.04) - F(x - S - 0.04)) / 0.08;
-  chart('c9', { title: 'Chance of an existential catastrophe in each year', x0: S, x1: Math.max(2036, st.yr + 5), band, vlines: vA,
-    series: [{ name: 'Proposal', color: col.s1, width: st.ex === 'new' ? 3 : 1.75, f: perYear(Fn) }, { name: "Today's engine", color: col.s2, width: st.ex === 'old' ? 3 : 1.75, f: perYear(Fo) }] });
-  const surv = (F) => { let s = 0; for (let i = 0; i < 60; i++) s += 1 - pX * F((i + 0.5) / 12); return s / 60; };
-  reads('r9', [[pct(pX, 0), 'total chance, at this year and view'], [pct(pX * Fo(5), 0) + ' / ' + pct(pX * Fn(5), 0), "of which inside the next five years: today's engine / proposal"], [pct(surv(Fo), 0) + ' / ' + pct(surv(Fn), 0), "share of an item's value that remains: today's engine / proposal"]]);
+  if (!st.x || (st.ex !== 'custom' && !st.xTouched)) st.x = { tot: Math.round(pX * 100) / 100, q10: half(A - 0.2), q50: half(A + 0.7), q90: half(A + 1.7) };
+  st.x.q10 = Math.min(st.x.q10, st.x.q50 - 0.5); st.x.q90 = Math.max(st.x.q90, st.x.q50 + 0.5);
+  document.getElementById('x_tot').value = st.x.tot; document.getElementById('x_tot_v').textContent = pct(st.x.tot, 0);
+  for (const k of ['10', '50', '90']) { document.getElementById('x_' + k).value = st.x['q' + k]; document.getElementById('x_' + k + '_v').textContent = dateText(st.x['q' + k]); }
+  const own = st.ex === 'custom', Fc = exCdf('custom', L), pC = st.x.tot;
+  const perYear = (F, P) => (x) => P * Math.max(0, F(x - S + 0.04) - F(x - S - 0.04)) / 0.08;
+  const exSeries = [{ name: 'Proposal', color: col.s1, width: st.ex === 'new' ? 3 : 1.75, f: perYear(Fn, pX) }, { name: "Today's engine", color: col.s2, width: st.ex === 'old' ? 3 : 1.75, f: perYear(Fo, pX) }];
+  if (own) exSeries.push({ name: 'My own curve', color: col.s3, width: 3, f: perYear(Fc, pC) });
+  chart('c9', { title: 'Chance of an existential catastrophe in each year', x0: S, x1: Math.max(2036, st.yr + 5, own ? st.x.q90 + 2 : 0), band, vlines: vA, series: exSeries });
+  const surv = (F, P) => { let s = 0; for (let i = 0; i < 60; i++) s += 1 - P * F((i + 0.5) / 12); return s / 60; };
+  const trio = (f) => [f(Fo, pX), f(Fn, pX)].concat(own ? [f(Fc, pC)] : []).map((v) => pct(v, 0)).join(' / '), who = "today's engine / proposal" + (own ? ' / my own curve' : '');
+  reads('r9', [[pct(pX, 0) + (own ? ' / ' + pct(pC, 0) : ''), 'total chance: the model' + (own ? ' / my own curve' : ', at this year and view')], [trio((F, P) => P * F(5)), 'of which inside the next five years: ' + who], [trio(surv), "share of an item's value that remains: " + who]]);
 
   shiftChart('c10', [{ name: 'Proposal', color: col.s1, width: 3, f: up(byYear(sSpread)) }, { name: "Today's engine", color: col.s2, f: up(byYear(sToday)) }]);
   document.getElementById('t10').innerHTML = `<tr><th>Hazard</th><th>Today's rate</th><th>Today's engine</th><th>Proposal</th></tr>` + Object.keys(NAMES).map((h) => {
@@ -497,7 +542,7 @@ function decHtml(id) {
   return `<div class="dec" data-id="${id}"><div class="t">Decision ${id}: ${t}</div><div class="r">Recommended: ${r}</div><div class="c">${radio('approve', 'Approve')}${radio('change', 'Change')}${radio('discuss', 'Discuss')}<input type="text" placeholder="Note (optional)" value="${(d.n || '').replace(/"/g, '&quot;')}"></div></div>`;
 }
 function writeOut() {
-  const pick = { road: { borrowed: 'last phase grows slowly with the lead', fixed: 'last phase fixed at 3.5 years', prop: 'proportional stretch' }[st.road], spread: { exact: 'exact year', x2: 'half to double', aif: '0.4 to 3 times', wide: 'a quarter to 8 times' }[st.spread], ex: { new: 'one year before to three years after', old: "today's timing" }[st.ex] };
+  const pick = { road: { borrowed: 'last phase grows slowly with the lead', fixed: 'last phase fixed at 3.5 years', prop: 'proportional stretch' }[st.road], spread: { exact: 'exact year', x2: 'half to double', aif: '0.4 to 3 times', wide: 'a quarter to 8 times', custom: 'my own curve (10% by ' + dateText(st.q10 || 0) + ', 90% by ' + dateText(st.q90 || 0) + ')' }[st.spread], ex: { new: 'one year before to three years after', old: "today's timing", custom: st.x ? 'my own curve (' + Math.round(st.x.tot * 100) + '% in total; a tenth by ' + dateText(st.x.q10) + ', half by ' + dateText(st.x.q50) + ', nine tenths by ' + dateText(st.x.q90) + ')' : '' }[st.ex] };
   const lines = Object.keys(DEC).map(Number).sort((a, b) => a - b).map((id) => { const d = st.dec[id] || {}; return `${id}. ${DEC[id][0]}: ${d.c || 'not marked'}${d.n ? ' — ' + d.n : ''}`; });
   document.getElementById('out').value = `Change 1 decisions (from the tour)\n${lines.join('\n')}\n\nOptions left selected: road = ${pick.road}; spread = ${pick.spread}; existential timing = ${pick.ex}.`;
 }
@@ -524,6 +569,14 @@ document.addEventListener('input', (e) => {
   else if (t.id === 'hz') st.hz = t.value;
   else if (t.id === 'concern') st.concern = t.value;
   else if (t.name === 'road' || t.name === 'spread' || t.name === 'ex') st[t.name] = t.value;
+  else if (t.id === 'q10' || t.id === 'q90') { st[t.id] = +t.value; st.spread = 'custom'; document.querySelector('input[name=spread][value=custom]').checked = true; }
+  else if (t.id && t.id.startsWith('x_')) {
+    const k = t.id.slice(2); if (k === 'tot') st.x.tot = +t.value; else st.x['q' + k] = +t.value;
+    if (k === '50') { st.x.q10 = Math.min(st.x.q10, st.x.q50 - 0.5); st.x.q90 = Math.max(st.x.q90, st.x.q50 + 0.5); }
+    if (k === '10') st.x.q50 = Math.max(st.x.q50, st.x.q10 + 0.5);
+    if (k === '90') st.x.q50 = Math.min(st.x.q50, st.x.q90 - 0.5);
+    st.ex = 'custom'; st.xTouched = true; document.querySelector('input[name=ex][value=custom]').checked = true;
+  }
   else if (t.id && t.id.startsWith('p_')) {
     const k = t.id.slice(2), p = st.shape[st.hz]; p[k] = +t.value;
   } else return;
@@ -540,6 +593,9 @@ for (const n of ['road', 'spread', 'ex']) document.querySelector(`input[name=${n
 // A link can open a given stop: tour.html#stop=5&yr=2045&hz=cyberOutage
 const h = new URLSearchParams(location.hash.slice(1));
 if (h.get('hz') in NAMES) { st.hz = h.get('hz'); document.getElementById('hz').value = st.hz; }
+for (const n of ['spread', 'ex']) if (h.get(n)) { st[n] = h.get(n); document.querySelector(`input[name=${n}][value=${st[n]}]`).checked = true; }
+if (h.get('q90')) { st.q10 = +h.get('q10'); st.q90 = +h.get('q90'); }
+if (h.get('x50')) st.x = { tot: +h.get('xt'), q10: +h.get('x10'), q50: +h.get('x50'), q90: +h.get('x90') }, st.xTouched = true;
 if (+h.get('yr') >= 2027 && +h.get('yr') <= 2050) { st.yr = +h.get('yr'); document.getElementById('yr').value = st.yr; document.getElementById('yrv').textContent = st.yr; }
 show(h.get('stop') ? +h.get('stop') - 1 : 0);
 </script>
