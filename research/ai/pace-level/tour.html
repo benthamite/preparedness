@@ -95,7 +95,7 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <p class="q">Question: how should risk depend on how far AI has got, and on how fast it got there?</p>
   <p>The proposal has three moving parts.</p>
   <ul>
-    <li><b>Capability arrives</b> along the road to automation.</li>
+    <li><b>Capability arrives</b> along the road to automation, slowly at first, then fast, then levelling off.</li>
     <li><b>Defences catch up</b> on calendar time: half of what is unanswered gets answered every so many years.</li>
     <li><b>A share is never answered</b> while the transition lasts.</li>
   </ul>
@@ -126,7 +126,7 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
     <label><input type="radio" name="road" value="fixed"> Last phase fixed at 3.5 years</label>
     <label><input type="radio" name="road" value="prop"> Everything stretches in proportion</label>
   </div>
-  <p>Your starting assumption was the proportional stretch. The AI Futures Project's own runs say later timelines mean a slower last phase, but far less than in proportion: about 2 years at a 3-year lead, 3 at 8, 5 at 23.</p>
+  <p>In every option progress speeds up smoothly. They differ in how late the second half of the road comes. Your starting assumption was the proportional stretch, where progress is steady. The AI Futures Project's own runs say later timelines mean a slower last phase, but far less than in proportion: about 2 years at a 3-year lead, 3 at 8, 5 at 23.</p>
   <div class="chart" id="c4a"></div>
   <div class="chart" id="c4b"></div>
   <div class="look"><b>What to look for.</b> Set the year to 2045. With a proportional stretch the risk builds slowly over eighteen years. With a short last phase, most of the rise waits until the final years, and the next five years look calmer.</div>
@@ -136,19 +136,19 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
 <section class="stop" data-title="5. Where it starts">
   <h2>5. Where each hazard starts</h2>
   <p class="q">Question: when does the dangerous capability for this hazard arrive? Has some of it arrived already?</p>
-  <p>Each hazard gets two points on the road: where its capability starts to arrive and where it has all arrived. For cyber attacks, biology and fraud the start is before 2027. Some of that capability is still unanswered today, so it is already in today's rate.</p>
-  <div class="sl"><span>Capability starts at (share of road)</span><input type="range" id="p_onset" min="-0.5" max="0.8" step="0.05"><b id="p_onset_v"></b></div>
-  <div class="sl"><span>All arrived by (share of road)</span><input type="range" id="p_peak" min="0.1" max="1" step="0.05"><b id="p_peak_v"></b></div>
+  <p>Each hazard's capability arrives along an S-curve, fixed by two points on the road: where a tenth of it has arrived and where nine tenths has. For cyber attacks, biology and fraud the first point is before 2027. Some of that capability is still unanswered today, so it is already in today's rate.</p>
+  <div class="sl"><span>A tenth arrived at (share of road)</span><input type="range" id="p_onset" min="-0.5" max="0.8" step="0.05"><b id="p_onset_v"></b></div>
+  <div class="sl"><span>Nine tenths arrived at (share of road)</span><input type="range" id="p_peak" min="0.1" max="1" step="0.05"><b id="p_peak_v"></b></div>
   <div class="sl"><span>Unanswered already in 2027</span><input type="range" id="p_b0" min="0" max="0.5" step="0.05"><b id="p_b0_v"></b></div>
   <div class="chart" id="c5"></div>
-  <div class="look"><b>What to look for.</b> Pick the cyber-caused blackout and the year 2045, then raise "unanswered already in 2027". The rate dips below today's for the first years, because defences absorb what has already arrived faster than new capability comes. At zero there is no dip. Moving the start later delays the whole rise.</div>
+  <div class="look"><b>What to look for.</b> Pick the cyber-caused blackout and the year 2045, then raise "unanswered already in 2027". The rate dips below today's for the first years, because defences absorb what has already arrived faster than new capability comes. At zero there is no dip. Moving the first point later delays the whole rise.</div>
   <div class="decs" data-ids="4,5"></div>
 </section>
 
 <section class="stop" data-title="6. After automation">
   <h2>6. After automation</h2>
   <p class="q">Question: what happens to the rate once automation has arrived?</p>
-  <p>The proposal fades from wherever the curve stands at automation towards the existing post-automation rate, at the hazard's catch-up time. The curve is continuous by construction, so the drop disappears.</p>
+  <p>Nothing special happens in the month automation arrives. After it, the curve is pulled towards the existing post-automation rate. The pull starts at nothing and is half complete after one catch-up time, so the curve has no drop and no corner.</p>
   <div class="chart" id="c6"></div>
   <div class="read" id="r6"></div>
   <p>Two things are left out on purpose. The proposal does not make the world after a rushed transition worse: sources assert it and almost none put a number on it. And the old lead-time factors leave the engine, since the new form does their job.</p>
@@ -161,7 +161,7 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <p>The existing research already gives three rates per hazard: today's, during the transition, and after automation, each for a sceptic, a central and a concerned view. The proposal keeps them. The new shape is scaled so that, on a road reaching automation in 2032, the rate over the last 3.5 years averages the existing transition figure. The view chosen in the header moves only these sizes, never the shape.</p>
   <div class="read" id="r7"></div>
   <div class="chart" id="c7"></div>
-  <div class="look"><b>What to look for.</b> The scale factor says how much risk the figures imply if no defence had answered anything. Push the capability start and catch-up time (stops 2 and 5) to extremes: when the factor leaves the range 1 to 5, the shape contradicts the existing transition rate, and the research check would reject it.</div>
+  <div class="look"><b>What to look for.</b> The scale factor says how much risk the figures imply if no defence had answered anything. Push the arrival points and catch-up time (stops 2 and 5) to extremes: when the factor leaves the range 1 to 5, the shape contradicts the existing transition rate, and the research check would reject it.</div>
   <div class="decs" data-ids="21,16,15"></div>
 </section>
 
@@ -212,7 +212,7 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <p><button class="b" id="copy">Copy</button> <span class="note" id="copied"></span></p>
 </section>
 
-<p class="note" style="margin-top:14px">Sizes (today's, transition and post-automation rates, and the existential figure) are the engine's own. The shape figures (where capability starts, catch-up time, share never answered, unanswered in 2027) are placeholders chosen for illustration; the research will replace them.</p>
+<p class="note" style="margin-top:14px">Sizes (today's, transition and post-automation rates, and the existential figure) are the engine's own. The shape figures (where capability arrives, catch-up time, share never answered, unanswered in 2027) are placeholders chosen for illustration; the research will replace them.</p>
 </div>
 </main>
 <div class="tip" id="tip"></div>
@@ -236,15 +236,15 @@ const S = 2027, REF_L = 5, REF_FROM = 1.5;
 const DEC = {
   1: ['Form', 'Risk = the share never answered + the part defences have not caught up with.'],
   2: ['Pace', 'Risk proportional to pace everywhere; the steeper case for banking, supply, unrest and war only as a sensitivity when comparing scenarios.'],
-  3: ['Shape of the road', 'Two segments; last phase of 1.25 × lead^0.45 years (AI Futures runs). Fixed and proportional versions become switches when comparing scenarios.'],
-  4: ['Capability thresholds', 'A start and an end point on the road for each hazard; the start may be before 2027.'],
+  3: ['Shape of the road', 'Progress accelerates smoothly; the second half of the road takes the last phase, 1.25 × lead^0.45 years (AI Futures runs). Fixed and proportional versions become switches when comparing scenarios.'],
+  4: ['Capability thresholds', 'An S-curve for each hazard, fixed by where a tenth and nine tenths of its capability has arrived; the first may be before 2027.'],
   5: ['Risk already present in 2027', 'A researched share, per family, of unanswered capability already in today\'s rate. A late-year reader\'s rate can fall below today\'s.'],
   6: ['Defence ahead of the threat', 'No figure for it: the lead is months.'],
   7: ['Share never answered', 'Constant, researched per hazard; zero and negative values tested for cyber.'],
   8: ['Speed of defence', 'One catch-up time in calendar years per family; no speed-up from AI.'],
   9: ['War', 'No safe pace.'],
   10: ['Fraud and unrest', 'Use the common form: fraud with all capability arriving only at automation and a large share never answered; unrest with a long catch-up time.'],
-  11: ['After automation', 'Fade from wherever the curve stands to the existing post-automation rate, at the catch-up time. Removes the drop.'],
+  11: ['After automation', 'A gradual pull from wherever the curve stands to the existing post-automation rate, half complete after one catch-up time. No drop, no corner.'],
   12: ['A worse world after a rush', 'Not built in.'],
   13: ['Existential risk', 'A total that falls with the lead (anchored on Lifland\'s figures), spread from one year before automation to three years after.'],
   14: ['The year as a median', 'Spread it: 10th percentile at 0.4 of the lead, 90th at 3 times. One date shared by all hazards; survival computed inside each date. A switch for an exact year.'],
@@ -283,26 +283,34 @@ function currentRate(hz, L) {
 }
 
 // ---- The proposal ----
+// No piece of it is a straight segment: the road accelerates smoothly, each
+// hazard's capability arrives along an S-curve, and the pull towards the
+// post-automation rate sets in gradually.
 function lastPhase(kind, L) { return Math.min(kind === 'fixed' ? 3.5 : 1.25 * Math.pow(L, 0.45), 0.7 * L); }
+// Share of the road covered: an exponential whose second half takes the last
+// phase. It keeps going past 1 after automation, since progress does not stop.
 function road(kind, L) {
-  if (kind === 'prop') return (u) => clamp(u / L, 0, 1);
-  const G = lastPhase(kind, L), t1 = L - G;
-  return (u) => u <= 0 ? 0 : u < t1 ? 0.5 * u / t1 : u < L ? 0.5 + 0.5 * (u - t1) / G : 1;
+  const g = kind === 'prop' ? 0.5 : Math.min(0.5, lastPhase(kind, L) / L);
+  let a = 0;
+  if (g < 0.499) { let lo = 0, hi = 80; for (let i = 0; i < 60; i++) { a = (lo + hi) / 2; if (Math.expm1(a * (1 - g)) / Math.expm1(a) > 0.5) lo = a; else hi = a; } }
+  return (u) => u <= 0 ? 0 : Math.min(5, a < 1e-6 ? u / L : Math.expm1(a * u / L) / Math.expm1(a));
 }
-const DT = 1 / 24;
-// Capability arrived, the part still unanswered, and the gap, up to automation.
+const DT = 1 / 24, UEND = 34, NSTEP = Math.round(UEND / DT);
+// Capability arrived, the part still unanswered, and the gap, for 34 years from 2027.
+// `onset` and `peak` are the shares of the road at which 10% and 90% has arrived.
 function simulate(p, L, kind) {
-  const c = road(kind, L), off = (x) => clamp((x - p.onset) / (p.peak - p.onset), 0, 1);
-  const k = Math.LN2 / p.h, n = Math.max(1, Math.round(L / DT)), dt = L / n;
+  const c = road(kind, L), mid = (p.onset + p.peak) / 2, kk = 2 * Math.log(9) / (p.peak - p.onset);
+  const off = (x) => 1 / (1 + Math.exp(-kk * (x - mid)));
+  const k = Math.LN2 / p.h;
   let o = off(0), B = Math.min(p.b0, o);
   const o_ = [o], B_ = [B];
-  for (let i = 1; i <= n; i++) {
-    const o2 = off(c(i * dt));
-    B = B * Math.exp(-k * dt) + (o2 - o) * Math.exp(-k * dt / 2);
+  for (let i = 1; i <= NSTEP; i++) {
+    const o2 = off(c(i * DT));
+    B = B * Math.exp(-k * DT) + (o2 - o) * Math.exp(-k * DT / 2);
     o = o2; o_.push(o); B_.push(B);
   }
   const gap = o_.map((x, i) => p.phi * x + (1 - p.phi) * B_[i]);
-  const at = (arr) => (u) => { const x = clamp(u / dt, 0, n), i = Math.min(n - 1, Math.floor(x)); return arr[i] + (arr[i + 1] - arr[i]) * (x - i); };
+  const at = (arr) => (u) => { const x = clamp(u / DT, 0, NSTEP), i = Math.min(NSTEP - 1, Math.floor(x)); return arr[i] + (arr[i + 1] - arr[i]) * (x - i); };
   return { o: at(o_), B: at(B_), gap: at(gap), gap0: gap[0], L };
 }
 // The factor that makes a road reaching automation in 2032 reproduce the transition figure.
@@ -317,9 +325,10 @@ function proposedRate(hz, L, kind) {
   const p = st.shape[hz], { now, tr, af } = rates(hz), N = scale(p, kind);
   if (N === null) return null;
   const s = simulate(p, L, kind), d = tr - now;
-  const before = (u) => Math.max(0, now + d * N * (s.gap(u) - s.gap0));
-  const rA = before(L);
-  return (u) => u < L ? before(u) : af + (rA - af) * Math.pow(2, -(u - L) / p.h);
+  const onRoad = (u) => Math.max(0, now + d * N * (s.gap(u) - s.gap0));
+  // After automation the rate is pulled towards the post-automation rate; the
+  // pull starts at nothing and is half complete after one catch-up time.
+  return (u) => { const r = onRoad(u); if (u <= L) return r; const w = 1 - Math.pow(2, -Math.pow((u - L) / p.h, 2)); return r + (af - r) * w; };
 }
 const Z10 = [-1.645, -1.036, -0.674, -0.385, -0.126, 0.126, 0.385, 0.674, 1.036, 1.645];
 const SPREADS = { exact: null, x2: [0.5, 2], aif: [0.4, 3], wide: [0.25, 8] };
