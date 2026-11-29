@@ -163,6 +163,7 @@ export function cumulative(steps, days) {
 
 // Days on which leaving is considered, counted from the earliest feasible day.
 const LEAVE_OFFSETS = [0, 1, 2, 4, 7, 14, 30, 90];
+const NO_SCALE = Object.freeze({});
 const J = LEAVE_OFFSETS.length + 1; // option 0 is "stay"
 
 const AGES = ['age75plus', 'age60to74', 'adult', 'child'];
@@ -1092,7 +1093,7 @@ export function buildWorld(m, settings) {
     } else if (spec.special === 'water') {
       pTreat = pCap('treatWater', level, hz);
     }
-    const sc = hz.scale[n.id] || {};
+    const sc = hz.scale[n.id] || NO_SCALE;
     const scH = sc.hardship === undefined ? 1 : sc.hardship;
     const scM = sc.mortality === undefined ? 1 : sc.mortality;
     const bH = keepOf(needReducers[k], level, 'hardship', hz);
@@ -1375,7 +1376,11 @@ export function buildWorld(m, settings) {
   // Harm averted per year by raising items to new levels. `add` is a list of
   // [itemIndex, newLevel]. With `commit`, the kit and caches are updated.
   // With `byHazard`, the result also carries each hazard's contribution.
-  function delta(level, add, { commit = false, byHazard = false } = {}) {
+  // With `memo`, each event's and hazard's contribution is kept in it, and a
+  // later call with the same memo works out afresh only the events marked in
+  // `memo.redo` (and the hazards' exposure if `memo.redoExposure`); the rest
+  // are taken from the memo. The sums are made in the same order either way.
+  function delta(level, add, { commit = false, byHazard = false, memo = null } = {}) {
     const old = add.map(([i]) => level[i]);
     let needSet = items[add[0][0]].needSet;
     let events = items[add[0][0]].events;
@@ -1388,23 +1393,42 @@ export function buildWorld(m, settings) {
     }
     for (const [i, lv] of add) level[i] = lv;
     version++;
+    // An array iterates faster than a set in the loop over events below.
+    const fresh = [...needSet];
+    let reuse = false, reuseExposure = false;
+    if (memo) {
+      if (!memo.ev) { memo.ev = new Float64Array(3 * events.length); memo.ex = new Float64Array(3 * hazards.length); }
+      else { reuse = true; reuseExposure = !memo.redoExposure; }
+    }
     let usd = 0, mm = 0, mmv = 0;
     const per = byHazard ? hazards.map(() => [0, 0, 0]) : null;
-    for (const e of events) {
-      const r = eventHarm(e, needSet, level, commit);
-      const dU = ev.w[e] * (cur$[e] - r.usd), dM = ev.w[e] * (curM[e] - r.mm), dV = ev.w[e] * (curV[e] - r.mmv);
+    for (let n = 0; n < events.length; n++) {
+      const e = events[n];
+      let dU, dM, dV;
+      if (reuse && !memo.redo[e]) { dU = memo.ev[3 * n]; dM = memo.ev[3 * n + 1]; dV = memo.ev[3 * n + 2]; }
+      else {
+        const r = eventHarm(e, fresh, level, commit);
+        dU = ev.w[e] * (cur$[e] - r.usd); dM = ev.w[e] * (curM[e] - r.mm); dV = ev.w[e] * (curV[e] - r.mmv);
+        if (memo) { memo.ev[3 * n] = dU; memo.ev[3 * n + 1] = dM; memo.ev[3 * n + 2] = dV; }
+        if (commit) { cur$[e] = r.usd; curM[e] = r.mm; curV[e] = r.mmv; }
+      }
       usd += dU; mm += dM; mmv += dV;
       if (per) { const q = per[ev.hz[e]]; q[0] += dU; q[1] += dM; q[2] += dV; }
-      if (commit) { cur$[e] = r.usd; curM[e] = r.mm; curV[e] = r.mmv; }
     }
     if (chans.size) {
       hazards.forEach((hz, h) => {
         if (!hz.exposures.some((x) => chans.has(x.c))) return;
-        const x = exposureHarm(hz, level, tmpX);
-        const c = curX[h];
-        usd += c[0] - x[0]; mm += c[1] - x[1]; mmv += c[2] - x[2];
-        if (per) { per[h][0] += c[0] - x[0]; per[h][1] += c[1] - x[1]; per[h][2] += c[2] - x[2]; }
-        if (commit) c.set(x);
+        let a, b, c;
+        if (reuseExposure) { a = memo.ex[3 * h]; b = memo.ex[3 * h + 1]; c = memo.ex[3 * h + 2]; }
+        else {
+          const x = exposureHarm(hz, level, tmpX);
+          const was = curX[h];
+          a = was[0] - x[0]; b = was[1] - x[1]; c = was[2] - x[2];
+          if (memo) { memo.ex[3 * h] = a; memo.ex[3 * h + 1] = b; memo.ex[3 * h + 2] = c; }
+          if (commit) was.set(x);
+        }
+        usd += a; mm += b; mmv += c;
+        if (per) { per[h][0] += a; per[h][1] += b; per[h][2] += c; }
       });
     }
     add.forEach(([i, lv], n) => {
@@ -1412,7 +1436,7 @@ export function buildWorld(m, settings) {
       if (a && old[n] === 0 && lv > 0) { usd -= a.usd; mm -= a.mm; mmv -= a.mmv; }
     });
     if (!commit) { add.forEach(([i], n) => { level[i] = old[n]; }); version++; }
-    return { usd, mm, mmv, per };
+    return { usd, mm, mmv, per, events };
   }
 
   // Annual cost and upfront outlay of raising an item from one level to
@@ -1524,8 +1548,11 @@ function ratioOf(value, annual) {
 // what "expected value" means and gives more weight to rare catastrophes.
 // With `onEntry`, each entry is passed on as soon as it is taken, with the
 // parts of the result known before the first (`head`), so a page can show
-// the top of the list while the rest is worked out.
-export function rank(data, settings, { onEntry = null } = {}) {
+// the top of the list while the rest is worked out. With `reuse` false,
+// every candidate is worked out afresh after any entry acting on needs is
+// taken: slower, and the reference against which the test checks the
+// shortcut.
+export function rank(data, settings, { onEntry = null, reuse = true } = {}) {
   const m = resolveModel(data, null, settings.rankOn === 'mean');
   const W = buildWorld(m, settings);
   W.refresh(W.newLevel());
@@ -1544,11 +1571,14 @@ export function rank(data, settings, { onEntry = null } = {}) {
   };
   const entries = [];
   let cumUpfront = 0, cumAnnual = 0;
-  // A candidate's value is kept from one round to the next unless the entry
-  // just taken could have changed it: one that shares a channel with it, or,
-  // because the decision to leave ties all needs together, any other entry
-  // that acts on a need when this one does.
+  // A candidate's value is kept from one round to the next, with its parts
+  // event by event. Taking an entry changes the stored harm only in the
+  // events it acts on (and in the exposure of hazards on its channels), so
+  // another candidate's parts are worked out afresh only for those of its
+  // events, and for its exposure if they share a channel; all of it if the
+  // two share an item, or either changes how reliable other items are.
   const cache = new Map();
+  const E = W.E;
   const touched = (add) => {
     const t = { needs: false, chans: new Set(), all: false };
     for (const [i] of add) {
@@ -1567,9 +1597,15 @@ export function rank(data, settings, { onEntry = null } = {}) {
       const key = add.map((a) => a.join(':')).join('+');
       let hit = cache.get(key);
       if (!hit) {
-        const x = W.delta(level, add);
-        hit = { usd: x.usd, mm: x.mm, mmv: x.mmv, t: touched(add) };
+        hit = { memo: {}, t: touched(add), items: add.map(([i]) => i), fresh: false };
         cache.set(key, hit);
+      }
+      if (!hit.fresh) {
+        const x = W.delta(level, add, { memo: hit.memo });
+        hit.usd = x.usd; hit.mm = x.mm; hit.mmv = x.mmv; hit.fresh = true;
+        hit.events = x.events;
+        if (hit.memo.redo) hit.memo.redo.fill(0);
+        hit.memo.redoExposure = false;
       }
       const c = costOf(W, level, add);
       const value = hit.usd + hit.mmv;
@@ -1579,10 +1615,25 @@ export function rank(data, settings, { onEntry = null } = {}) {
     const { add, c } = best;
     const d = W.delta(level, add, { commit: true, byHazard: true });
     const took = touched(add);
-    for (const [key, hit] of cache) {
-      let stale = took.all || hit.t.all || (took.needs && hit.t.needs);
-      if (!stale) for (const ch of hit.t.chans) if (took.chans.has(ch)) { stale = true; break; }
-      if (stale) cache.delete(key);
+    const tookItems = add.map(([i]) => i);
+    const changed = new Uint8Array(E);
+    for (const e of d.events) changed[e] = 1;
+    for (const hit of cache.values()) {
+      if (!reuse ? took.all || hit.t.all || (took.needs && hit.t.needs) || [...hit.t.chans].some((c) => took.chans.has(c))
+        : took.all || hit.t.all || hit.items.some((i) => tookItems.includes(i))) {
+        hit.memo = {}; hit.fresh = false;
+        continue;
+      }
+      let shareChannel = false;
+      for (const ch of hit.t.chans) if (took.chans.has(ch)) { shareChannel = true; break; }
+      let shareEvent = false;
+      for (const e of hit.events) if (changed[e]) { shareEvent = true; break; }
+      if (!shareChannel && !shareEvent) continue;
+      hit.fresh = false;
+      if (!hit.memo.ev) continue;
+      if (!hit.memo.redo) hit.memo.redo = new Uint8Array(E);
+      for (const e of d.events) hit.memo.redo[e] = 1;
+      if (shareChannel) hit.memo.redoExposure = true;
     }
     cumUpfront += c.upfront; cumAnnual += c.annual;
     const value = d.usd + d.mmv;

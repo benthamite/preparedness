@@ -671,3 +671,20 @@ test('the parts of the yearly cost add up to it, with time at the hour value', (
   const m = r.entries.find((e) => e.items[0].id === 'elastomeric-respirator');
   assert.ok(Math.abs(m.annualCostParts.upkeepTime - 1000 * m.annualCostParts.upkeepHours) < 1e-6);
 });
+
+// The ranking keeps each candidate's value event by event and, after an
+// entry is taken, works out afresh only the events that entry acts on. That
+// is exact only if taking an entry changes nothing elsewhere; this holds the
+// model to it on the real data, against working everything out afresh.
+test('the ranking that reuses unchanged events is the same as the one that does not', () => {
+  const real = JSON.parse(readFileSync(new URL('../data/model.json', import.meta.url), 'utf8'));
+  const households = [
+    {},
+    { people: [{ id: 1, age: 'adult', valuation: 'impartial', hourValue: 100 }, { id: 2, age: 'adult', valuation: 'personal' }], ai: { automationYear: 2032, horizonYears: 5 }, dwelling: 'house', ticks: { hurricane: true, flood: true } },
+  ];
+  for (const patch of households) {
+    const s = { ...defaultSettings(real), ...patch };
+    if (patch.ai) s.ai = { ...defaultSettings(real).ai, ...patch.ai };
+    assert.deepEqual(rank(real, s), rank(real, s, { reuse: false }));
+  }
+});
