@@ -77,7 +77,7 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
     <label>Hazard <select id="hz"></select></label>
     <label>View <select id="concern"><option value="lo">careful sceptic</option><option value="mid" selected>central</option><option value="hi">highly concerned</option></select></label>
     <button class="b" id="reset" title="Put this hazard's figures back">Reset figures</button>
-    <div class="acurve"><div class="note"><b>When automation arrives.</b> Drag the three dots to shape your curve. <span id="yrv"></span></div><div class="chart" id="cA"></div></div>
+    <div class="acurve"><div class="note"><b>When AI matches top experts at all cognitive work.</b> Drag the three dots to shape your curve. <span id="yrv"></span></div><div class="chart" id="cA"></div></div>
   </div>
 </header>
 <main>
@@ -116,7 +116,7 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <p class="q">Question: does transition risk rise in proportion to the speed of progress, or more than in proportion?</p>
   <p>The paper writes transition risk as speed raised to a power. At a power of 1, doubling the speed doubles the yearly risk for half as long: the total is the same. Above 1, a fast transition is worse in total too. The paper gives two reasons the power could exceed 1: society can absorb crises one at a time but not all at once, and safety measures fit the threats of the day worse when things change fast. Nobody has measured it.</p>
   <div class="sl"><span>Power on speed</span><input type="range" id="p_g" min="1" max="2" step="0.01"><b id="p_g_v"></b></div>
-  <p>The chart puts three readers side by side, with automation in 2029, 2032 and 2045. The curve at the top does not apply here.</p>
+  <p>The chart puts three readers side by side, with top-expert AI arriving in 2029, 2032 and 2045. The curve at the top does not apply here.</p>
   <div class="chart" id="c3"></div>
   <table id="t3"></table>
   <div class="look"><b>What to look for.</b> The earlier the date, the higher the peak, at any power. The total over the whole road is another matter. At a power of 1 the slow road has the larger total, because its state risk lasts more years. Raise the power and the gap narrows. For some hazards the fast road overtakes before the power reaches 2; for others it never does.</div>
@@ -125,7 +125,7 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
 
 <section class="stop" data-title="4. The road">
   <h2>4. The shape of the road</h2>
-  <p class="q">Question: if automation is further away, does progress slow down evenly, or is the last phase always about the same length?</p>
+  <p class="q">Question: if top-expert AI is further away, does progress slow down evenly, or is the last phase always about the same length?</p>
   <div class="opts">
     <label><input type="radio" name="road" value="borrowed"> Last phase grows slowly with the time left (recommended)</label>
     <label><input type="radio" name="road" value="fixed"> Last phase fixed at 3.5 years</label>
@@ -150,20 +150,22 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <div class="decs" data-ids="6,7"></div>
 </section>
 
-<section class="stop" data-title="6. After automation">
-  <h2>6. After automation, and against today's engine</h2>
-  <p class="q">Question: what happens to the rate once automation has arrived?</p>
-  <p>Nothing special happens in the month automation arrives. After it, the rate is pulled towards the existing post-automation rate. The pull starts at nothing and is half complete after one catch-up time. Today's engine instead drops the rate within a month.</p>
+<section class="stop" data-title="6. After superintelligence">
+  <h2>6. After superintelligence</h2>
+  <p class="q">Question: what happens to the risks once superintelligence exists?</p>
+  <p>Your position: superintelligence either destroys humanity or lets the survivors reduce every risk to virtually zero. The list only ever values items in worlds where no existential catastrophe has happened, so in the model's terms the second half applies: after superintelligence, every hazard's rate falls to zero. That covers the whole rate, today's part included, and every hazard in the model, storms and earthquakes too.</p>
+  <p>Two figures set when. The gap from top-expert AI to superintelligence comes from the AI Futures Project's runs, and it is longer on longer timelines: about 0.7 years when top-expert AI is 2 years away, 2 years when it is 6 away, 3 when it is 12 away. The second figure is how long superintelligence takes to remove the risks once it exists, since defences still have to be built and deployed.</p>
+  <div class="sl"><span>Years to remove half the risk</span><input type="range" id="res" min="0.25" max="6" step="0.05"><b id="res_v"></b></div>
   <div class="chart" id="c6"></div>
   <div class="read" id="r6"></div>
-  <p>The model does not make the world after a rushed transition worse. Sources assert that it would be, and almost none put a number on it.</p>
-  <div class="decs" data-ids="9,10,19"></div>
+  <div class="look"><b>What to look for.</b> The rate stays high past top-expert AI, turns down once superintelligence arrives and falls to zero. Today's engine instead drops within a month and levels off at a researched post-automation rate. Drag the middle dot earlier: with a near date, most of the next five years comes after the risks are gone.</div>
+  <div class="decs" data-ids="9,10,22,19"></div>
 </section>
 
 <section class="stop" data-title="7. Sizes">
   <h2>7. Where the sizes come from</h2>
   <p class="q">Question: the framework gives a shape. What sets how big the risk is?</p>
-  <p>The existing research gives three rates per hazard: today's, during the transition, and after automation, each for a sceptic, a central and a concerned view. Those stay. The new shape is scaled so that, for automation in mid-2032, the rate over the last 3.5 years averages the existing transition figure. The view chosen at the top moves only these sizes, never the shape.</p>
+  <p>The existing research gives each hazard a rate for today and a rate during the transition, each for a sceptic, a central and a concerned view. Those stay. Its third rate, for after automation, is no longer used. The new shape is scaled so that, for top-expert AI in mid-2032, the rate over the last 3.5 years averages the existing transition figure. The view chosen at the top moves only these sizes, never the shape.</p>
   <div class="read" id="r7"></div>
   <div class="chart" id="c7"></div>
   <div class="look"><b>What to look for.</b> The scale factor says how large the risk would be if nothing had been answered. If a hazard's figures push it outside 1 to 5, they contradict the existing transition rate, and the research check would reject them.</div>
@@ -171,14 +173,14 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
 </section>
 
 <section class="stop" data-title="8. The reader's curve">
-  <h2>8. When automation arrives: the reader's curve</h2>
-  <p class="q">Question: how should the reader say when automation arrives?</p>
-  <p>The curve at the top is the reader's only input for timing. It says how likely automation is to arrive in each year. The reader shapes it by dragging three dots: the dates by which they give automation a 10%, 50% and 90% chance.</p>
+  <h2>8. When top-expert AI arrives: the reader's curve</h2>
+  <p class="q">Question: how should the reader say when top-expert AI arrives?</p>
+  <p>The curve at the top is the reader's only input for timing. It says how likely it is, in each year, that AI becomes at least as good as top experts at virtually all cognitive tasks. The reader shapes it by dragging three dots: the dates by which they give that a 10%, 50% and 90% chance.</p>
   <p>Stops 1 to 7 draw the risk for the middle date alone, so that each mechanism stays visible. This stop and stop 10 use the whole curve: the model runs ten dates drawn evenly from it and averages them.</p>
   <p>Starting shapes: <button class="b" data-preset="x2">Narrow (half to double the time left)</button> <button class="b" data-preset="aif">Default (0.4 to 3 times)</button> <button class="b" data-preset="wide">Wide (a quarter to 8 times)</button></p>
   <div class="chart" id="c8a"></div>
   <div class="chart" id="c8b"></div>
-  <div class="look"><b>What to look for.</b> Widen the curve and the average line flattens. In the second chart the line for the middle date alone swings hard as that date moves. With a wide curve, a reader whose middle date is 2040 still gets some chance that automation comes inside the next five years.</div>
+  <div class="look"><b>What to look for.</b> Widen the curve and the average line flattens. In the second chart the line for the middle date alone swings hard as that date moves. With a wide curve, a reader whose middle date is 2040 still gets some chance that it comes inside the next five years.</div>
   <div class="decs" data-ids="13,15,16"></div>
 </section>
 
@@ -187,8 +189,8 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <p class="q">Question: over which years should the chance of an existential catastrophe be spread?</p>
   <p>The model has one figure for the total chance that such a catastrophe ever happens. The question here is in which years that chance sits. It matters because an item is worth something only while no such catastrophe has happened, and the list plans for the next five years.</p>
   <div class="opts">
-    <label><input type="radio" name="ex" value="new"> From one year before automation to three years after, most of it just after (recommended default)</label>
-    <label><input type="radio" name="ex" value="old"> Evenly over the 3.5 years before automation, none after (today's engine)</label>
+    <label><input type="radio" name="ex" value="new"> Over the four years after top-expert AI, most of it around and just after superintelligence (recommended default)</label>
+    <label><input type="radio" name="ex" value="old"> Evenly over the 3.5 years before the date, none after (today's engine)</label>
     <label><input type="radio" name="ex" value="custom"> My own curve</label>
   </div>
   <p>The reader can shape this curve too. <b>Drag the three green dots on the chart</b> to set when a tenth, half and nine tenths of the chance has passed. The slider sets the total. A curve the reader has shaped replaces the model's figure, whatever the view chosen at the top.</p>
@@ -205,7 +207,9 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <div class="chart" id="c10"></div>
   <h3>All hazards, for the curve at the top</h3>
   <table id="t10"></table>
-  <p class="note">Percentage points a year, averaged over the five years from 2027, at the view chosen above. The hazards' figures are placeholders.</p>
+  <p class="note">Percentage points a year, averaged over the five years from 2027, at the view chosen above. The hazards' figures are placeholders. A minus sign means that superintelligence removes more risk inside the five years than AI adds.</p>
+  <div class="read" id="r10"></div>
+  <p>Hazards that AI does not drive, such as storms and earthquakes, keep their rates until superintelligence removes them. Over the five years their weight is multiplied by the share shown above.</p>
   <div class="decs" data-ids="18,20,21"></div>
 </section>
 
@@ -216,6 +220,7 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <p><button class="b" id="copy">Copy</button> <span class="note" id="copied"></span></p>
   <h3>Settled or dropped since the first tour</h3>
   <ul>
+    <li>The researched post-automation rates are retired: after superintelligence every rate goes to zero.</li>
     <li>No safe speed for war, and no figure for defence that starts ahead of the threat.</li>
     <li>Learning from smaller incidents stays out: it lies outside this framework and nothing measures it.</li>
     <li>The model's start stays at the beginning of 2027. Periodic updates with re-researched rates are recorded as a later task.</li>
@@ -223,7 +228,7 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   </ul>
 </section>
 
-<p class="note" style="margin-top:14px">Sizes (today's, transition and post-automation rates, and the existential figure) are the engine's own. Each hazard's figures (state share, catch-up time, power on speed, arrival, share of today's rate) are placeholders chosen for illustration. The research would replace them.</p>
+<p class="note" style="margin-top:14px">Sizes (today's and transition rates, and the existential figure) are the engine's own. Today's engine is drawn as if its year of full labour automation were the same date. Each hazard's figures (state share, catch-up time, power on speed, arrival, share of today's rate) are placeholders chosen for illustration. The research would replace them.</p>
 </div>
 </main>
 <div class="tip" id="tip"></div>
@@ -256,24 +261,25 @@ const DEC = {
   6: ['Capability arrival', 'An S-curve for each hazard, fixed by two researched figures: the share already arrived today, and the point on the road where nine tenths has arrived. You approved the S-curve.'],
   7: ['Transition risk already present', 'A researched share, per family, of today\'s rate that is transition risk from capability already arrived.'],
   8: ['Shape of the road', 'Progress accelerates smoothly; the second half of the road takes the last phase, 1.25 × (time left)^0.45 years, from the AI Futures runs. The other two shapes become switches when comparing scenarios.'],
-  9: ['After automation', 'A gradual pull to the existing post-automation rate, half complete after one catch-up time. No drop, no corner.'],
+  9: ['After superintelligence', 'Every hazard\'s whole rate falls to zero once superintelligence exists, in the worlds the list values (no existential catastrophe). This applies to all hazards, including those AI does not drive. You decided this.'],
   10: ['A worse world after a rush', 'Not built in.'],
-  11: ['Sizes', 'Keep the existing rates; scale the shape so that automation in mid-2032 reproduces the existing transition figure; reject figures whose scale factor is outside 1 to 5.'],
+  11: ['Sizes', 'Keep today\'s and the transition rates; scale the shape so that top-expert AI in mid-2032 reproduces the existing transition figure; reject figures whose scale factor is outside 1 to 5. The old post-automation rates are no longer used.'],
   12: ['The view slider', 'Moves only the size of the risk, never the shape.'],
   13: ['Timing input', 'A curve the reader shapes by dragging three dates (10%, 50%, 90%); no separate year. Default width: 0.4 to 3 times the time left. One date shared by all hazards. You asked for this.'],
-  14: ['Existential catastrophe', 'Default: one total chance, lower for later dates, spread from one year before automation to three years after. The reader can replace it with their own curve. You asked for this.'],
-  15: ['What the date means', 'AI at least as good as top experts at virtually all cognitive tasks, in place of full labour automation. It is the milestone published forecasts use, and the risks track it. The model places the physical build-out about a year later.'],
+  14: ['Existential catastrophe', 'Default: one total chance, lower for later dates, spread over the four years after top-expert AI, most of it around and just after superintelligence. The reader can replace it with their own curve. You asked for this.'],
+  15: ['What the date means', 'AI at least as good as top experts at virtually all cognitive tasks, in place of full labour automation. You decided this.'],
   16: ['The real page', 'Show the curve, with its finer controls and the existential curve behind an "adjust" control.'],
   17: ['Uncertainty in the hazards\' figures', 'The headline uses each figure\'s average; the sampled pass draws them.'],
   18: ['Research plan', 'A new brief built on the freeze test. Per hazard: state share and the two arrival figures. Per family: catch-up time, power on speed, share of today\'s rate. Pilot on payments outage, banking crisis and severe pandemic, each independently checked; then one researcher per family.'],
   19: ['Old lead-time factors', 'Retire them from the engine; keep the files.'],
-  20: ['Checking and committing', 'Tests for a smooth curve at automation and for yearly risk rising with speed; keep the ranking-reuse test; check the page in headless Chrome; commit each step; rebuild the site file uncommitted.'],
+  20: ['Checking and committing', 'Tests for a smooth curve throughout and for yearly risk rising with speed; keep the ranking-reuse test; check the page in headless Chrome; commit each step; rebuild the site file uncommitted.'],
   21: ['Order of the four changes', 'Start this research, build the time-cost and discount-rate changes while it runs, then build this change, then the scenario comparison.'],
+  22: ['When superintelligence arrives, and how fast it removes risk', 'The gap after top-expert AI follows the AI Futures runs: about 0.45 × (time left)^0.8 years. Half the risk is gone a researched number of years after that (placeholder: 1.5).'],
 };
 
 // ---- State ----
-const st = { hz: 'pandemicSevere', yr: 2032, concern: 'mid', road: 'borrowed', spread: 'aif', ex: 'new', fz: 2030, shape: JSON.parse(JSON.stringify(SHAPE0)), dec: { 1: { c: 'approve' }, 3: { c: 'approve' } }, stop: 0 };
-try { const s = JSON.parse(localStorage.getItem('tour2Dec') || 'null'); if (s && typeof s === 'object') st.dec = s; } catch (e) {}
+const st = { hz: 'pandemicSevere', yr: 2032, concern: 'mid', road: 'borrowed', spread: 'aif', ex: 'new', fz: 2030, shape: JSON.parse(JSON.stringify(SHAPE0)), dec: { 1: { c: 'approve' }, 3: { c: 'approve' }, 9: { c: 'approve' }, 15: { c: 'approve' } }, res: 1.5, stop: 0 };
+try { const s = JSON.parse(localStorage.getItem('tour2bDec') || 'null'); if (s && typeof s === 'object') st.dec = s; } catch (e) {}
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const val = (t) => t[st.concern];
 const rates = (hz) => { const r = D.hz[hz]; return { now: val(r.now), tr: val(r.tr), af: val(r.af) }; };
@@ -299,7 +305,7 @@ function currentRate(hz, L) {
 // ---- The model: state risk plus transition risk ----
 function lastPhase(kind, L) { return Math.min(kind === 'fixed' ? 3.5 : 1.25 * Math.pow(L, 0.45), 0.7 * L); }
 // Share of the road covered: an exponential whose second half takes the last
-// phase. It keeps going past 1 after automation. `stopAt` freezes progress.
+// phase. It keeps going past 1 after top-expert AI. `stopAt` freezes progress.
 function road(kind, L, stopAt) {
   const g = kind === 'prop' ? 0.5 : Math.min(0.5, lastPhase(kind, L) / L);
   let a = 0;
@@ -323,7 +329,7 @@ function simulate(p, L, kind, stopAt) {
 // reference road, so that the power changes nothing at the reference speed.
 const statePart = (p, s) => (u) => p.phi * (s.o(u) - s.o0);
 const transPart = (p, s, Bref) => (u) => (1 - p.phi) * Bref * (Math.pow(Math.max(s.B(u), 0) / Bref, p.g) - Math.pow(s.B0 / Bref, p.g));
-// Calibration on the reference road (automation in mid-2032): the usual unanswered
+// Calibration on the reference road (top-expert AI in mid-2032): the usual unanswered
 // stock, the scale factor that reproduces the transition figure, and the unanswered
 // stock present today that accounts for the stated share of today's rate.
 const CAL = new Map();
@@ -344,14 +350,18 @@ function calib(hz, kind) {
   }
   CAL.set(key, res); return res;
 }
-// The rate path for one automation date: the total, and today's rate plus state risk alone.
+// The rate path for one date of top-expert AI: the total, and today's rate plus state risk alone.
+// Years from top-expert AI to superintelligence (fit to the AI Futures runs).
+const asiGap = (L) => 0.45 * Math.pow(L, 0.8);
+// Share of any hazard's rate still present at time u.
+const remaining = (L) => (u) => { const Ua = L + asiGap(L); return u <= Ua ? 1 : Math.pow(2, -Math.pow((u - Ua) / st.res, 2)); };
 function parts(hz, L, kind, stopAt) {
   const cal = calib(hz, kind); if (!cal) return null;
-  const { p, Bref, N } = cal, { now, tr, af } = rates(hz), d = tr - now;
+  const { p, Bref, N } = cal, { now, tr } = rates(hz), d = tr - now;
   const s = simulate(p, L, kind, stopAt), sp = statePart(p, s), tp = transPart(p, s, Bref);
-  // After automation the rate is pulled towards the post-automation rate; the
-  // pull starts at nothing and is half complete after one catch-up time.
-  const pull = (r, u) => stopAt !== undefined || u <= L ? r : r + (af - r) * (1 - Math.pow(2, -Math.pow((u - L) / p.h, 2)));
+  // Superintelligence arrives a while after top-expert AI and then removes all
+  // risk: none at first, half after `st.res` years. A freeze before it prevents this.
+  const Ua = L + asiGap(L), pull = (r, u) => (stopAt !== undefined && stopAt < Ua) || u <= Ua ? r : r * Math.pow(2, -Math.pow((u - Ua) / st.res, 2));
   return { total: (u) => pull(Math.max(0, now + d * N * (sp(u) + tp(u))), u), state: (u) => pull(Math.max(0, now + d * N * sp(u)), u), N, sim: s };
 }
 const proposedRate = (hz, L, kind) => { const P = parts(hz, L, kind); return P ? P.total : null; };
@@ -386,8 +396,8 @@ function pExist(L) { const p0 = Math.min(val(D.pX), 0.999999), o = p0 / (1 - p0)
 function exCdf(kind, L) {
   if (kind === 'custom') { const d = dist3(st.x.q10 - S, st.x.q50 - S, st.x.q90 - S), c0 = d.cdf(0); return (u) => c0 >= 1 ? 1 : (d.cdf(Math.max(u, 0)) - c0) / (1 - c0); }
   if (kind === 'old') { const from = Math.max(0, L - D.T); return (u) => L > from ? clamp((u - from) / (L - from), 0, 1) : 1; }
-  // A smooth hump over the four years, highest about half a year after automation.
-  const a = L - 1, b = L + 3;
+  // A smooth hump over the four years after top-expert AI, highest about 1.6 years in.
+  const a = L, b = L + 4;
   const C = (u) => { const x = clamp((u - a) / (b - a), 0, 1), y = 1 - x; return 20 * x ** 3 * y ** 3 + 15 * x ** 4 * y ** 2 + 6 * x ** 5 * y + x ** 6; };
   const c0 = C(0);
   return (u) => (C(Math.max(u, 0)) - c0) / (1 - c0);
@@ -417,7 +427,7 @@ function chart(id, o) {
   for (let i = 0; i <= 4; i++) { const v = ymax * i / 4; g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)" stroke-width="1"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${fmt(v)}</text>`; }
   const step = (x1 - x0) > 16 ? 5 : (x1 - x0) > 8 ? 2 : 1;
   for (let x = Math.ceil(x0 / step) * step; x <= x1; x += step) g += `<text x="${X(x)}" y="${H - 8}" text-anchor="middle">${o.xfmt ? o.xfmt(x) : x}</text>`;
-  (o.vlines || []).forEach((v) => { if (v.x >= x0 && v.x <= x1) g += `<line x1="${X(v.x)}" x2="${X(v.x)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--text2)" stroke-width="1" stroke-dasharray="3 3"/><text x="${X(v.x) + 4}" y="${m.t + (o.handles ? 28 : 11)}">${v.label}</text>`; });
+  (o.vlines || []).forEach((v) => { if (v.x >= x0 && v.x <= x1) g += `<line x1="${X(v.x)}" x2="${X(v.x)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--text2)" stroke-width="1" stroke-dasharray="3 3"/><text x="${X(v.x) + 4}" y="${m.t + (o.handles ? 28 : 11) + (v.dy || 0)}">${v.label}</text>`; });
   o.series.forEach((s, k) => { const d = xs.map((x, i) => (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(clamp(ys[k][i], ymin, ymax)).toFixed(1)).join(''); g += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width || 2}" stroke-dasharray="${s.dash || ''}" stroke-linejoin="round" opacity="${s.faint ? 0.35 : 1}"/>`; });
   g += `<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" stroke="var(--text2)" stroke-width="1" visibility="hidden"/>`;
   const named = o.series.filter((s) => s.name);
@@ -440,13 +450,13 @@ const pts = (x) => (x >= 0 ? '+' : '−') + Math.abs(x * 100).toFixed(2) + ' pts
 const FMT = { phi: (v) => v.toFixed(2), h: (v) => v.toFixed(1) + ' years', g: (v) => v.toFixed(2), a0: (v) => v.toFixed(2), peak: (v) => v.toFixed(2), s0: (v) => v.toFixed(2) };
 function render() {
   CAL.clear();
-  const hz = st.hz, L = leadOf(st.yr), A = st.yr + 0.5, { now, tr, af } = rates(hz), p = st.shape[hz];
-  const xEnd = Math.min(2058, Math.max(2040, st.yr + 7)), band = [2027, 2032], vA = [{ x: A, label: 'automation' }], zero = () => 0;
+  const hz = st.hz, L = leadOf(st.yr), A = st.yr + 0.5, { now, tr } = rates(hz), p = st.shape[hz];
+  const xEnd = Math.min(2058, Math.max(2040, st.yr + 7)), band = [2027, 2032], vA = [{ x: A, label: 'top-expert AI' }, { x: A + asiGap(L), label: 'superintelligence', dy: 15 }], zero = () => 0;
   // The reader's curve at the top.
   if (st.spread !== 'custom' || !st.q10) { const r0 = SPREADS[st.spread === 'custom' ? 'aif' : st.spread]; st.q10 = S + r0[0] * L; st.q90 = S + r0[1] * L; }
   st.q10 = clamp(st.q10, S + 0.1, A - 0.2); st.q90 = Math.max(st.q90, A + 0.2);
   const rr = ratios(), dA = dist3(S + rr[0] * L, A, S + rr[1] * L);
-  chart('cA', { bare: true, title: 'Chance that automation arrives in each year', x0: S, x1: 2075, h: 150, vlines: [],
+  chart('cA', { bare: true, title: 'Chance that top-expert AI arrives in each year', x0: S, x1: 2075, h: 150, vlines: [],
     series: [{ name: 'Chance in each year', color: col.s1, width: 3, f: (x) => Math.max(0, (dA.cdf(x + 0.05) - dA.cdf(x - 0.05)) / 0.1) }],
     handles: [{ key: 'q10', x: st.q10, label: '10%', color: col.s1 }, { key: 'q50', x: A, label: '50%', color: col.s1 }, { key: 'q90', x: Math.min(st.q90, 2074), label: '90%', color: col.s1 }] });
   document.getElementById('yrv').textContent = `10% by ${dateText(st.q10)}, 50% by ${dateText(A)}, 90% by ${dateText(st.q90)}.`;
@@ -467,8 +477,8 @@ function render() {
     series: [{ name: 'Yearly risk, progress stopped', color: col.s1, width: 3, f: F ? yearFn(F.total) : zero }, { name: "Today's rate plus state risk", color: col.s3, f: F ? yearFn(F.state) : zero }, { name: 'Had progress continued', color: col.n, dash: '5 4', width: 1.5, f: yearFn(tot) }, sNow] });
 
   const three = [2029, 2032, 2045].map((y) => ({ y, f: proposedRate(hz, leadOf(y), st.road) })), c3col = [col.s2, col.s1, col.s3];
-  chart('c3', { title: `${NAMES[hz]}: three automation dates`, x0: S, x1: 2050, band, series: three.map((t, i) => ({ name: 'Automation in ' + t.y, color: c3col[i], f: t.f ? yearFn(t.f) : zero })).concat([sNow]) });
-  document.getElementById('t3').innerHTML = '<tr><th>Automation</th><th>Highest yearly rate</th><th>Total added risk, while above the rate today</th><th>Average change over the next five years</th></tr>' + three.map((t) => {
+  chart('c3', { title: `${NAMES[hz]}: three dates for top-expert AI`, x0: S, x1: 2050, band, series: three.map((t, i) => ({ name: 'Top-expert AI in ' + t.y, color: c3col[i], f: t.f ? yearFn(t.f) : zero })).concat([sNow]) });
+  document.getElementById('t3').innerHTML = '<tr><th>Top-expert AI</th><th>Highest yearly rate</th><th>Total added risk, while above the rate today</th><th>Average change over the next five years</th></tr>' + three.map((t) => {
     if (!t.f) return `<tr><td>${t.y}</td><td colspan="3">no valid figures</td></tr>`;
     let mx = 0, sum = 0;
     for (let u = DT / 2; u < 33; u += DT) { const r = t.f(u); mx = Math.max(mx, r); sum += Math.max(0, r - now) * DT; }
@@ -481,13 +491,15 @@ function render() {
 
   chart('c5', { title: `${NAMES[hz]}: yearly probability, for the middle date`, x0: S, x1: xEnd, band, vlines: vA, series: [sTot, sState, sNow] });
 
-  chart('c6', { title: `${NAMES[hz]}: around automation`, x0: Math.max(S, A - 5), x1: A + 8, vlines: vA, band: A - 5 < 2032 ? [Math.max(S, A - 5), 2032] : null,
-    series: [{ ...sTot, name: 'This model' }, sCur, { name: 'Post-automation rate', color: col.n, dash: '2 4', width: 1.5, f: () => af }] });
-  reads('r6', [[pct(cur(L - 0.01)) + ' → ' + pct(cur(L + 0.01)), "today's engine, across automation"], [pct(tot(L - 0.01)) + ' → ' + pct(tot(L + 0.01)), 'this model, across automation']]);
+  const Ua = L + asiGap(L);
+  chart('c6', { title: `${NAMES[hz]}: before and after superintelligence`, x0: Math.max(S, A - 5), x1: S + Ua + Math.max(6, 3 * st.res), vlines: vA, band: A - 5 < 2032 ? [Math.max(S, A - 5), 2032] : null,
+    series: [{ ...sTot, name: 'This model' }, sCur, sNow] });
+  reads('r6', [[asiGap(L).toFixed(1) + ' years', 'from top-expert AI to superintelligence'], [pct(tot(Ua)), 'yearly rate when superintelligence arrives'], [pct(tot(Ua + st.res)), `${st.res.toFixed(1)} years later`], [pct(tot(Ua + 3 * st.res)), `${(3 * st.res).toFixed(1)} years later`]]);
+  document.getElementById('res').value = st.res; document.getElementById('res_v').textContent = st.res.toFixed(2) + ' years';
 
   const R = parts(hz, REF_L, st.road), N = R ? R.N : null;
-  reads('r7', [[pct(now), "today's rate"], [pct(tr), 'transition rate'], [pct(af), 'post-automation rate'], [N === null ? 'none' : N.toFixed(2) + (N < 1 || N > 5 ? ' ⚠' : ''), 'scale factor']]);
-  chart('c7', { title: `${NAMES[hz]}: automation in mid-2032`, x0: S, x1: 2038, vlines: [{ x: 2032.5, label: 'automation' }],
+  reads('r7', [[pct(now), "today's rate"], [pct(tr), 'transition rate'], [N === null ? 'none' : N.toFixed(2) + (N < 1 || N > 5 ? ' ⚠' : ''), 'scale factor']]);
+  chart('c7', { title: `${NAMES[hz]}: top-expert AI in mid-2032`, x0: S, x1: 2038, vlines: [{ x: 2032.5, label: 'top-expert AI' }],
     series: [{ name: 'This model', color: col.s1, width: 3, f: R ? yearFn(R.total) : zero }, { name: 'Existing transition rate', color: col.n, dash: '5 4', width: 1.5, f: () => tr }, sNow] });
 
   const whole = curveRate(hz, L, st.road);
@@ -511,8 +523,9 @@ function render() {
     return `<tr><td>${NAMES[h]}</td><td>${pct(r.now)}</td><td>${pts(shift5(currentRate(h, L), r.now))}</td><td>${f ? pts(shift5(f, r.now)) : 'no valid figures'}</td></tr>`;
   }).join('');
 
+  if (st.stop === 9) { const ls = leadsFor(L); let keep = 0; for (const l of ls) { const g = remaining(l); for (let i = 0; i < 60; i++) keep += g((i + 0.5) / 12); } reads('r10', [[pct(keep / (60 * ls.length), 0), "share of the next five years' risk that remains for hazards AI does not drive"]]); }
   const pX = pExist(L), Fo = exCdf('old', L), Fn = exCdf('new', L);
-  if (!st.x || (st.ex !== 'custom' && !st.xTouched)) st.x = { tot: Math.round(pX * 100) / 100, q10: A - 0.2, q50: A + 0.7, q90: A + 1.7 };
+  if (!st.x || (st.ex !== 'custom' && !st.xTouched)) st.x = { tot: Math.round(pX * 100) / 100, q10: A + 0.8, q50: A + 1.7, q90: A + 2.7 };
   st.x.q10 = Math.min(st.x.q10, st.x.q50 - 0.2); st.x.q90 = Math.max(st.x.q90, st.x.q50 + 0.2);
   document.getElementById('x_tot').value = st.x.tot; document.getElementById('x_tot_v').textContent = pct(st.x.tot, 0);
   const own = st.ex === 'custom', Fc = exCdf('custom', L), pC = st.x.tot;
@@ -540,9 +553,9 @@ function writeOut() {
   const roadText = { borrowed: 'last phase grows slowly with the time left', fixed: 'last phase fixed at 3.5 years', prop: 'steady progress' }[st.road];
   const exText = { new: 'default', old: "today's engine", custom: st.x ? 'my own curve (' + Math.round(st.x.tot * 100) + '% in total; a tenth by ' + dateText(st.x.q10) + ', half by ' + dateText(st.x.q50) + ', nine tenths by ' + dateText(st.x.q90) + ')' : '' }[st.ex];
   const lines = Object.keys(DEC).map(Number).sort((a, b) => a - b).map((id) => { const d = st.dec[id] || {}; return `${id}. ${DEC[id][0]}: ${d.c || 'not marked'}${d.n ? ' — ' + d.n : ''}`; });
-  document.getElementById('out').value = `Decisions (from the second tour)\n${lines.join('\n')}\n\nLeft selected: road = ${roadText}; automation curve = 10% by ${dateText(st.q10 || 0)}, 50% by ${dateText(st.yr + 0.5)}, 90% by ${dateText(st.q90 || 0)}; existential curve = ${exText}.`;
+  document.getElementById('out').value = `Decisions (from the second tour)\n${lines.join('\n')}\n\nLeft selected: road = ${roadText}; top-expert AI curve = 10% by ${dateText(st.q10 || 0)}, 50% by ${dateText(st.yr + 0.5)}, 90% by ${dateText(st.q90 || 0)}; existential curve = ${exText}.`;
 }
-function saveDec() { try { localStorage.setItem('tour2Dec', JSON.stringify(st.dec)); } catch (e) {} writeOut(); }
+function saveDec() { try { localStorage.setItem('tour2bDec', JSON.stringify(st.dec)); } catch (e) {} writeOut(); }
 
 // ---- Wiring ----
 const stops = [...document.querySelectorAll('section.stop')], nav = document.getElementById('nav');
@@ -566,6 +579,7 @@ document.addEventListener('input', (e) => {
   else if (t.id === 'concern') st.concern = t.value;
   else if (t.name === 'road' || t.name === 'ex') st[t.name] = t.value;
   else if (t.id === 'fz') st.fz = +t.value;
+  else if (t.id === 'res') st.res = +t.value;
   else if (t.id === 'x_tot') { st.x.tot = +t.value; st.xTouched = true; setRadio('ex', 'custom'); }
   else if (t.id && t.id.startsWith('p_')) st.shape[st.hz][t.id.slice(2)] = +t.value;
   else return;
