@@ -87,7 +87,7 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <div class="chart" id="c1"></div>
   <div class="read" id="r1"></div>
   <div class="look"><b>What to look for.</b> Move the year. The plateau and the climb keep the same length whatever the year, so a late year only postpones the rise. A reader who enters 2041 sees no change at all over the next five years. And the rate falls within a month at the automation year.</div>
-  <p class="note">Rates are the engine's own figures for the United States, at the view chosen above. The shaded band is the default planning horizon, 2027–2031: only the average over it reaches the ranking.</p>
+  <p class="note">Rates are the engine's own figures for the United States, at the view chosen above. The model's clock starts at the beginning of 2027, which stands for today. The shaded band is the default planning horizon, the five years from then: only the average over it reaches the ranking.</p>
 </section>
 
 <section class="stop" data-title="2. The form">
@@ -136,8 +136,8 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
 <section class="stop" data-title="5. Where it starts">
   <h2>5. Where each hazard starts</h2>
   <p class="q">Question: when does the dangerous capability for this hazard arrive? Has some of it arrived already?</p>
-  <p>Each hazard's capability arrives along an S-curve, fixed by two researched figures: how much of it has already arrived by the start of 2027, and the point on the road where nine tenths has. Neither is a calendar year. The first is a fact about today, the same for every reader; the second moves with the year the reader enters. The values here are placeholders. They are high for cyber attacks, biology and fraud because the literature reviews report AI companies' own danger thresholds for cyber and biological misuse being crossed in 2025 and 2026. Some of what has arrived is still unanswered today, so it is already in today's rate.</p>
-  <div class="sl"><span>Already arrived by 2027 (share)</span><input type="range" id="p_a0" min="0.01" max="0.6" step="0.01"><b id="p_a0_v"></b></div>
+  <p>Each hazard's capability arrives along an S-curve, fixed by two researched figures: how much of it has already arrived today, and the point on the road where nine tenths has. Neither is a calendar year. The first is a fact about today, the same for every reader; the second moves with the year the reader enters. The values here are placeholders. They are high for cyber attacks, biology and fraud because the literature reviews report AI companies' own danger thresholds for cyber and biological misuse being crossed in 2025 and 2026. Some of what has arrived is still unanswered today, so it is already in today's rate.</p>
+  <div class="sl"><span>Already arrived today (share)</span><input type="range" id="p_a0" min="0.01" max="0.6" step="0.01"><b id="p_a0_v"></b></div>
   <div class="sl"><span>Nine tenths arrived at (share of road)</span><input type="range" id="p_peak" min="0.1" max="1" step="0.05"><b id="p_peak_v"></b></div>
   <div class="sl"><span>Share of today's rate that is unanswered AI capability</span><input type="range" id="p_s0" min="0" max="0.8" step="0.05"><b id="p_s0_v"></b></div>
   <div class="chart" id="c5"></div>
@@ -237,8 +237,8 @@ const DEC = {
   1: ['Form', 'Risk = the share never answered + the part defences have not caught up with.'],
   2: ['Pace', 'Risk proportional to pace everywhere; the steeper case for banking, supply, unrest and war only as a sensitivity when comparing scenarios.'],
   3: ['Shape of the road', 'Progress accelerates smoothly; the second half of the road takes the last phase, 1.25 × lead^0.45 years (AI Futures runs). Fixed and proportional versions become switches when comparing scenarios.'],
-  4: ['Capability thresholds', 'An S-curve for each hazard, fixed by two researched figures: the share already arrived by 2027, and the point on the road where nine tenths has arrived.'],
-  5: ['Risk already present in 2027', 'A researched share, per family, of unanswered capability already in today\'s rate. A late-year reader\'s rate can fall below today\'s.'],
+  4: ['Capability thresholds', 'An S-curve for each hazard, fixed by two researched figures: the share already arrived today, and the point on the road where nine tenths has arrived.'],
+  5: ['Risk already present today', 'A researched share, per family, of unanswered capability already in today\'s rate. A late-year reader\'s rate can fall below today\'s.'],
   6: ['Defence ahead of the threat', 'No figure for it: the lead is months.'],
   7: ['Share never answered', 'Constant, researched per hazard; zero and negative values tested for cyber.'],
   8: ['Speed of defence', 'One catch-up time in calendar years per family; no speed-up from AI.'],
@@ -252,7 +252,7 @@ const DEC = {
   16: ['Concern slider', 'Moves only the size of the risk, never the shape.'],
   17: ['Research plan', 'New brief (3 figures per hazard, 2 per family); pilot on payments outage, banking crisis and severe pandemic with independent checks; then one researcher per family.'],
   18: ['Old lead-time factors', 'Retire them from the engine; keep the files.'],
-  19: ['Years before 2027', 'Treat as 2027.'],
+  19: ['A year already past', 'Treat as the present.'],
   20: ['Checking and committing', 'Tests for continuity and for risk falling with pace; keep the ranking-reuse test; check the page in headless Chrome; commit each step; rebuild the site file uncommitted.'],
   21: ['Anchoring (new)', 'Keep the existing rates; scale the new shape so that automation in 2032 reproduces the existing transition figure; reject shapes whose scale factor is outside 1 to 5.'],
 };
