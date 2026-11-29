@@ -48,6 +48,8 @@ ul { margin: 6px 0; padding-left: 20px; max-width: 74ch; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend svg { flex: none; }
 svg text { fill: var(--text2); font-size: 12px; font-family: inherit; }
+.hd { cursor: ew-resize; touch-action: none; }
+.hd circle:hover { r: 11; }
 .tip { position: fixed; pointer-events: none; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 5px 8px; font-size: 12.5px; box-shadow: 0 2px 8px rgba(0,0,0,.18); display: none; z-index: 9; }
 .read { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 10px 0; }
 .read div { font-size: 13px; color: var(--text2); }
@@ -168,7 +170,7 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
 <section class="stop" data-title="8. When automation arrives">
   <h2>8. When automation arrives: the reader's own curve</h2>
   <p class="q">Question: is the reader's year exact, or the middle of a range the reader can shape?</p>
-  <p>You asked for a curve the reader can shape, as on Metaculus. The reader gives three dates: the middle one (the year in the header), a date by which they give automation a 10% chance, and one by which they give it 90%. The page draws the smooth curve through them. The buttons are ready-made ranges; moving either slider makes the curve your own.</p>
+  <p>You asked for a curve the reader can shape, as on Metaculus. The reader gives three dates: the middle one (the year in the header), a date by which they give automation a 10% chance, and one by which they give it 90%. The page draws the smooth curve through them. <b>Drag the three dots on the chart below</b>, or use the sliders. The buttons are ready-made ranges; moving a dot makes the curve your own.</p>
   <div class="opts" id="o_spread">
     <label><input type="radio" name="spread" value="exact"> Exact year</label>
     <label><input type="radio" name="spread" value="x2"> Half to double the time left</label>
@@ -196,7 +198,7 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
     <label><input type="radio" name="ex" value="old"> Evenly over the 3.5 years before automation, none after (today's engine)</label>
     <label><input type="radio" name="ex" value="custom"> My own curve</label>
   </div>
-  <p>The reader can also shape this curve. They give the total chance and three dates: when a tenth, half and nine tenths of that chance has passed. Moving any slider makes the curve your own. It then replaces the model's figure, whatever the view chosen in the header.</p>
+  <p>The reader can also shape this curve. They give the total chance and three dates: when a tenth, half and nine tenths of that chance has passed. <b>Drag the three green dots on the chart</b> to set the dates, and use the first slider for the total. Moving any of them makes the curve your own. It then replaces the model's figure, whatever the view chosen in the header.</p>
   <div class="sl"><span>Total chance</span><input type="range" id="x_tot" min="0" max="0.95" step="0.01"><b id="x_tot_v"></b></div>
   <div class="sl"><span>A tenth of it by</span><input type="range" id="x_10" min="2027" max="2070" step="0.5"><b id="x_10_v"></b></div>
   <div class="sl"><span>Half of it by</span><input type="range" id="x_50" min="2027.5" max="2080" step="0.5"><b id="x_50_v"></b></div>
@@ -403,6 +405,8 @@ function exCdf(kind, L) {
 
 // ---- Charts ----
 const tip = document.getElementById('tip');
+const chartScale = {};
+let drag = null;
 const pct = (x, d) => (x * 100).toFixed(d === undefined ? (Math.abs(x) < 0.02 ? 2 : 1) : d) + '%';
 const col = { s1: 'var(--s1)', s2: 'var(--s2)', s3: 'var(--s3)', n: 'var(--text2)' };
 function swatch(s) { return `<svg width="26" height="10"><line x1="1" y1="5" x2="25" y2="5" stroke="${s.color}" stroke-width="${s.width || 2}" stroke-dasharray="${s.dash || ''}" stroke-linecap="round"/></svg>`; }
@@ -410,7 +414,8 @@ function niceMax(v) { const e = Math.pow(10, Math.floor(Math.log10(v))), m = v /
 // series: [{name, color, dash, width, f(x), faint}], x in calendar years.
 function chart(id, o) {
   const el = document.getElementById(id), W = 760, H = o.h || 260, m = { l: 52, r: 14, t: 10, b: 28 };
-  const x0 = o.x0, x1 = o.x1, n = o.n || 240, xs = [];
+  const fz = drag && drag.id === id ? drag : null, x0 = fz ? fz.x0 : o.x0, x1 = fz ? fz.x1 : o.x1, n = o.n || 240, xs = [];
+  chartScale[id] = { x0, x1, W, m };
   for (let i = 0; i <= n; i++) xs.push(x0 + (x1 - x0) * i / n);
   const ys = o.series.map((s) => xs.map((x) => s.f(x)));
   let ymax = o.ymax || niceMax(Math.max(1e-9, ...ys.flat()) * 1.05), ymin = 0;
@@ -421,12 +426,12 @@ function chart(id, o) {
   for (let i = 0; i <= 4; i++) { const v = ymax * i / 4; g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)" stroke-width="1"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${fmt(v)}</text>`; }
   const step = (x1 - x0) > 16 ? 5 : (x1 - x0) > 8 ? 2 : 1;
   for (let x = Math.ceil(x0 / step) * step; x <= x1; x += step) g += `<text x="${X(x)}" y="${H - 8}" text-anchor="middle">${o.xfmt ? o.xfmt(x) : x}</text>`;
-  (o.vlines || []).forEach((v) => { if (v.x >= x0 && v.x <= x1) g += `<line x1="${X(v.x)}" x2="${X(v.x)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--text2)" stroke-width="1" stroke-dasharray="3 3"/><text x="${X(v.x) + 4}" y="${m.t + 11}">${v.label}</text>`; });
+  (o.vlines || []).forEach((v) => { if (v.x >= x0 && v.x <= x1) g += `<line x1="${X(v.x)}" x2="${X(v.x)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--text2)" stroke-width="1" stroke-dasharray="3 3"/><text x="${X(v.x) + 4}" y="${m.t + (o.handles ? 28 : 11)}">${v.label}</text>`; });
   o.series.forEach((s, k) => { const d = xs.map((x, i) => (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(clamp(ys[k][i], ymin, ymax)).toFixed(1)).join(''); g += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width || 2}" stroke-dasharray="${s.dash || ''}" stroke-linejoin="round" opacity="${s.faint ? 0.35 : 1}"/>`; });
   g += `<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" stroke="var(--text2)" stroke-width="1" visibility="hidden"/>`;
   const named = o.series.filter((s) => s.name);
-  el.innerHTML = `<h4>${o.title}</h4><div class="legend">${named.map((s) => `<span>${swatch(s)}${s.name}</span>`).join('')}</div><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${o.title}">${g}<rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/></svg>`;
-  const svg = el.querySelector('svg'), xh = svg.querySelector('.xh');
+  el.innerHTML = `<h4>${o.title}</h4><div class="legend">${named.map((s) => `<span>${swatch(s)}${s.name}</span>`).join('')}</div><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${o.title}">${g}<rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/>${(o.handles || []).filter((hd) => hd.x >= x0 && hd.x <= x1).map((hd) => `<g class="hd" data-chart="${id}" data-key="${hd.key}"><line x1="${X(hd.x)}" x2="${X(hd.x)}" y1="${m.t + 16}" y2="${H - m.b}" stroke="${hd.color}" stroke-width="1.5" stroke-dasharray="2 3"/><circle cx="${X(hd.x)}" cy="${H - m.b}" r="9" fill="${hd.color}" stroke="var(--surface)" stroke-width="2"/><text x="${X(hd.x)}" y="${m.t + 11}" text-anchor="middle" style="font-weight:600;fill:var(--text)">${hd.label}</text></g>`).join('')}</svg>`;
+  const svg = el.querySelector(':scope > svg'), xh = svg.querySelector('.xh');
   svg.onmousemove = (ev) => {
     const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W;
     const x = clamp(x0 + (px - m.l) / (W - m.l - m.r) * (x1 - x0), x0, x1);
@@ -495,7 +500,8 @@ function render() {
   const rr = ratios(st.spread), dA = rr ? dist3(S + rr[0] * L, A, S + rr[1] * L) : null;
   const dens = (x) => dA ? Math.max(0, (dA.cdf(x + 0.05) - dA.cdf(x - 0.05)) / 0.1) : 0;
   chart('c8c', { title: 'Chance that automation arrives in each year' + (dA ? '' : ' (exact year: all of it in ' + st.yr + ')'), x0: S, x1: Math.min(2090, Math.max(2045, (dA ? S + rr[1] * L : A) + 4)), h: 200, vlines: [{ x: A, label: 'middle' }],
-    series: [{ name: 'The reader\'s curve', color: col.s1, width: 3, f: dens }] });
+    series: [{ name: 'The reader\'s curve', color: col.s1, width: 3, f: dens }],
+    handles: (dA ? [{ key: 'q10', x: st.q10, label: '10%', color: col.s1 }] : []).concat([{ key: 'q50', x: A, label: dA ? '50%' : 'drag', color: col.s1 }], dA ? [{ key: 'q90', x: st.q90, label: '90%', color: col.s1 }] : []) });
   const leads = leadsFor(L, st.spread), sprd = spreadRate(hz, L, st.road, st.spread);
   const fan = st.spread === 'exact' ? [] : leads.map((l) => { const f = proposedRate(hz, l, st.road); return { color: col.n, width: 1, faint: true, f: f ? yearFn(f) : zero }; });
   chart('c8a', { title: `${NAMES[hz]}: ten possible dates and their average`, x0: S, x1: xEnd, band, vlines: vA,
@@ -520,7 +526,8 @@ function render() {
   const perYear = (F, P) => (x) => P * Math.max(0, F(x - S + 0.04) - F(x - S - 0.04)) / 0.08;
   const exSeries = [{ name: 'Proposal', color: col.s1, width: st.ex === 'new' ? 3 : 1.75, f: perYear(Fn, pX) }, { name: "Today's engine", color: col.s2, width: st.ex === 'old' ? 3 : 1.75, f: perYear(Fo, pX) }];
   if (own) exSeries.push({ name: 'My own curve', color: col.s3, width: 3, f: perYear(Fc, pC) });
-  chart('c9', { title: 'Chance of an existential catastrophe in each year', x0: S, x1: Math.max(2036, st.yr + 5, own ? st.x.q90 + 2 : 0), band, vlines: vA, series: exSeries });
+  chart('c9', { title: 'Chance of an existential catastrophe in each year', x0: S, x1: Math.max(2036, st.yr + 5, st.x.q90 + 2), band, vlines: vA, series: exSeries,
+    handles: [['10', 'a tenth'], ['50', 'half'], ['90', 'nine tenths']].map(([k, label]) => ({ key: 'x' + k, x: st.x['q' + k], label, color: col.s3 })) });
   const surv = (F, P) => { let s = 0; for (let i = 0; i < 60; i++) s += 1 - P * F((i + 0.5) / 12); return s / 60; };
   const trio = (f) => [f(Fo, pX), f(Fn, pX)].concat(own ? [f(Fc, pC)] : []).map((v) => pct(v, 0)).join(' / '), who = "today's engine / proposal" + (own ? ' / my own curve' : '');
   reads('r9', [[pct(pX, 0) + (own ? ' / ' + pct(pC, 0) : ''), 'total chance: the model' + (own ? ' / my own curve' : ', at this year and view')], [trio((F, P) => P * F(5)), 'of which inside the next five years: ' + who], [trio(surv), "share of an item's value that remains: " + who]]);
@@ -582,6 +589,28 @@ document.addEventListener('input', (e) => {
   } else return;
   render();
 });
+// Dragging a dot on a chart.
+const setRadio = (n, v) => { st[n] = v; document.querySelector(`input[name=${n}][value=${v}]`).checked = true; };
+const DRAGS = {
+  q10: (x) => { st.q10 = clamp(half(x), S + 0.5, st.yr); setRadio('spread', 'custom'); },
+  q90: (x) => { st.q90 = Math.max(half(x), st.yr + 1); setRadio('spread', 'custom'); },
+  q50: (x) => { st.yr = clamp(Math.round(x - 0.5), 2027, 2050); document.getElementById('yr').value = st.yr; document.getElementById('yrv').textContent = st.yr; },
+  x10: (x) => { st.x.q10 = Math.max(S, half(x)); st.x.q50 = Math.max(st.x.q50, st.x.q10 + 0.5); st.x.q90 = Math.max(st.x.q90, st.x.q50 + 0.5); },
+  x50: (x) => { st.x.q50 = Math.max(S + 0.5, half(x)); st.x.q10 = Math.min(st.x.q10, st.x.q50 - 0.5); st.x.q90 = Math.max(st.x.q90, st.x.q50 + 0.5); },
+  x90: (x) => { st.x.q90 = Math.max(S + 1, half(x)); st.x.q50 = Math.min(st.x.q50, st.x.q90 - 0.5); st.x.q10 = Math.min(st.x.q10, st.x.q50 - 0.5); },
+};
+document.addEventListener('pointerdown', (e) => {
+  const hd = e.target.closest && e.target.closest('.hd'); if (!hd) return;
+  const sc = chartScale[hd.dataset.chart]; drag = { id: hd.dataset.chart, key: hd.dataset.key, x0: sc.x0, x1: sc.x1 }; tip.style.display = 'none'; e.preventDefault();
+});
+document.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const svg = document.querySelector('#' + drag.id + ' > svg'), r = svg.getBoundingClientRect(), sc = chartScale[drag.id];
+  const px = (e.clientX - r.left) / r.width * sc.W, x = sc.x0 + (px - sc.m.l) / (sc.W - sc.m.l - sc.m.r) * (sc.x1 - sc.x0);
+  if (drag.key[0] === 'x') { st.ex = 'custom'; st.xTouched = true; document.querySelector('input[name=ex][value=custom]').checked = true; }
+  DRAGS[drag.key](x); render();
+});
+document.addEventListener('pointerup', () => { if (drag) { drag = null; render(); } });
 document.getElementById('reset').onclick = () => { st.shape[st.hz] = { ...SHAPE0[st.hz] }; render(); };
 document.getElementById('copy').onclick = async () => {
   const out = document.getElementById('out'); out.select();
