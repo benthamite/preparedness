@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI timing: state and transition risk</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f5f2; --surface: #ffffff; --text: #191919; --text2: #666666; --rule: #dddbd5;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --band: #eef3fa; --warn: #a14a00; --rec: #e8f1fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #121212; --surface: #191919; --text: #efefef; --text2: #9c9c9c; --rule: #333333;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --band: #1d2530; --warn: #f0a060; --rec: #1b2a3d;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+header { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--rule); padding: 10px 16px; }
+header h1 { font-size: 17px; margin: 0 0 8px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; font-size: 14px; }
+.controls label { display: flex; gap: 6px; align-items: center; }
+select, input[type=text] { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 2px 6px; }
+input[type=range] { width: 170px; }
+main { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 16px; max-width: 1180px; margin: 0 auto; padding: 16px; }
+nav button { display: block; width: 100%; text-align: left; font: inherit; font-size: 14px; color: inherit; background: none; border: 0; border-left: 3px solid transparent; padding: 6px 10px; cursor: pointer; }
+nav button.on { border-left-color: var(--s1); background: var(--surface); font-weight: 600; }
+nav { position: sticky; top: 236px; align-self: start; }
+.acurve { flex: 1 1 100%; max-width: 760px; }
+.acurve .chart { margin: 2px 0 0; }
+section.stop { display: none; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 18px 22px; }
+section.stop.on { display: block; }
+h2 { font-size: 20px; margin: 0 0 4px; }
+h3 { font-size: 15px; margin: 18px 0 6px; }
+p { margin: 8px 0; max-width: 74ch; }
+ul { margin: 6px 0; padding-left: 20px; max-width: 74ch; }
+.q { color: var(--text2); margin-bottom: 12px; }
+.look { border-left: 3px solid var(--s3); padding: 2px 12px; margin: 12px 0; }
+.note { color: var(--text2); font-size: 13.5px; }
+.warn { color: var(--warn); font-size: 14px; }
+.opts { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0; font-size: 14.5px; }
+.opts label { display: flex; gap: 5px; align-items: center; }
+.sl { display: grid; grid-template-columns: 210px 180px 140px; gap: 8px; align-items: center; font-size: 14px; margin: 4px 0; }
+.chart { margin: 14px 0 4px; }
+.chart h4 { font-size: 14px; margin: 0 0 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--text2); margin: 2px 0; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend svg { flex: none; }
+svg text { fill: var(--text2); font-size: 12px; font-family: inherit; }
+.hd { cursor: ew-resize; touch-action: none; }
+.hd circle:hover { r: 11; }
+.tip { position: fixed; pointer-events: none; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 5px 8px; font-size: 12.5px; box-shadow: 0 2px 8px rgba(0,0,0,.18); display: none; z-index: 9; }
+.read { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 10px 0; }
+.read div { font-size: 13px; color: var(--text2); }
+.read b { display: block; font-size: 20px; color: var(--text); font-weight: 600; }
+.dec { background: var(--rec); border-radius: 6px; padding: 10px 14px; margin: 10px 0; }
+.dec .t { font-weight: 600; }
+.dec .r { margin: 2px 0 6px; }
+.dec .c { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 14px; }
+.dec input[type=text] { flex: 1 1 240px; }
+table { border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+th, td { text-align: right; padding: 4px 12px; border-bottom: 1px solid var(--rule); }
+th:first-child, td:first-child { text-align: left; }
+.navrow { display: flex; justify-content: space-between; margin-top: 18px; }
+button.b { font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--surface); color: inherit; cursor: pointer; }
+textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monospace; color: inherit; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 8px; }
+@media (max-width: 800px) { main { grid-template-columns: 1fr; } nav { position: static; display: flex; flex-wrap: wrap; } nav button { width: auto; } .sl { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>AI timing in the preparedness model: state risk and transition risk</h1>
+  <div class="controls">
+    <label>Hazard <select id="hz"></select></label>
+    <label>View <select id="concern"><option value="lo">careful sceptic</option><option value="mid" selected>central</option><option value="hi">highly concerned</option></select></label>
+    <button class="b" id="reset" title="Put this hazard's figures back">Reset figures</button>
+    <div class="acurve"><div class="note"><b>When automation arrives.</b> Drag the three dots to shape your curve. <span id="yrv"></span></div><div class="chart" id="cA"></div></div>
+  </div>
+</header>
+<main>
+<nav id="nav"></nav>
+<div id="stops">
+
+<section class="stop" data-title="1. The framework">
+  <h2>1. Two kinds of risk</h2>
+  <p class="q">Question: how does a hazard's yearly risk depend on how far AI has got, and on how fast it is moving?</p>
+  <p>The model follows a distinction from Bostrom, worked out by Trammell and Aschenbrenner (2026).</p>
+  <ul>
+    <li><b>State risk</b> comes from the capabilities that exist. It is there every year they exist, whether or not anything new is arriving.</li>
+    <li><b>Transition risk</b> comes from change: new capability that defences have not yet caught up with. The faster capability arrives, the more of it is unanswered at any moment.</li>
+  </ul>
+  <p>A hazard's yearly rate is today's rate, plus the state risk AI adds, plus the transition risk.</p>
+  <div class="chart" id="c1"></div>
+  <div class="look"><b>What to look for.</b> The gap between the two solid lines is transition risk. It swells while capability is arriving fast and shrinks as defences catch up. The lower line is what would remain if they had caught up completely. Drag the middle dot at the top: an earlier date makes the gap taller and shorter-lived.</div>
+  <div class="decs" data-ids="1"></div>
+</section>
+
+<section class="stop" data-title="2. The freeze test">
+  <h2>2. Telling the two apart: the freeze test</h2>
+  <p class="q">Question: for a given hazard, how much of the added risk is state risk and how much is transition risk?</p>
+  <p>The paper's test is to stop progress and see what is left. In the paper, transition risk vanishes the moment progress stops. Here it fades over a catch-up time, because defences do not appear on the day progress pauses. So the test has a time dimension: stop progress, wait for defences to catch up, and see what remains. What faded was transition risk. What remains is state risk.</p>
+  <div class="sl"><span>Progress stops in</span><input type="range" id="fz" min="2027.5" max="2045" step="any"><b id="fz_v"></b></div>
+  <div class="sl"><span>State risk: share never answered</span><input type="range" id="p_phi" min="0" max="0.8" step="0.01"><b id="p_phi_v"></b></div>
+  <div class="sl"><span>Catch-up time (years to halve)</span><input type="range" id="p_h" min="0.5" max="10" step="0.1"><b id="p_h_v"></b></div>
+  <div class="chart" id="c2"></div>
+  <div class="look"><b>What to look for.</b> After progress stops, the rate falls towards a level and stays there. Raise the share never answered and that level rises. Lengthen the catch-up time and the fall takes longer. These two figures are what the research would be asked for, hazard by hazard.</div>
+  <p class="note">For cyber attacks, the argument that state risk is positive: with progress frozen, capable attackers and unpatched systems still exist. Whether AI adds to that lasting part, or reduces it, is an open question the research has to argue.</p>
+  <div class="decs" data-ids="2,4,5"></div>
+</section>
+
+<section class="stop" data-title="3. Speed">
+  <h2>3. Does faster mean riskier?</h2>
+  <p class="q">Question: does transition risk rise in proportion to the speed of progress, or more than in proportion?</p>
+  <p>The paper writes transition risk as speed raised to a power. At a power of 1, doubling the speed doubles the yearly risk for half as long: the total is the same. Above 1, a fast transition is worse in total too. The paper gives two reasons the power could exceed 1: society can absorb crises one at a time but not all at once, and safety measures fit the threats of the day worse when things change fast. Nobody has measured it.</p>
+  <div class="sl"><span>Power on speed</span><input type="range" id="p_g" min="1" max="2" step="0.01"><b id="p_g_v"></b></div>
+  <p>The chart puts three readers side by side, with automation in 2029, 2032 and 2045. The curve at the top does not apply here.</p>
+  <div class="chart" id="c3"></div>
+  <table id="t3"></table>
+  <div class="look"><b>What to look for.</b> The earlier the date, the higher the peak, at any power. The total over the whole road is another matter. At a power of 1 the slow road has the larger total, because its state risk lasts more years. Raise the power and the gap narrows. For some hazards the fast road overtakes before the power reaches 2; for others it never does.</div>
+  <div class="decs" data-ids="3"></div>
+</section>
+
+<section class="stop" data-title="4. The road">
+  <h2>4. The shape of the road</h2>
+  <p class="q">Question: if automation is further away, does progress slow down evenly, or is the last phase always about the same length?</p>
+  <div class="opts">
+    <label><input type="radio" name="road" value="borrowed"> Last phase grows slowly with the time left (recommended)</label>
+    <label><input type="radio" name="road" value="fixed"> Last phase fixed at 3.5 years</label>
+    <label><input type="radio" name="road" value="prop"> Steady progress all the way</label>
+  </div>
+  <p>Speed is what drives transition risk, so the shape of the road matters. In every option progress speeds up smoothly. They differ in how late the second half of the road comes. The AI Futures Project's own runs say later timelines mean a slower last phase, but far less than in proportion: about 2 years with 3 years left, 3 with 8, 5 with 23.</p>
+  <div class="chart" id="c4a"></div>
+  <div class="chart" id="c4b"></div>
+  <div class="look"><b>What to look for.</b> Drag the middle dot to 2045. With steady progress the risk builds early. With a short last phase, most of the rise waits for the final years, and the next five years look calmer.</div>
+  <div class="decs" data-ids="8"></div>
+</section>
+
+<section class="stop" data-title="5. Each hazard's capability">
+  <h2>5. When each hazard's capability arrives</h2>
+  <p class="q">Question: where on the road does the capability behind this hazard arrive, and how much is here already?</p>
+  <p>Each hazard's capability arrives along an S-curve, fixed by two researched figures: how much of it has already arrived today, and the point on the road where nine tenths has. Neither is a calendar year. The first describes today and is the same for every reader. The second moves with the reader's curve. A third figure says how much of today's rate is transition risk from capability that has already arrived. The values here are placeholders.</p>
+  <div class="sl"><span>Already arrived today (share)</span><input type="range" id="p_a0" min="0.01" max="0.6" step="0.01"><b id="p_a0_v"></b></div>
+  <div class="sl"><span>Nine tenths arrived at (share of road)</span><input type="range" id="p_peak" min="0.1" max="1" step="0.01"><b id="p_peak_v"></b></div>
+  <div class="sl"><span>Share of today's rate that is transition risk</span><input type="range" id="p_s0" min="0" max="0.8" step="0.01"><b id="p_s0_v"></b></div>
+  <div class="chart" id="c5"></div>
+  <div class="look"><b>What to look for.</b> Lower the share already arrived and the whole rise comes later. Raise the last slider and the first years flatten or dip, as defences absorb what has already arrived. The rate can fall only as far as the part of today's rate that has nothing to do with AI.</div>
+  <div class="decs" data-ids="6,7"></div>
+</section>
+
+<section class="stop" data-title="6. After automation">
+  <h2>6. After automation, and against today's engine</h2>
+  <p class="q">Question: what happens to the rate once automation has arrived?</p>
+  <p>Nothing special happens in the month automation arrives. After it, the rate is pulled towards the existing post-automation rate. The pull starts at nothing and is half complete after one catch-up time. Today's engine instead drops the rate within a month.</p>
+  <div class="chart" id="c6"></div>
+  <div class="read" id="r6"></div>
+  <p>The model does not make the world after a rushed transition worse. Sources assert that it would be, and almost none put a number on it.</p>
+  <div class="decs" data-ids="9,10,19"></div>
+</section>
+
+<section class="stop" data-title="7. Sizes">
+  <h2>7. Where the sizes come from</h2>
+  <p class="q">Question: the framework gives a shape. What sets how big the risk is?</p>
+  <p>The existing research gives three rates per hazard: today's, during the transition, and after automation, each for a sceptic, a central and a concerned view. Those stay. The new shape is scaled so that, for automation in mid-2032, the rate over the last 3.5 years averages the existing transition figure. The view chosen at the top moves only these sizes, never the shape.</p>
+  <div class="read" id="r7"></div>
+  <div class="chart" id="c7"></div>
+  <div class="look"><b>What to look for.</b> The scale factor says how large the risk would be if nothing had been answered. If a hazard's figures push it outside 1 to 5, they contradict the existing transition rate, and the research check would reject them.</div>
+  <div class="decs" data-ids="11,12,17"></div>
+</section>
+
+<section class="stop" data-title="8. The reader's curve">
+  <h2>8. When automation arrives: the reader's curve</h2>
+  <p class="q">Question: how should the reader say when automation arrives?</p>
+  <p>The curve at the top is the reader's only input for timing. It says how likely automation is to arrive in each year. The reader shapes it by dragging three dots: the dates by which they give automation a 10%, 50% and 90% chance.</p>
+  <p>Stops 1 to 7 draw the risk for the middle date alone, so that each mechanism stays visible. This stop and stop 10 use the whole curve: the model runs ten dates drawn evenly from it and averages them.</p>
+  <p>Starting shapes: <button class="b" data-preset="x2">Narrow (half to double the time left)</button> <button class="b" data-preset="aif">Default (0.4 to 3 times)</button> <button class="b" data-preset="wide">Wide (a quarter to 8 times)</button></p>
+  <div class="chart" id="c8a"></div>
+  <div class="chart" id="c8b"></div>
+  <div class="look"><b>What to look for.</b> Widen the curve and the average line flattens. In the second chart the line for the middle date alone swings hard as that date moves. With a wide curve, a reader whose middle date is 2040 still gets some chance that automation comes inside the next five years.</div>
+  <div class="decs" data-ids="13,15,16"></div>
+</section>
+
+<section class="stop" data-title="9. Existential catastrophe">
+  <h2>9. Existential catastrophe</h2>
+  <p class="q">Question: over which years should the chance of an existential catastrophe be spread?</p>
+  <p>The model has one figure for the total chance that such a catastrophe ever happens. The question here is in which years that chance sits. It matters because an item is worth something only while no such catastrophe has happened, and the list plans for the next five years.</p>
+  <div class="opts">
+    <label><input type="radio" name="ex" value="new"> From one year before automation to three years after, most of it just after (recommended default)</label>
+    <label><input type="radio" name="ex" value="old"> Evenly over the 3.5 years before automation, none after (today's engine)</label>
+    <label><input type="radio" name="ex" value="custom"> My own curve</label>
+  </div>
+  <p>The reader can shape this curve too. <b>Drag the three green dots on the chart</b> to set when a tenth, half and nine tenths of the chance has passed. The slider sets the total. A curve the reader has shaped replaces the model's figure, whatever the view chosen at the top.</p>
+  <div class="sl"><span>Total chance</span><input type="range" id="x_tot" min="0" max="0.95" step="0.01"><b id="x_tot_v"></b></div>
+  <div class="chart" id="c9"></div>
+  <div class="read" id="r9"></div>
+  <p>Why the default is later than today's engine: in the AI Futures Project's account, people lose control around superintelligence, but the deaths come after people have stopped being needed for any work.</p>
+  <div class="decs" data-ids="14"></div>
+</section>
+
+<section class="stop" data-title="10. What reaches the list">
+  <h2>10. What reaches the list</h2>
+  <p class="q">The ranking uses one number per hazard: the average change in its yearly probability over the planning horizon.</p>
+  <div class="chart" id="c10"></div>
+  <h3>All hazards, for the curve at the top</h3>
+  <table id="t10"></table>
+  <p class="note">Percentage points a year, averaged over the five years from 2027, at the view chosen above. The hazards' figures are placeholders.</p>
+  <div class="decs" data-ids="18,20,21"></div>
+</section>
+
+<section class="stop" data-title="11. Your decisions">
+  <h2>11. Your decisions</h2>
+  <p>Everything you marked on the way. Copy it and paste it into the session.</p>
+  <textarea id="out" readonly></textarea>
+  <p><button class="b" id="copy">Copy</button> <span class="note" id="copied"></span></p>
+  <h3>Settled or dropped since the first tour</h3>
+  <ul>
+    <li>No safe speed for war, and no figure for defence that starts ahead of the threat.</li>
+    <li>Learning from smaller incidents stays out: it lies outside this framework and nothing measures it.</li>
+    <li>The model's start stays at the beginning of 2027. Periodic updates with re-researched rates are recorded as a later task.</li>
+    <li>The curves of the first tour had straight segments and corners. Every curve here is smooth.</li>
+  </ul>
+</section>
+
+<p class="note" style="margin-top:14px">Sizes (today's, transition and post-automation rates, and the existential figure) are the engine's own. Each hazard's figures (state share, catch-up time, power on speed, arrival, share of today's rate) are placeholders chosen for illustration. The research would replace them.</p>
+</div>
+</main>
+<div class="tip" id="tip"></div>
+
+<script>
+'use strict';
+// ---- Data: the engine's central AI figures for the United States (data/model.json) ----
+const D = {"startYear":2027,"T":3.5,"R":2,"leads":[1,3,5,8,12,20,30],"afterShare":[0.9,0.8,0.7,0.45,0.2,0.05,0],"pX":{"lo":0.01,"mid":0.2,"hi":0.8},"exF":[1.6,1.35,1.15,1,0.8,0.58,0.42],"hz":{"pandemicSevere":{"now":{"lo":0.001,"mid":0.004,"hi":0.015},"tr":{"lo":0.002,"mid":0.015,"hi":0.1},"af":{"lo":0.00005,"mid":0.001,"hi":0.02},"f":[1.7,1.15,1,0.93,0.86,0.76,0.72]},"cyberOutage":{"now":{"lo":0.0001,"mid":0.001,"hi":0.008},"tr":{"lo":0.0005,"mid":0.01,"hi":0.05},"af":{"lo":0.00002,"mid":0.0003,"hi":0.005},"f":[2.9,1.3,1,0.9,0.78,0.65,0.6]},"paymentsOutage":{"now":{"lo":0.0003,"mid":0.005,"hi":0.03},"tr":{"lo":0.0005,"mid":0.025,"hi":0.1},"af":{"lo":0.00003,"mid":0.0003,"hi":0.005},"f":[2.45,1.3,1,0.75,0.5,0.38,0.33]},"aiFraud":{"now":{"lo":0.03,"mid":0.06,"hi":0.1},"tr":{"lo":0.05,"mid":0.12,"hi":0.3},"af":{"lo":0.01,"mid":0.05,"hi":0.2},"f":[1.35,1.05,1,0.97,0.92,0.86,0.8]},"bankingCrisis":{"now":{"lo":0.001,"mid":0.0015,"hi":0.005},"tr":{"lo":0.001,"mid":0.005,"hi":0.03},"af":{"lo":0.0003,"mid":0.001,"hi":0.01},"f":[2,1.2,1,0.88,0.76,0.67,0.63]},"civilUnrest":{"now":{"lo":0.003,"mid":0.008,"hi":0.02},"tr":{"lo":0.004,"mid":0.02,"hi":0.08},"af":{"lo":0.001,"mid":0.006,"hi":0.04},"f":[1.75,1.15,1,0.87,0.72,0.6,0.55]},"greatPowerWar":{"now":{"lo":0.004,"mid":0.016,"hi":0.035},"tr":{"lo":0.006,"mid":0.04,"hi":0.12},"af":{"lo":0.001,"mid":0.005,"hi":0.025},"f":[1.9,1.15,1,0.97,0.9,0.82,0.77]}}};
+const NAMES = { pandemicSevere: 'Severe pandemic', cyberOutage: 'Cyber-caused blackout', paymentsOutage: 'Payments outage', aiFraud: 'Fraud', bankingCrisis: 'Banking crisis', civilUnrest: 'Civil unrest', greatPowerWar: 'Great-power war' };
+// Placeholder figures, for illustration only. phi: state share; h: catch-up time; g: power on speed;
+// a0: share of capability already arrived; peak: share of the road where 90% has arrived; s0: share of today's rate that is transition risk.
+const SHAPE0 = {
+  pandemicSevere: { a0: 0.25, peak: 0.7, phi: 0.25, h: 4,   g: 1.2, s0: 0.1 },
+  cyberOutage:    { a0: 0.25, peak: 0.6, phi: 0.3,  h: 1.5, g: 1.2, s0: 0.3 },
+  paymentsOutage: { a0: 0.3,  peak: 0.5, phi: 0.2,  h: 1.5, g: 1.2, s0: 0.3 },
+  aiFraud:        { a0: 0.25, peak: 1.0, phi: 0.5,  h: 2,   g: 1.0, s0: 0.3 },
+  bankingCrisis:  { a0: 0.02, peak: 1.0, phi: 0.15, h: 3,   g: 1.5, s0: 0 },
+  civilUnrest:    { a0: 0.01, peak: 1.0, phi: 0.2,  h: 6,   g: 1.5, s0: 0 },
+  greatPowerWar:  { a0: 0.01, peak: 1.0, phi: 0.15, h: 3,   g: 1.7, s0: 0 },
+};
+const S = 2027, REF_L = 5, REF_FROM = 1.5;
+const leadOf = (yr) => yr + 0.5 - S;
+const dateText = (d) => d.toFixed(1);
+const DEC = {
+  1: ['Framework', 'Yearly risk = today\'s rate + state risk + transition risk, after Bostrom and Trammell and Aschenbrenner. You approved this.'],
+  2: ['Transition risk fades, it does not vanish', 'When progress stops, transition risk halves every catch-up time. In the paper it vanishes at once.'],
+  3: ['Power on speed', 'An explicit figure between 1 and 2 for each family of hazards, argued by the research as a judgment, and labelled as one. You approved this.'],
+  4: ['State risk', 'For each hazard, the share of arrived capability that is never answered. Constant; zero and negative values tested for cyber.'],
+  5: ['Catch-up time', 'One per family, in calendar years. AI does not speed it up, because deployment is the bottleneck.'],
+  6: ['Capability arrival', 'An S-curve for each hazard, fixed by two researched figures: the share already arrived today, and the point on the road where nine tenths has arrived. You approved the S-curve.'],
+  7: ['Transition risk already present', 'A researched share, per family, of today\'s rate that is transition risk from capability already arrived.'],
+  8: ['Shape of the road', 'Progress accelerates smoothly; the second half of the road takes the last phase, 1.25 × (time left)^0.45 years, from the AI Futures runs. The other two shapes become switches when comparing scenarios.'],
+  9: ['After automation', 'A gradual pull to the existing post-automation rate, half complete after one catch-up time. No drop, no corner.'],
+  10: ['A worse world after a rush', 'Not built in.'],
+  11: ['Sizes', 'Keep the existing rates; scale the shape so that automation in mid-2032 reproduces the existing transition figure; reject figures whose scale factor is outside 1 to 5.'],
+  12: ['The view slider', 'Moves only the size of the risk, never the shape.'],
+  13: ['Timing input', 'A curve the reader shapes by dragging three dates (10%, 50%, 90%); no separate year. Default width: 0.4 to 3 times the time left. One date shared by all hazards. You asked for this.'],
+  14: ['Existential catastrophe', 'Default: one total chance, lower for later dates, spread from one year before automation to three years after. The reader can replace it with their own curve. You asked for this.'],
+  15: ['What the date means', 'AI at least as good as top experts at virtually all cognitive tasks, in place of full labour automation. It is the milestone published forecasts use, and the risks track it. The model places the physical build-out about a year later.'],
+  16: ['The real page', 'Show the curve, with its finer controls and the existential curve behind an "adjust" control.'],
+  17: ['Uncertainty in the hazards\' figures', 'The headline uses each figure\'s average; the sampled pass draws them.'],
+  18: ['Research plan', 'A new brief built on the freeze test. Per hazard: state share and the two arrival figures. Per family: catch-up time, power on speed, share of today\'s rate. Pilot on payments outage, banking crisis and severe pandemic, each independently checked; then one researcher per family.'],
+  19: ['Old lead-time factors', 'Retire them from the engine; keep the files.'],
+  20: ['Checking and committing', 'Tests for a smooth curve at automation and for yearly risk rising with speed; keep the ranking-reuse test; check the page in headless Chrome; commit each step; rebuild the site file uncommitted.'],
+  21: ['Order of the four changes', 'Start this research, build the time-cost and discount-rate changes while it runs, then build this change, then the scenario comparison.'],
+};
+
+// ---- State ----
+const st = { hz: 'pandemicSevere', yr: 2032, concern: 'mid', road: 'borrowed', spread: 'aif', ex: 'new', fz: 2030, shape: JSON.parse(JSON.stringify(SHAPE0)), dec: { 1: { c: 'approve' }, 3: { c: 'approve' } }, stop: 0 };
+try { const s = JSON.parse(localStorage.getItem('tour2Dec') || 'null'); if (s && typeof s === 'object') st.dec = s; } catch (e) {}
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const val = (t) => t[st.concern];
+const rates = (hz) => { const r = D.hz[hz]; return { now: val(r.now), tr: val(r.tr), af: val(r.af) }; };
+
+// ---- Today's engine (src/model.mjs, aiShift) ----
+function leadFactor(leads, values, L) {
+  if (L <= leads[0]) return values[0];
+  for (let i = 1; i < leads.length; i++) if (L <= leads[i]) return values[i - 1] + (values[i] - values[i - 1]) * (L - leads[i - 1]) / (leads[i] - leads[i - 1]);
+  return values[values.length - 1];
+}
+function currentRate(hz, L) {
+  const { now, tr, af } = rates(hz), T = D.T, R = D.R;
+  const f = leadFactor(D.leads, D.hz[hz].f, L), share = leadFactor(D.leads, D.afterShare, L);
+  const peak = clamp(now + (tr - now) * f, 0, 1);
+  return (u) => {
+    if (u >= L) return af + (tr - af) * share * Math.max(0, 1 - (u - L) / T);
+    const tb = L - T;
+    const x = u >= tb ? 1 : u >= tb - R ? (u - (tb - R)) / R : 0;
+    return now + (peak - now) * x;
+  };
+}
+
+// ---- The model: state risk plus transition risk ----
+function lastPhase(kind, L) { return Math.min(kind === 'fixed' ? 3.5 : 1.25 * Math.pow(L, 0.45), 0.7 * L); }
+// Share of the road covered: an exponential whose second half takes the last
+// phase. It keeps going past 1 after automation. `stopAt` freezes progress.
+function road(kind, L, stopAt) {
+  const g = kind === 'prop' ? 0.5 : Math.min(0.5, lastPhase(kind, L) / L);
+  let a = 0;
+  if (g < 0.499) { let lo = 0, hi = 80; for (let i = 0; i < 60; i++) { a = (lo + hi) / 2; if (Math.expm1(a * (1 - g)) / Math.expm1(a) > 0.5) lo = a; else hi = a; } }
+  const c = (u) => u <= 0 ? 0 : Math.min(5, a < 1e-6 ? u / L : Math.expm1(a * u / L) / Math.expm1(a));
+  return stopAt === undefined ? c : (u) => c(Math.min(u, stopAt));
+}
+const DT = 1 / 24, UEND = 34, NSTEP = Math.round(UEND / DT);
+// Capability arrived (o) and the part not yet answered (B), for 34 years from 2027.
+function simulate(p, L, kind, stopAt) {
+  const c = road(kind, L, stopAt), lg = (x) => Math.log(x / (1 - x)), kk = (lg(0.9) - lg(p.a0)) / p.peak, mid = -lg(p.a0) / kk;
+  const off = (x) => 1 / (1 + Math.exp(-kk * (x - mid))), k = Math.LN2 / p.h;
+  let o = off(0), B = Math.min(p.b0 || 0, o);
+  const o_ = [o], B_ = [B];
+  for (let i = 1; i <= NSTEP; i++) { const o2 = off(c(i * DT)); B = B * Math.exp(-k * DT) + (o2 - o) * Math.exp(-k * DT / 2); o = o2; o_.push(o); B_.push(B); }
+  const at = (arr) => (u) => { const x = clamp(u / DT, 0, NSTEP), i = Math.min(NSTEP - 1, Math.floor(x)); return arr[i] + (arr[i + 1] - arr[i]) * (x - i); };
+  return { o: at(o_), B: at(B_), o0: o_[0], B0: B_[0] };
+}
+// State part and transition part of the shape. Transition risk is the unanswered
+// capability raised to the power on speed, measured against its usual size on the
+// reference road, so that the power changes nothing at the reference speed.
+const statePart = (p, s) => (u) => p.phi * (s.o(u) - s.o0);
+const transPart = (p, s, Bref) => (u) => (1 - p.phi) * Bref * (Math.pow(Math.max(s.B(u), 0) / Bref, p.g) - Math.pow(s.B0 / Bref, p.g));
+// Calibration on the reference road (automation in mid-2032): the usual unanswered
+// stock, the scale factor that reproduces the transition figure, and the unanswered
+// stock present today that accounts for the stated share of today's rate.
+const CAL = new Map();
+function calib(hz, kind) {
+  const key = hz + kind; if (CAL.has(key)) return CAL.get(key);
+  const q = st.shape[hz], { now, tr } = rates(hz), d = tr - now;
+  let b0 = 0, res = null;
+  for (let it = 0; it < 6; it++) {
+    const p = { ...q, b0 }, s = simulate(p, REF_L, kind);
+    let sb = 0, m = 0; for (let u = REF_FROM + DT / 2; u < REF_L; u += DT) { sb += s.B(u); m++; }
+    const Bref = sb / m; if (!(Bref > 1e-4)) { res = null; break; }
+    const sp = statePart(p, s), tp = transPart(p, s, Bref);
+    let sg = 0; for (let u = REF_FROM + DT / 2; u < REF_L; u += DT) sg += sp(u) + tp(u);
+    const avg = sg / m; if (!(avg > 0.02)) { res = null; break; }
+    const N = 1 / avg; res = { p, Bref, N };
+    const want = d > 0 && q.s0 > 0 ? Bref * Math.pow(q.s0 * now / (d * N * (1 - q.phi) * Bref), 1 / q.g) : 0;
+    b0 = Math.min(q.a0, want);
+  }
+  CAL.set(key, res); return res;
+}
+// The rate path for one automation date: the total, and today's rate plus state risk alone.
+function parts(hz, L, kind, stopAt) {
+  const cal = calib(hz, kind); if (!cal) return null;
+  const { p, Bref, N } = cal, { now, tr, af } = rates(hz), d = tr - now;
+  const s = simulate(p, L, kind, stopAt), sp = statePart(p, s), tp = transPart(p, s, Bref);
+  // After automation the rate is pulled towards the post-automation rate; the
+  // pull starts at nothing and is half complete after one catch-up time.
+  const pull = (r, u) => stopAt !== undefined || u <= L ? r : r + (af - r) * (1 - Math.pow(2, -Math.pow((u - L) / p.h, 2)));
+  return { total: (u) => pull(Math.max(0, now + d * N * (sp(u) + tp(u))), u), state: (u) => pull(Math.max(0, now + d * N * sp(u)), u), N, sim: s };
+}
+const proposedRate = (hz, L, kind) => { const P = parts(hz, L, kind); return P ? P.total : null; };
+const Z10 = [-1.645, -1.036, -0.674, -0.385, -0.126, 0.126, 0.385, 0.674, 1.036, 1.645];
+const SPREADS = { x2: [0.5, 2], aif: [0.4, 3], wide: [0.25, 8] };
+const KQ = 1.2816;
+function Phi(z) { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2), q = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - q : q; }
+// The smooth curve through three dates: 10%, 50% and 90%. It leans towards the longer side.
+function dist3(a, m, b) {
+  const d1 = m - a, d2 = b - m, r = d2 / d1;
+  if (Math.abs(Math.log(r)) < 1e-3) { const sg = d1 / KQ; return { X: (z) => m + sg * z, cdf: (u) => Phi((u - m) / sg) }; }
+  if (r > 1) { const sg = Math.log(r) / KQ, e = d1 * r / (r - 1), t0 = m - e; return { X: (z) => t0 + e * Math.exp(sg * z), cdf: (u) => u <= t0 ? 0 : Phi(Math.log((u - t0) / e) / sg) }; }
+  const sg = -Math.log(r) / KQ, e = d2 / (1 - r), t1 = m + e;
+  return { X: (z) => t1 - e * Math.exp(-sg * z), cdf: (u) => u >= t1 ? 1 : 1 - Phi(Math.log((t1 - u) / e) / sg) };
+}
+// The 10% and 90% dates as multiples of the time left.
+function ratios() {
+  if (st.spread !== 'custom') return SPREADS[st.spread];
+  const L = leadOf(st.yr);
+  return [clamp((st.q10 - S) / L, 0.03, 0.97), Math.max(1.03, (st.q90 - S) / L)];
+}
+function leadsFor(L) { const r = ratios(), d = dist3(r[0] * L, L, r[1] * L); return Z10.map((z) => Math.max(0.25, d.X(z))); }
+function curveRate(hz, L, kind) {
+  const fs = leadsFor(L).map((l) => proposedRate(hz, l, kind));
+  if (fs.some((f) => f === null)) return null;
+  return (u) => fs.reduce((a, f) => a + f(u), 0) / fs.length;
+}
+const shift5 = (f, now) => { let s = 0; for (let i = 0; i < 60; i++) s += f((i + 0.5) / 12); return s / 60 - now; };
+
+// ---- Existential ----
+function pExist(L) { const p0 = Math.min(val(D.pX), 0.999999), o = p0 / (1 - p0) * leadFactor(D.leads, D.exF, L); return o / (1 + o); }
+function exCdf(kind, L) {
+  if (kind === 'custom') { const d = dist3(st.x.q10 - S, st.x.q50 - S, st.x.q90 - S), c0 = d.cdf(0); return (u) => c0 >= 1 ? 1 : (d.cdf(Math.max(u, 0)) - c0) / (1 - c0); }
+  if (kind === 'old') { const from = Math.max(0, L - D.T); return (u) => L > from ? clamp((u - from) / (L - from), 0, 1) : 1; }
+  // A smooth hump over the four years, highest about half a year after automation.
+  const a = L - 1, b = L + 3;
+  const C = (u) => { const x = clamp((u - a) / (b - a), 0, 1), y = 1 - x; return 20 * x ** 3 * y ** 3 + 15 * x ** 4 * y ** 2 + 6 * x ** 5 * y + x ** 6; };
+  const c0 = C(0);
+  return (u) => (C(Math.max(u, 0)) - c0) / (1 - c0);
+}
+
+// ---- Charts ----
+const tip = document.getElementById('tip');
+const chartScale = {};
+let drag = null;
+const pct = (x, d) => (x * 100).toFixed(d === undefined ? (Math.abs(x) < 0.02 ? 2 : 1) : d) + '%';
+const col = { s1: 'var(--s1)', s2: 'var(--s2)', s3: 'var(--s3)', n: 'var(--text2)' };
+function swatch(s) { return `<svg width="26" height="10"><line x1="1" y1="5" x2="25" y2="5" stroke="${s.color}" stroke-width="${s.width || 2}" stroke-dasharray="${s.dash || ''}" stroke-linecap="round"/></svg>`; }
+function niceMax(v) { const e = Math.pow(10, Math.floor(Math.log10(v))), m = v / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e; }
+// series: [{name, color, dash, width, f(x), faint}], x in calendar years.
+function chart(id, o) {
+  if (!document.getElementById(id).offsetParent) return;
+  const el = document.getElementById(id), W = o.W || 760, H = o.h || 260, m = { l: 52, r: 14, t: 10, b: 28 };
+  const fz = drag && drag.id === id ? drag : null, x0 = fz ? fz.x0 : o.x0, x1 = fz ? fz.x1 : o.x1, n = o.n || 240, xs = [];
+  chartScale[id] = { x0, x1, W, m };
+  for (let i = 0; i <= n; i++) xs.push(x0 + (x1 - x0) * i / n);
+  const ys = o.series.map((s) => xs.map((x) => s.f(x)));
+  let ymax = o.ymax || niceMax(Math.max(1e-9, ...ys.flat()) * 1.05), ymin = 0;
+  const X = (x) => m.l + (x - x0) / (x1 - x0) * (W - m.l - m.r), Y = (y) => H - m.b - (y - ymin) / (ymax - ymin) * (H - m.t - m.b);
+  const fmt = o.fmt || ((v) => pct(v, ymax < 0.02 ? 2 : ymax < 0.2 ? 1 : 0));
+  let g = '';
+  if (o.band) g += `<rect x="${X(o.band[0])}" y="${m.t}" width="${X(o.band[1]) - X(o.band[0])}" height="${H - m.t - m.b}" fill="var(--band)"/>`;
+  for (let i = 0; i <= 4; i++) { const v = ymax * i / 4; g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)" stroke-width="1"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${fmt(v)}</text>`; }
+  const step = (x1 - x0) > 16 ? 5 : (x1 - x0) > 8 ? 2 : 1;
+  for (let x = Math.ceil(x0 / step) * step; x <= x1; x += step) g += `<text x="${X(x)}" y="${H - 8}" text-anchor="middle">${o.xfmt ? o.xfmt(x) : x}</text>`;
+  (o.vlines || []).forEach((v) => { if (v.x >= x0 && v.x <= x1) g += `<line x1="${X(v.x)}" x2="${X(v.x)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--text2)" stroke-width="1" stroke-dasharray="3 3"/><text x="${X(v.x) + 4}" y="${m.t + (o.handles ? 28 : 11)}">${v.label}</text>`; });
+  o.series.forEach((s, k) => { const d = xs.map((x, i) => (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(clamp(ys[k][i], ymin, ymax)).toFixed(1)).join(''); g += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width || 2}" stroke-dasharray="${s.dash || ''}" stroke-linejoin="round" opacity="${s.faint ? 0.35 : 1}"/>`; });
+  g += `<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" stroke="var(--text2)" stroke-width="1" visibility="hidden"/>`;
+  const named = o.series.filter((s) => s.name);
+  el.innerHTML = (o.bare ? '' : `<h4>${o.title}</h4><div class="legend">${named.map((s) => `<span>${swatch(s)}${s.name}</span>`).join('')}</div>`) + `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${o.title}">${g}<rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/>${(o.handles || []).filter((hd) => hd.x >= x0 && hd.x <= x1).map((hd) => `<g class="hd" data-chart="${id}" data-key="${hd.key}"><line x1="${X(hd.x)}" x2="${X(hd.x)}" y1="${m.t + 16}" y2="${H - m.b}" stroke="${hd.color}" stroke-width="1.5" stroke-dasharray="2 3"/><circle cx="${X(hd.x)}" cy="${H - m.b}" r="9" fill="${hd.color}" stroke="var(--surface)" stroke-width="2"/><text x="${X(hd.x)}" y="${m.t + 11}" text-anchor="middle" style="font-weight:600;fill:var(--text)">${hd.label}</text></g>`).join('')}</svg>`;
+  const svg = el.querySelector(':scope > svg'), xh = svg.querySelector('.xh');
+  svg.onmousemove = (ev) => {
+    const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W;
+    const x = clamp(x0 + (px - m.l) / (W - m.l - m.r) * (x1 - x0), x0, x1);
+    xh.setAttribute('x1', X(x)); xh.setAttribute('x2', X(x)); xh.setAttribute('visibility', 'visible');
+    tip.innerHTML = `<b>${o.xtip ? o.xtip(x) : x.toFixed(1)}</b><br>` + named.map((s) => `${swatch(s)} ${s.name}: ${(o.tipfmt || fmt)(s.f(x))}`).join('<br>');
+    tip.style.display = 'block'; tip.style.left = Math.min(ev.clientX + 14, innerWidth - 260) + 'px'; tip.style.top = (ev.clientY + 14) + 'px';
+  };
+  svg.onmouseleave = () => { tip.style.display = 'none'; xh.setAttribute('visibility', 'hidden'); };
+}
+const yearFn = (f) => (x) => f(x - S);
+const reads = (id, items) => { document.getElementById(id).innerHTML = items.map(([b, t]) => `<div><b>${b}</b>${t}</div>`).join(''); };
+const pts = (x) => (x >= 0 ? '+' : '−') + Math.abs(x * 100).toFixed(2) + ' pts';
+
+// ---- Rendering ----
+const FMT = { phi: (v) => v.toFixed(2), h: (v) => v.toFixed(1) + ' years', g: (v) => v.toFixed(2), a0: (v) => v.toFixed(2), peak: (v) => v.toFixed(2), s0: (v) => v.toFixed(2) };
+function render() {
+  CAL.clear();
+  const hz = st.hz, L = leadOf(st.yr), A = st.yr + 0.5, { now, tr, af } = rates(hz), p = st.shape[hz];
+  const xEnd = Math.min(2058, Math.max(2040, st.yr + 7)), band = [2027, 2032], vA = [{ x: A, label: 'automation' }], zero = () => 0;
+  // The reader's curve at the top.
+  if (st.spread !== 'custom' || !st.q10) { const r0 = SPREADS[st.spread === 'custom' ? 'aif' : st.spread]; st.q10 = S + r0[0] * L; st.q90 = S + r0[1] * L; }
+  st.q10 = clamp(st.q10, S + 0.1, A - 0.2); st.q90 = Math.max(st.q90, A + 0.2);
+  const rr = ratios(), dA = dist3(S + rr[0] * L, A, S + rr[1] * L);
+  chart('cA', { bare: true, title: 'Chance that automation arrives in each year', x0: S, x1: 2075, h: 150, vlines: [],
+    series: [{ name: 'Chance in each year', color: col.s1, width: 3, f: (x) => Math.max(0, (dA.cdf(x + 0.05) - dA.cdf(x - 0.05)) / 0.1) }],
+    handles: [{ key: 'q10', x: st.q10, label: '10%', color: col.s1 }, { key: 'q50', x: A, label: '50%', color: col.s1 }, { key: 'q90', x: Math.min(st.q90, 2074), label: '90%', color: col.s1 }] });
+  document.getElementById('yrv').textContent = `10% by ${dateText(st.q10)}, 50% by ${dateText(A)}, 90% by ${dateText(st.q90)}.`;
+
+  const P = parts(hz, L, st.road), cur = currentRate(hz, L), tot = P ? P.total : zero;
+  const sTot = { name: 'Yearly risk', color: col.s1, width: 3, f: yearFn(tot) };
+  const sState = { name: "Today's rate plus state risk", color: col.s3, f: P ? yearFn(P.state) : zero };
+  const sNow = { name: "Today's rate", color: col.n, dash: '2 4', width: 1.5, f: () => now };
+  const sCur = { name: "Today's engine", color: col.s2, f: yearFn(cur) };
+  document.querySelectorAll('.badshape').forEach((e) => e.remove());
+  if (!P) document.querySelectorAll('section.stop.on .chart').forEach((e) => e.insertAdjacentHTML('beforebegin', '<div class="badshape"><p class="warn">These figures contradict the existing transition rate: no scale factor exists. Move the sliders back or press Reset.</p></div>'));
+
+  chart('c1', { title: `${NAMES[hz]}: yearly probability, for the middle date`, x0: S, x1: xEnd, band, vlines: vA, series: [sTot, sState, sNow] });
+
+  st.fz = clamp(st.fz, S + 0.5, 2045);
+  const F = parts(hz, L, st.road, st.fz - S);
+  chart('c2', { title: `${NAMES[hz]}: if progress stopped in ${dateText(st.fz)}`, x0: S, x1: Math.max(xEnd, st.fz + 14), band, vlines: [{ x: st.fz, label: 'progress stops' }],
+    series: [{ name: 'Yearly risk, progress stopped', color: col.s1, width: 3, f: F ? yearFn(F.total) : zero }, { name: "Today's rate plus state risk", color: col.s3, f: F ? yearFn(F.state) : zero }, { name: 'Had progress continued', color: col.n, dash: '5 4', width: 1.5, f: yearFn(tot) }, sNow] });
+
+  const three = [2029, 2032, 2045].map((y) => ({ y, f: proposedRate(hz, leadOf(y), st.road) })), c3col = [col.s2, col.s1, col.s3];
+  chart('c3', { title: `${NAMES[hz]}: three automation dates`, x0: S, x1: 2050, band, series: three.map((t, i) => ({ name: 'Automation in ' + t.y, color: c3col[i], f: t.f ? yearFn(t.f) : zero })).concat([sNow]) });
+  document.getElementById('t3').innerHTML = '<tr><th>Automation</th><th>Highest yearly rate</th><th>Total added risk, while above the rate today</th><th>Average change over the next five years</th></tr>' + three.map((t) => {
+    if (!t.f) return `<tr><td>${t.y}</td><td colspan="3">no valid figures</td></tr>`;
+    let mx = 0, sum = 0;
+    for (let u = DT / 2; u < 33; u += DT) { const r = t.f(u); mx = Math.max(mx, r); sum += Math.max(0, r - now) * DT; }
+    return `<tr><td>${t.y}</td><td>${pct(mx)}</td><td>${pts(sum)}</td><td>${pts(shift5(t.f, now))}</td></tr>`;
+  }).join('');
+
+  const kinds = [['borrowed', 'Last phase grows slowly', col.s1, ''], ['fixed', 'Last phase fixed', col.s3, ''], ['prop', 'Steady progress', col.n, '5 4']];
+  chart('c4a', { title: 'Share of the road covered', x0: S, x1: A, ymax: 1, fmt: (v) => v.toFixed(2), h: 200, band: A > 2032 ? band : null, series: kinds.map(([k, name, color, dash]) => ({ name, color, dash, width: k === st.road ? 3 : 1.75, f: yearFn(road(k, L)) })) });
+  chart('c4b', { title: `${NAMES[hz]}: yearly probability under each road`, x0: S, x1: xEnd, band, vlines: vA, series: kinds.map(([k, name, color, dash]) => { const f = proposedRate(hz, L, k); return { name, color, dash, width: k === st.road ? 3 : 1.75, f: f ? yearFn(f) : zero }; }) });
+
+  chart('c5', { title: `${NAMES[hz]}: yearly probability, for the middle date`, x0: S, x1: xEnd, band, vlines: vA, series: [sTot, sState, sNow] });
+
+  chart('c6', { title: `${NAMES[hz]}: around automation`, x0: Math.max(S, A - 5), x1: A + 8, vlines: vA, band: A - 5 < 2032 ? [Math.max(S, A - 5), 2032] : null,
+    series: [{ ...sTot, name: 'This model' }, sCur, { name: 'Post-automation rate', color: col.n, dash: '2 4', width: 1.5, f: () => af }] });
+  reads('r6', [[pct(cur(L - 0.01)) + ' → ' + pct(cur(L + 0.01)), "today's engine, across automation"], [pct(tot(L - 0.01)) + ' → ' + pct(tot(L + 0.01)), 'this model, across automation']]);
+
+  const R = parts(hz, REF_L, st.road), N = R ? R.N : null;
+  reads('r7', [[pct(now), "today's rate"], [pct(tr), 'transition rate'], [pct(af), 'post-automation rate'], [N === null ? 'none' : N.toFixed(2) + (N < 1 || N > 5 ? ' ⚠' : ''), 'scale factor']]);
+  chart('c7', { title: `${NAMES[hz]}: automation in mid-2032`, x0: S, x1: 2038, vlines: [{ x: 2032.5, label: 'automation' }],
+    series: [{ name: 'This model', color: col.s1, width: 3, f: R ? yearFn(R.total) : zero }, { name: 'Existing transition rate', color: col.n, dash: '5 4', width: 1.5, f: () => tr }, sNow] });
+
+  const whole = curveRate(hz, L, st.road);
+  const fan = leadsFor(L).map((l) => { const f = proposedRate(hz, l, st.road); return { color: col.n, width: 1, faint: true, f: f ? yearFn(f) : zero }; });
+  chart('c8a', { title: `${NAMES[hz]}: ten dates from the curve, and their average`, x0: S, x1: xEnd, band, vlines: [{ x: A, label: 'middle date' }],
+    series: fan.concat([{ name: 'Middle date alone', color: col.s3, dash: '5 4', f: yearFn(tot) }, { name: 'Average over the whole curve', color: col.s1, width: 3, f: whole ? yearFn(whole) : zero }]) });
+  const heavy = !drag && (st.stop === 7 || st.stop === 9);
+  if (heavy) {
+    const memo = (g) => { const m = {}; return (y) => (y in m ? m[y] : (m[y] = g(y))); }, byYear = (g) => (x) => g(Math.round(x));
+    const sMid = memo((y) => { const f = proposedRate(hz, leadOf(y), st.road); return f ? shift5(f, now) : 0; });
+    const sWhole = memo((y) => { const f = curveRate(hz, leadOf(y), st.road); return f ? shift5(f, now) : 0; });
+    const sEngine = memo((y) => shift5(currentRate(hz, leadOf(y)), now));
+    const lo = Math.min(0, ...[...Array(24)].map((_, i) => Math.min(sMid(2027 + i), sWhole(2027 + i), sEngine(2027 + i)))), up = (g) => (x) => g(x) - lo;
+    const sweep = (id, series) => chart(id, { title: `${NAMES[hz]}: average change over the next five years (percentage points a year), by the middle date` + (lo < 0 ? ` (axis starts at ${pts(lo)})` : ''), x0: 2027, x1: 2050, n: 23, vlines: [{ x: st.yr, label: 'yours' }],
+      fmt: (v) => ((v + lo) * 100).toFixed(2), tipfmt: (v) => pts(v + lo), xtip: (x) => 'Middle date: ' + Math.round(x), series });
+    sweep('c8b', [{ name: 'Middle date alone', color: col.s3, dash: '5 4', f: up(byYear(sMid)) }, { name: 'Whole curve', color: col.s1, width: 3, f: up(byYear(sWhole)) }, { name: "Today's engine", color: col.s2, f: up(byYear(sEngine)) }]);
+    sweep('c10', [{ name: 'This model, whole curve', color: col.s1, width: 3, f: up(byYear(sWhole)) }, { name: "Today's engine", color: col.s2, f: up(byYear(sEngine)) }]);
+  }
+  if (st.stop === 9) document.getElementById('t10').innerHTML = `<tr><th>Hazard</th><th>Today's rate</th><th>Today's engine</th><th>This model</th></tr>` + Object.keys(NAMES).map((h) => {
+    const r = rates(h), f = curveRate(h, L, st.road);
+    return `<tr><td>${NAMES[h]}</td><td>${pct(r.now)}</td><td>${pts(shift5(currentRate(h, L), r.now))}</td><td>${f ? pts(shift5(f, r.now)) : 'no valid figures'}</td></tr>`;
+  }).join('');
+
+  const pX = pExist(L), Fo = exCdf('old', L), Fn = exCdf('new', L);
+  if (!st.x || (st.ex !== 'custom' && !st.xTouched)) st.x = { tot: Math.round(pX * 100) / 100, q10: A - 0.2, q50: A + 0.7, q90: A + 1.7 };
+  st.x.q10 = Math.min(st.x.q10, st.x.q50 - 0.2); st.x.q90 = Math.max(st.x.q90, st.x.q50 + 0.2);
+  document.getElementById('x_tot').value = st.x.tot; document.getElementById('x_tot_v').textContent = pct(st.x.tot, 0);
+  const own = st.ex === 'custom', Fc = exCdf('custom', L), pC = st.x.tot;
+  const perYear = (Fq, Pq) => (x) => Pq * Math.max(0, Fq(x - S + 0.04) - Fq(x - S - 0.04)) / 0.08;
+  const exSeries = [{ name: 'Default', color: col.s1, width: st.ex === 'new' ? 3 : 1.75, f: perYear(Fn, pX) }, { name: "Today's engine", color: col.s2, width: st.ex === 'old' ? 3 : 1.75, f: perYear(Fo, pX) }];
+  if (own) exSeries.push({ name: 'My own curve', color: col.s3, width: 3, f: perYear(Fc, pC) });
+  chart('c9', { title: 'Chance of an existential catastrophe in each year', x0: S, x1: Math.max(2036, st.yr + 5, st.x.q90 + 2), band, vlines: vA, series: exSeries,
+    handles: [['10', 'a tenth'], ['50', 'half'], ['90', 'nine tenths']].map(([k, label]) => ({ key: 'x' + k, x: st.x['q' + k], label, color: col.s3 })) });
+  const surv = (Fq, Pq) => { let s = 0; for (let i = 0; i < 60; i++) s += 1 - Pq * Fq((i + 0.5) / 12); return s / 60; };
+  const trio = (f) => [f(Fo, pX), f(Fn, pX)].concat(own ? [f(Fc, pC)] : []).map((v) => pct(v, 0)).join(' / '), who = "today's engine / default" + (own ? ' / my own curve' : '');
+  reads('r9', [[pct(pX, 0) + (own ? ' / ' + pct(pC, 0) : ''), 'total chance: the model' + (own ? ' / my own curve' : ', at this date and view')], [trio((Fq, Pq) => Pq * Fq(5)), 'of which inside the next five years: ' + who], [trio(surv), "share of an item's value that remains: " + who]]);
+
+  for (const k of Object.keys(FMT)) { const i = document.getElementById('p_' + k); if (i) { i.value = p[k]; document.getElementById('p_' + k + '_v').textContent = FMT[k](+p[k]); } }
+  document.getElementById('fz').value = st.fz; document.getElementById('fz_v').textContent = dateText(st.fz);
+  writeOut();
+}
+
+// ---- Decisions ----
+function decHtml(id) {
+  const [t, r] = DEC[id], d = st.dec[id] || {};
+  const radio = (v, label) => `<label><input type="radio" name="d${id}" value="${v}" ${d.c === v ? 'checked' : ''}> ${label}</label>`;
+  return `<div class="dec" data-id="${id}"><div class="t">Decision ${id}: ${t}</div><div class="r">Recommended: ${r}</div><div class="c">${radio('approve', 'Approve')}${radio('change', 'Change')}${radio('discuss', 'Discuss')}<input type="text" placeholder="Note (optional)" value="${(d.n || '').replace(/"/g, '&quot;')}"></div></div>`;
+}
+function writeOut() {
+  const roadText = { borrowed: 'last phase grows slowly with the time left', fixed: 'last phase fixed at 3.5 years', prop: 'steady progress' }[st.road];
+  const exText = { new: 'default', old: "today's engine", custom: st.x ? 'my own curve (' + Math.round(st.x.tot * 100) + '% in total; a tenth by ' + dateText(st.x.q10) + ', half by ' + dateText(st.x.q50) + ', nine tenths by ' + dateText(st.x.q90) + ')' : '' }[st.ex];
+  const lines = Object.keys(DEC).map(Number).sort((a, b) => a - b).map((id) => { const d = st.dec[id] || {}; return `${id}. ${DEC[id][0]}: ${d.c || 'not marked'}${d.n ? ' — ' + d.n : ''}`; });
+  document.getElementById('out').value = `Decisions (from the second tour)\n${lines.join('\n')}\n\nLeft selected: road = ${roadText}; automation curve = 10% by ${dateText(st.q10 || 0)}, 50% by ${dateText(st.yr + 0.5)}, 90% by ${dateText(st.q90 || 0)}; existential curve = ${exText}.`;
+}
+function saveDec() { try { localStorage.setItem('tour2Dec', JSON.stringify(st.dec)); } catch (e) {} writeOut(); }
+
+// ---- Wiring ----
+const stops = [...document.querySelectorAll('section.stop')], nav = document.getElementById('nav');
+function show(i) {
+  st.stop = clamp(i, 0, stops.length - 1);
+  stops.forEach((s, k) => s.classList.toggle('on', k === st.stop));
+  [...nav.children].forEach((b, k) => b.classList.toggle('on', k === st.stop));
+  render(); scrollTo(0, 0);
+}
+stops.forEach((s, i) => {
+  const b = document.createElement('button'); b.textContent = s.dataset.title; b.onclick = () => show(i); nav.appendChild(b);
+  const box = s.querySelector('.decs'); if (box) box.innerHTML = box.dataset.ids.split(',').map((id) => decHtml(+id)).join('');
+  s.insertAdjacentHTML('beforeend', `<div class="navrow"><button class="b" ${i ? '' : 'disabled'} data-go="${i - 1}">← Back</button><button class="b" ${i < stops.length - 1 ? '' : 'disabled'} data-go="${i + 1}">Next →</button></div>`);
+});
+const setRadio = (n, v) => { st[n] = v; const r = document.querySelector(`input[name=${n}][value=${v}]`); if (r) r.checked = true; };
+document.addEventListener('click', (e) => { const d = e.target.dataset || {}; if (d.go !== undefined) show(+d.go); else if (d.preset) { st.spread = d.preset; render(); } });
+document.addEventListener('input', (e) => {
+  const t = e.target, dec = t.closest && t.closest('.dec');
+  if (dec) { const id = dec.dataset.id, d = st.dec[id] || (st.dec[id] = {}); if (t.type === 'radio') d.c = t.value; else d.n = t.value; saveDec(); return; }
+  if (t.id === 'hz') st.hz = t.value;
+  else if (t.id === 'concern') st.concern = t.value;
+  else if (t.name === 'road' || t.name === 'ex') st[t.name] = t.value;
+  else if (t.id === 'fz') st.fz = +t.value;
+  else if (t.id === 'x_tot') { st.x.tot = +t.value; st.xTouched = true; setRadio('ex', 'custom'); }
+  else if (t.id && t.id.startsWith('p_')) st.shape[st.hz][t.id.slice(2)] = +t.value;
+  else return;
+  render();
+});
+// Dragging a dot on a chart.
+const DRAGS = {
+  q10: (x) => { st.q10 = clamp(x, S + 0.1, st.yr + 0.3); st.spread = 'custom'; },
+  q90: (x) => { st.q90 = clamp(x, st.yr + 0.7, 2074); st.spread = 'custom'; },
+  q50: (x) => { st.yr = clamp(x - 0.5, 2027, 2050); },
+  x10: (x) => { st.x.q10 = Math.max(S, x); st.x.q50 = Math.max(st.x.q50, st.x.q10 + 0.2); st.x.q90 = Math.max(st.x.q90, st.x.q50 + 0.2); },
+  x50: (x) => { st.x.q50 = Math.max(S + 0.5, x); st.x.q10 = Math.min(st.x.q10, st.x.q50 - 0.2); st.x.q90 = Math.max(st.x.q90, st.x.q50 + 0.2); },
+  x90: (x) => { st.x.q90 = Math.max(S + 1, x); st.x.q50 = Math.min(st.x.q50, st.x.q90 - 0.2); st.x.q10 = Math.min(st.x.q10, st.x.q50 - 0.2); },
+};
+document.addEventListener('pointerdown', (e) => {
+  const hd = e.target.closest && e.target.closest('.hd'); if (!hd) return;
+  const sc = chartScale[hd.dataset.chart]; drag = { id: hd.dataset.chart, key: hd.dataset.key, x0: sc.x0, x1: sc.x1 }; tip.style.display = 'none'; e.preventDefault();
+});
+document.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const svg = document.querySelector('#' + drag.id + ' > svg'), r = svg.getBoundingClientRect(), sc = chartScale[drag.id];
+  const px = (e.clientX - r.left) / r.width * sc.W, x = sc.x0 + (px - sc.m.l) / (sc.W - sc.m.l - sc.m.r) * (sc.x1 - sc.x0);
+  if (drag.key[0] === 'x') { st.xTouched = true; setRadio('ex', 'custom'); }
+  DRAGS[drag.key](x);
+  if (!drag.raf) drag.raf = requestAnimationFrame(() => { if (drag) drag.raf = 0; render(); });
+});
+document.addEventListener('pointerup', () => { if (drag) { drag = null; render(); } });
+document.getElementById('reset').onclick = () => { st.shape[st.hz] = { ...SHAPE0[st.hz] }; render(); };
+document.getElementById('copy').onclick = async () => {
+  const o = document.getElementById('out'); o.select();
+  let ok = false; try { await navigator.clipboard.writeText(o.value); ok = true; } catch (e) { try { ok = document.execCommand('copy'); } catch (e2) {} }
+  document.getElementById('copied').textContent = ok ? 'Copied.' : 'Select the text and copy it by hand.';
+};
+document.getElementById('hz').innerHTML = Object.entries(NAMES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+for (const n of ['road', 'ex']) setRadio(n, st[n]);
+// A link can open a given stop: tour2.html#stop=3&yr=2045&hz=cyberOutage
+const h = new URLSearchParams(location.hash.slice(1));
+if (h.get('hz') in NAMES) { st.hz = h.get('hz'); document.getElementById('hz').value = st.hz; }
+if (+h.get('yr') >= 2027 && +h.get('yr') <= 2050) st.yr = +h.get('yr');
+if (h.get('g')) for (const k of Object.keys(st.shape)) st.shape[k].g = +h.get('g');
+show(h.get('stop') ? +h.get('stop') - 1 : 0);
+</script>
+</body>
+</html>
