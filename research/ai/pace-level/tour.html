@@ -136,12 +136,12 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
 <section class="stop" data-title="5. Where it starts">
   <h2>5. Where each hazard starts</h2>
   <p class="q">Question: when does the dangerous capability for this hazard arrive? Has some of it arrived already?</p>
-  <p>Each hazard's capability arrives along an S-curve, fixed by two points on the road: where a tenth of it has arrived and where nine tenths has. For cyber attacks, biology and fraud the first point is before 2027. Some of that capability is still unanswered today, so it is already in today's rate.</p>
-  <div class="sl"><span>A tenth arrived at (share of road)</span><input type="range" id="p_onset" min="-0.5" max="0.8" step="0.05"><b id="p_onset_v"></b></div>
+  <p>Each hazard's capability arrives along an S-curve, fixed by two researched figures: how much of it has already arrived by the start of 2027, and the point on the road where nine tenths has. Neither is a calendar year. The first is a fact about today, the same for every reader; the second moves with the year the reader enters. The values here are placeholders. They are high for cyber attacks, biology and fraud because the literature reviews report AI companies' own danger thresholds for cyber and biological misuse being crossed in 2025 and 2026. Some of what has arrived is still unanswered today, so it is already in today's rate.</p>
+  <div class="sl"><span>Already arrived by 2027 (share)</span><input type="range" id="p_a0" min="0.01" max="0.6" step="0.01"><b id="p_a0_v"></b></div>
   <div class="sl"><span>Nine tenths arrived at (share of road)</span><input type="range" id="p_peak" min="0.1" max="1" step="0.05"><b id="p_peak_v"></b></div>
-  <div class="sl"><span>Unanswered already in 2027</span><input type="range" id="p_b0" min="0" max="0.5" step="0.05"><b id="p_b0_v"></b></div>
+  <div class="sl"><span>Share of today's rate that is unanswered AI capability</span><input type="range" id="p_s0" min="0" max="0.8" step="0.05"><b id="p_s0_v"></b></div>
   <div class="chart" id="c5"></div>
-  <div class="look"><b>What to look for.</b> Pick the cyber-caused blackout and the year 2045, then raise "unanswered already in 2027". The rate dips below today's for the first years, because defences absorb what has already arrived faster than new capability comes. At zero there is no dip. Moving the first point later delays the whole rise.</div>
+  <div class="look"><b>What to look for.</b> Pick the cyber-caused blackout and the year 2045, then raise the last slider. The first years flatten, and at high values the rate dips below today's, because defences absorb what has already arrived faster than new capability comes. It can fall only as far as the part of today's rate that has nothing to do with AI. Lowering the share already arrived delays the whole rise.</div>
   <div class="decs" data-ids="4,5"></div>
 </section>
 
@@ -212,7 +212,7 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <p><button class="b" id="copy">Copy</button> <span class="note" id="copied"></span></p>
 </section>
 
-<p class="note" style="margin-top:14px">Sizes (today's, transition and post-automation rates, and the existential figure) are the engine's own. The shape figures (where capability arrives, catch-up time, share never answered, unanswered in 2027) are placeholders chosen for illustration; the research will replace them.</p>
+<p class="note" style="margin-top:14px">Sizes (today's, transition and post-automation rates, and the existential figure) are the engine's own. The shape figures (where capability arrives, catch-up time, share never answered, share of today's rate from AI) are placeholders chosen for illustration; the research will replace them.</p>
 </div>
 </main>
 <div class="tip" id="tip"></div>
@@ -224,20 +224,20 @@ const D = {"startYear":2027,"T":3.5,"R":2,"leads":[1,3,5,8,12,20,30],"afterShare
 const NAMES = { pandemicSevere: 'Severe pandemic', cyberOutage: 'Cyber-caused blackout', paymentsOutage: 'Payments outage', aiFraud: 'Fraud', bankingCrisis: 'Banking crisis', civilUnrest: 'Civil unrest', greatPowerWar: 'Great-power war' };
 // Placeholder shape figures, for illustration only.
 const SHAPE0 = {
-  pandemicSevere: { onset: -0.2, peak: 0.7, phi: 0.25, h: 4, b0: 0.1 },
-  cyberOutage:    { onset: -0.2, peak: 0.6, phi: 0.3,  h: 1.5, b0: 0.15 },
-  paymentsOutage: { onset: -0.2, peak: 0.5, phi: 0.2,  h: 1.5, b0: 0.15 },
-  aiFraud:        { onset: -0.3, peak: 1.0, phi: 0.5,  h: 2, b0: 0.15 },
-  bankingCrisis:  { onset: 0.3,  peak: 1.0, phi: 0.15, h: 3, b0: 0 },
-  civilUnrest:    { onset: 0.4,  peak: 1.0, phi: 0.2,  h: 6, b0: 0 },
-  greatPowerWar:  { onset: 0.4,  peak: 1.0, phi: 0.15, h: 3, b0: 0 },
+  pandemicSevere: { a0: 0.25, peak: 0.7, phi: 0.25, h: 4, s0: 0.1 },
+  cyberOutage:    { a0: 0.25, peak: 0.6, phi: 0.3,  h: 1.5, s0: 0.3 },
+  paymentsOutage: { a0: 0.3, peak: 0.5, phi: 0.2,  h: 1.5, s0: 0.3 },
+  aiFraud:        { a0: 0.25, peak: 1.0, phi: 0.5,  h: 2, s0: 0.3 },
+  bankingCrisis:  { a0: 0.02, peak: 1.0, phi: 0.15, h: 3, s0: 0 },
+  civilUnrest:    { a0: 0.01, peak: 1.0, phi: 0.2,  h: 6, s0: 0 },
+  greatPowerWar:  { a0: 0.01, peak: 1.0, phi: 0.15, h: 3, s0: 0 },
 };
 const S = 2027, REF_L = 5, REF_FROM = 1.5;
 const DEC = {
   1: ['Form', 'Risk = the share never answered + the part defences have not caught up with.'],
   2: ['Pace', 'Risk proportional to pace everywhere; the steeper case for banking, supply, unrest and war only as a sensitivity when comparing scenarios.'],
   3: ['Shape of the road', 'Progress accelerates smoothly; the second half of the road takes the last phase, 1.25 × lead^0.45 years (AI Futures runs). Fixed and proportional versions become switches when comparing scenarios.'],
-  4: ['Capability thresholds', 'An S-curve for each hazard, fixed by where a tenth and nine tenths of its capability has arrived; the first may be before 2027.'],
+  4: ['Capability thresholds', 'An S-curve for each hazard, fixed by two researched figures: the share already arrived by 2027, and the point on the road where nine tenths has arrived.'],
   5: ['Risk already present in 2027', 'A researched share, per family, of unanswered capability already in today\'s rate. A late-year reader\'s rate can fall below today\'s.'],
   6: ['Defence ahead of the threat', 'No figure for it: the lead is months.'],
   7: ['Share never answered', 'Constant, researched per hazard; zero and negative values tested for cyber.'],
@@ -297,12 +297,12 @@ function road(kind, L) {
 }
 const DT = 1 / 24, UEND = 34, NSTEP = Math.round(UEND / DT);
 // Capability arrived, the part still unanswered, and the gap, for 34 years from 2027.
-// `onset` and `peak` are the shares of the road at which 10% and 90% has arrived.
+// `a0` is the share already arrived at the start of 2027; `peak` the share of the road at which 90% has arrived.
 function simulate(p, L, kind) {
-  const c = road(kind, L), mid = (p.onset + p.peak) / 2, kk = 2 * Math.log(9) / (p.peak - p.onset);
+  const c = road(kind, L), lg = (x) => Math.log(x / (1 - x)), kk = (lg(0.9) - lg(p.a0)) / p.peak, mid = -lg(p.a0) / kk;
   const off = (x) => 1 / (1 + Math.exp(-kk * (x - mid)));
   const k = Math.LN2 / p.h;
-  let o = off(0), B = Math.min(p.b0, o);
+  let o = off(0), B = Math.min(p.b0 || 0, o);
   const o_ = [o], B_ = [B];
   for (let i = 1; i <= NSTEP; i++) {
     const o2 = off(c(i * DT));
@@ -321,8 +321,19 @@ function scale(p, kind) {
   const avg = sum / m;
   return avg > 0.02 ? 1 / avg : null;
 }
+// The unanswered capability present in 2027, worked out from the share of
+// today's rate it accounts for, so that the rate can never fall below the rest.
+function resolve(hz, kind) {
+  const q = st.shape[hz], { now, tr } = rates(hz), d = tr - now;
+  const s = simulate({ ...q, b0: 0 }, REF_L, kind), k = Math.LN2 / q.h;
+  let A = 0, E = 0, m = 0;
+  for (let u = REF_FROM + DT / 2; u < REF_L; u += DT) { A += s.gap(u) - s.gap0; E += Math.exp(-k * u); m++; }
+  A /= m; E /= m;
+  const K = (1 - q.phi) * (1 - E), b0 = d > 0 && A > 0 ? Math.min(q.a0, q.s0 * now * A / (d * (1 - q.phi) + q.s0 * now * K)) : 0;
+  return { ...q, b0 };
+}
 function proposedRate(hz, L, kind) {
-  const p = st.shape[hz], { now, tr, af } = rates(hz), N = scale(p, kind);
+  const p = resolve(hz, kind), { now, tr, af } = rates(hz), N = scale(p, kind);
   if (N === null) return null;
   const s = simulate(p, L, kind), d = tr - now;
   const onRoad = (u) => Math.max(0, now + d * N * (s.gap(u) - s.gap0));
@@ -411,7 +422,7 @@ function render() {
   chart('c1', { title: `${NAMES[hz]}: yearly probability, today's engine`, x0: S, x1: xEnd, band, vlines: vA, series: [sCur, sNow] });
   reads('r1', [[pct(cur(L - 0.01)), 'just before automation'], [pct(cur(L + 0.01)), 'just after'], [pts(shift5(cur, now)), 'average change over 2027–31']]);
 
-  const sim = simulate(p, L, st.road);
+  const sim = simulate(resolve(hz, st.road), L, st.road);
   chart('c2a', { title: 'On the road to automation: capability and defence (share of the total)', x0: S, x1: A, ymax: 1, fmt: (v) => v.toFixed(2), band: A > 2032 ? band : null, h: 220,
     series: [{ name: 'Capability arrived', color: col.n, f: yearFn(sim.o) }, { name: 'Not yet answered', color: col.s3, f: yearFn(sim.B) }, { name: 'Drives the risk (never answered + not yet answered)', color: col.s1, f: yearFn(sim.gap) }] });
   chart('c2b', { title: `${NAMES[hz]}: yearly probability`, x0: S, x1: xEnd, band, vlines: vA, series: [sProp, sCur, sNow] });
@@ -439,7 +450,7 @@ function render() {
     series: [sProp, sCur, { name: 'Post-automation rate', color: col.n, dash: '2 4', width: 1.5, f: () => af }] });
   reads('r6', [[pct(cur(L - 0.01)) + ' → ' + pct(cur(L + 0.01)), "today's engine, across automation"], [prop ? pct(prop(L - 0.01)) + ' → ' + pct(prop(L + 0.01)) : '–', 'proposal, across automation']]);
 
-  const N = scale(p, st.road), refProp = proposedRate(hz, REF_L, st.road);
+  const N = scale(resolve(hz, st.road), st.road), refProp = proposedRate(hz, REF_L, st.road);
   reads('r7', [[pct(now), "today's rate"], [pct(tr), 'transition rate'], [pct(af), 'post-automation rate'], [N === null ? 'none' : N.toFixed(2) + (N < 1 || N > 5 ? ' ⚠' : ''), 'scale factor']]);
   chart('c7', { title: `${NAMES[hz]}: the reference road (automation in 2032)`, x0: S, x1: 2038, vlines: [{ x: 2032, label: 'automation' }],
     series: [{ name: 'Proposal', color: col.s1, f: refProp ? yearFn(refProp) : zero }, { name: 'Existing transition rate', color: col.n, dash: '2 4', width: 1.5, f: () => tr }, sNow] });
@@ -471,7 +482,7 @@ function render() {
     return `<tr><td>${NAMES[h]}</td><td>${pct(r.now)}</td><td>${pts(shift5(currentRate(h, L), r.now))}</td><td>${f ? pts(shift5(f, r.now)) : 'no valid shape'}</td></tr>`;
   }).join('');
 
-  for (const k of ['h', 'phi', 'onset', 'peak', 'b0']) { const i = document.getElementById('p_' + k); i.value = p[k]; document.getElementById('p_' + k + '_v').textContent = k === 'h' ? p[k] + ' years' : (+p[k]).toFixed(2); }
+  for (const k of ['h', 'phi', 'a0', 'peak', 's0']) { const i = document.getElementById('p_' + k); i.value = p[k]; document.getElementById('p_' + k + '_v').textContent = k === 'h' ? p[k] + ' years' : (+p[k]).toFixed(2); }
   writeOut();
 }
 
@@ -511,7 +522,6 @@ document.addEventListener('input', (e) => {
   else if (t.name === 'road' || t.name === 'spread' || t.name === 'ex') st[t.name] = t.value;
   else if (t.id && t.id.startsWith('p_')) {
     const k = t.id.slice(2), p = st.shape[st.hz]; p[k] = +t.value;
-    if (p.peak <= p.onset + 0.05) { if (k === 'onset') p.peak = Math.min(1, p.onset + 0.1); else p.onset = p.peak - 0.1; }
   } else return;
   render();
 });
