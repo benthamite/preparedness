@@ -89,7 +89,7 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <p class="q">Question: how does a hazard's yearly risk depend on how far AI has got, and on how fast it is moving?</p>
   <p>The model follows a distinction from Bostrom, worked out by Trammell and Aschenbrenner (2026).</p>
   <ul>
-    <li><b>State risk</b> comes from the capabilities that exist and that defences do not cover. It is there every year, whether or not anything new is arriving.</li>
+    <li><b>State risk</b> comes from abilities to do harm that exist and that defences do not block. It is there every year, whether or not anything new is arriving.</li>
     <li><b>Transition risk</b> comes from change: new capability that defences have not yet caught up with. The faster capability arrives, the more of it is unanswered at any moment.</li>
   </ul>
   <p>A hazard's yearly rate is today's rate, plus the state risk AI adds, plus the transition risk.</p>
@@ -103,23 +103,23 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <p class="q">Question: for a given hazard, how much of the added risk is state risk and how much is transition risk?</p>
   <p>The paper's test is to stop progress and see what is left. In the paper, transition risk vanishes the moment progress stops. Here it fades over a catch-up time, because defences do not appear on the day progress pauses. So the test has a time dimension: stop progress, wait for defences to catch up, and see what remains. What faded was transition risk. What remains is state risk. With progress stopped, defences keep being deployed, so the rate settles at what they will never cover.</p>
   <div class="sl"><span>Progress stops in</span><input type="range" id="fz" min="2027.5" max="2045" step="any"><b id="fz_v"></b></div>
-  <div class="sl"><span>Share defence leaves uncovered</span><input type="range" id="p_res" min="0" max="0.9" step="0.01"><b id="p_res_v"></b></div>
+  <div class="sl"><span>Share of attacks defence never blocks</span><input type="range" id="p_res" min="0" max="0.9" step="0.01"><b id="p_res_v"></b></div>
   <div class="sl"><span>Catch-up time (years to halve)</span><input type="range" id="p_h" min="0.5" max="10" step="0.1"><b id="p_h_v"></b></div>
   <div class="chart" id="c2"></div>
-  <div class="look"><b>What to look for.</b> After progress stops, the rate falls towards a level and stays there. Raise the share defence leaves uncovered and that level rises. Lengthen the catch-up time and the fall takes longer. These two figures are what the research would be asked for, hazard by hazard.</div>
+  <div class="look"><b>What to look for.</b> After progress stops, the rate falls towards a level and stays there. Raise the share of attacks defence never blocks and that level rises. Lengthen the catch-up time and the fall takes longer. These two figures are what the research would be asked for, hazard by hazard.</div>
   <p class="note">For cyber attacks, the argument that state risk is positive: with progress frozen, capable attackers and unpatched systems still exist. Whether AI adds to that lasting part, or reduces it, is an open question the research has to argue.</p>
   <div class="decs" data-ids="2,4,5"></div>
 </section>
 
-<section class="stop" data-title="3. Offence and defence">
-  <h2>3. Offence and defence</h2>
+<section class="stop" data-title="3. Attack and defence">
+  <h2>3. Attack and defence</h2>
   <p class="q">Question: does AI raise every risk until superintelligence, or does defence overtake earlier for some hazards?</p>
-  <p>Each hazard gets two curves. The offence curve says how much attack capability has arrived; it follows AI progress along the road. The defence curve says what share of that capability deployed defences cover; it runs in calendar years, because patching, procurement and regulation take the time they take. State risk is the part of the offence curve that defence does not cover. Garfinkel and Dafoe's model of software flaws has this same form.</p>
-  <div class="sl"><span>Half of the eventual defence deployed by (years from 2027)</span><input type="range" id="p_d50" min="0" max="15" step="0.1"><b id="p_d50_v"></b></div>
-  <div class="sl"><span>Share defence leaves uncovered</span><input type="range" id="p_res" min="0" max="0.9" step="0.01"><b id="p_res_v2"></b></div>
+  <p>Each hazard gets two curves. The first shows how much of the ability to attack has arrived. It grows as AI gets more capable, so it moves faster when AI moves faster. The second shows how much of that ability defences block. It grows with the passing of years, whatever AI is doing, because patching, buying equipment and passing rules take the time they take. State risk is the attack ability that defences do not block. Garfinkel and Dafoe's model of software flaws has this same form.</p>
+  <div class="sl"><span>Half of the eventual defence in place after (years)</span><input type="range" id="p_d50" min="0" max="15" step="0.1"><b id="p_d50_v"></b></div>
+  <div class="sl"><span>Share of attacks defence never blocks</span><input type="range" id="p_res" min="0" max="0.9" step="0.01"><b id="p_res_v2"></b></div>
   <div class="chart" id="cOD"></div>
   <div class="chart" id="cOD2"></div>
-  <div class="look"><b>What to look for.</b> Compare the payments outage with the cyber-caused blackout. For payments, a few operators can deploy fixes quickly, so defence overtakes early: the rate peaks within a few years and falls back most of the way. Lower the uncovered share far enough and it ends below today's. For the grid, thousands of utilities patch slowly and a quarter of flaws have no patch, so the rate climbs for longer and stays high until superintelligence. Then compare the two kinds of fraud. Both use sizes researched for the United States; only the defence differs.</div>
+  <div class="look"><b>What to look for.</b> Compare the payments outage with the cyber-caused blackout. For payments, a few operators can deploy fixes quickly, so defence catches up early: the rate peaks within a few years and falls back most of the way. Lower the share defence never blocks far enough and the rate ends below today's. For the grid, thousands of utilities patch slowly and a quarter of flaws have no patch, so the rate climbs for longer and stays high until superintelligence. Then compare the two kinds of fraud. Both use sizes researched for the United States; only the defence differs.</div>
   <h3>What the literature review found</h3>
   <table>
     <tr><th>Hazard</th><th style="text-align:left">AI's lasting effect before superintelligence</th></tr>
@@ -143,19 +143,19 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <p>The chart puts three readers side by side, with top-expert AI arriving in 2029, 2032 and 2045. The curve at the top does not apply here.</p>
   <div class="chart" id="c3"></div>
   <table id="t3"></table>
-  <div class="look"><b>What to look for.</b> The earlier the date, the higher the peak, at any power. The total over the whole road is another matter. At a power of 1 the slow road has the larger total, because its state risk lasts more years. Raise the power and the gap narrows. For some hazards the fast road overtakes before the power reaches 2; for others it never does.</div>
+  <div class="look"><b>What to look for.</b> The earlier the date, the higher the peak, at any power. The total risk over the whole period is another matter. At a power of 1 the total is larger when AI arrives late, because state risk then lasts more years. Raise the power and the gap narrows. For some hazards an early arrival becomes the worse case before the power reaches 2; for others it never does.</div>
   <div class="decs" data-ids="3"></div>
 </section>
 
-<section class="stop" data-title="5. The road">
-  <h2>5. The shape of the road</h2>
+<section class="stop" data-title="5. How fast AI advances">
+  <h2>5. How fast AI advances along the way</h2>
   <p class="q">Question: if top-expert AI is further away, does progress slow down evenly, or is the last phase always about the same length?</p>
   <div class="opts">
     <label><input type="radio" name="road" value="borrowed"> Last phase grows slowly with the time left (recommended)</label>
     <label><input type="radio" name="road" value="fixed"> Last phase fixed at 3.5 years</label>
     <label><input type="radio" name="road" value="prop"> Steady progress all the way</label>
   </div>
-  <p>Speed is what drives transition risk, so the shape of the road matters. In every option progress speeds up smoothly. They differ in how late the second half of the road comes. The AI Futures Project's own runs say later timelines mean a slower last phase, but far less than in proportion: about 2 years with 3 years left, 3 with 8, 5 with 23.</p>
+  <p>Transition risk depends on how fast AI is advancing at each moment, so it matters whether progress is steady or comes in a late rush. In every option below progress speeds up smoothly. They differ in how late the second half of the progress comes. The AI Futures Project's own runs say later timelines mean a slower last phase, but far less than in proportion: about 2 years with 3 years left, 3 with 8, 5 with 23.</p>
   <div class="chart" id="c4a"></div>
   <div class="chart" id="c4b"></div>
   <div class="look"><b>What to look for.</b> Drag the middle dot to 2045. With steady progress the risk builds early. With a short last phase, most of the rise waits for the final years, and the next five years look calmer.</div>
@@ -164,10 +164,10 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
 
 <section class="stop" data-title="6. Each hazard's capability">
   <h2>6. When each hazard's capability arrives</h2>
-  <p class="q">Question: where on the road does the capability behind this hazard arrive, and how much is here already?</p>
-  <p>This is the offence curve. Each hazard's attack capability arrives along an S-curve, fixed by two researched figures: how much of it has already arrived today, and the point on the road where nine tenths has. Neither is a calendar year. The first describes today and is the same for every reader. The second moves with the reader's curve. Together with today's rate and the transition rate, these figures imply how much of today's rate is already AI-driven. That share cannot exceed 100%, which limits how much can be said to have arrived already. The values here are placeholders.</p>
+  <p class="q">Question: how far must AI advance before it can do this kind of harm, and how much of that ability is here already?</p>
+  <p>This is the first of the two curves: the ability to attack. For each hazard it arrives slowly at first, then quickly, then levels off. Two researched figures fix it: how much of it is here today, and how far AI must advance for nine tenths of it to be here. "How far" is measured from today (0) to top-expert AI (1). Neither figure is a calendar year. The first describes today and is the same for every reader. The second moves with the reader's curve. Together with today's rate and the transition rate, these figures imply how much of today's rate is already AI-driven. That share cannot exceed 100%, which limits how much can be said to have arrived already. The values here are placeholders.</p>
   <div class="sl"><span>Already arrived today (share)</span><input type="range" id="p_a0" min="0.01" max="0.6" step="0.01"><b id="p_a0_v"></b></div>
-  <div class="sl"><span>Nine tenths arrived at (share of road)</span><input type="range" id="p_peak" min="0.1" max="1" step="0.01"><b id="p_peak_v"></b></div>
+  <div class="sl"><span>Nine tenths here when AI has advanced this far (0 = today, 1 = top-expert AI)</span><input type="range" id="p_peak" min="0.1" max="1" step="0.01"><b id="p_peak_v"></b></div>
   <div class="read" id="r5"></div>
   <div class="chart" id="c5"></div>
   <div class="look"><b>What to look for.</b> Lower the share already arrived and the whole rise comes later. Raise it and the implied AI-driven share of today's rate grows; past 100% the figures contradict each other and the page says so.</div>
@@ -252,7 +252,7 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   </ul>
 </section>
 
-<p class="note" style="margin-top:14px">Sizes (today's and transition rates, and the existential figure) are the engine's own. Today's engine is drawn as if its year of full labour automation were the same date. Each hazard's figures (arrival, defence timing, share left uncovered, catch-up time, power on speed) are placeholders chosen for illustration. The research would replace them.</p>
+<p class="note" style="margin-top:14px">Sizes (today's and transition rates, and the existential figure) are the engine's own. Today's engine is drawn as if its year of full labour automation were the same date. Each hazard's figures (when the ability to attack arrives, when defence is in place, the share it never blocks, catch-up time, power on speed) are placeholders chosen for illustration. The research would replace them.</p>
 </div>
 </main>
 <div class="tip" id="tip"></div>
@@ -284,11 +284,11 @@ const DEC = {
   1: ['Framework', 'Yearly risk = today\'s rate + state risk + transition risk, after Bostrom and Trammell and Aschenbrenner. You approved this.'],
   2: ['Transition risk fades, it does not vanish', 'When progress stops, transition risk halves every catch-up time. In the paper it vanishes at once.'],
   3: ['Power on speed', 'An explicit figure between 1 and 2 for each family of hazards, argued by the research as a judgment, and labelled as one. You approved this.'],
-  4: ['Offence and defence', 'Two curves per hazard. Offence follows the road. Defence runs in calendar years: the year by which half of the eventual defence is deployed, and the share it leaves uncovered before superintelligence. State risk is the uncovered part. Fraud follows the country\'s rules; cyber stays as four hazards. You approved this.'],
+  4: ['Attack and defence', 'Two curves per hazard. The ability to attack grows as AI gets more capable. Defence grows with the passing of years: the research gives the year by which half of the eventual defence is in place, and the share of attacks it will still not block when superintelligence arrives. State risk is the attack ability that defences do not block. Fraud depends on the country\'s rules; cyber stays as four separate hazards. You approved this.'],
   5: ['Catch-up time', 'One per family, in calendar years. AI does not speed it up, because deployment is the bottleneck.'],
-  6: ['Capability arrival', 'An S-curve for each hazard, fixed by two researched figures: the share already arrived today, and the point on the road where nine tenths has arrived. You approved the S-curve.'],
+  6: ['When the ability to attack arrives', 'For each hazard it arrives slowly, then quickly, then levels off. Two researched figures: how much is here today, and how far AI must advance for nine tenths to be here. You approved the smooth curve.'],
   7: ['Risk already present', 'Not a separate figure. The arrival figures and the two existing rates imply what share of today\'s rate is already AI-driven; the research check rejects figures that imply more than 100%.'],
-  8: ['Shape of the road', 'Progress accelerates smoothly; the second half of the road takes the last phase, 1.25 × (time left)^0.45 years, from the AI Futures runs. The other two shapes become switches when comparing scenarios.'],
+  8: ['How fast AI advances along the way', 'Progress speeds up smoothly. The second half of it takes the last phase before top-expert AI, which lasts 1.25 × (time left)^0.45 years, from the AI Futures runs. The other two options become switches when comparing scenarios.'],
   9: ['After superintelligence', 'Every hazard\'s whole rate falls to zero once superintelligence exists, in the worlds the list values (no existential catastrophe). This applies to all hazards, including those AI does not drive. You decided this.'],
   10: ['A worse world after a rush', 'Not built in.'],
   11: ['Sizes', 'Keep today\'s and the transition rates; scale the shape so that top-expert AI in mid-2032 reproduces the existing transition figure; reject figures whose scale factor is outside 1 to 5. The old post-automation rates are no longer used.'],
@@ -298,7 +298,7 @@ const DEC = {
   15: ['What the date means', 'AI at least as good as top experts at virtually all cognitive tasks, in place of full labour automation. You decided this.'],
   16: ['The real page', 'Show the curve, with its finer controls and the existential curve behind an "adjust" control.'],
   17: ['Uncertainty in the hazards\' figures', 'The headline uses each figure\'s average; the sampled pass draws them.'],
-  18: ['Research plan', 'A new brief built on the freeze test and the offence-defence criteria. Per hazard: the two arrival figures, the year half the defence is deployed, and the share left uncovered. Per family: catch-up time and power on speed. Pilot on payments outage, banking crisis and severe pandemic, each independently checked; then one researcher per family.'],
+  18: ['Research plan', 'A new brief built on the freeze test and on what makes attack or defence the stronger side. Per hazard: how much of the ability to attack is here today and when the rest arrives; the year by which half the defence is in place; and the share of attacks defence never blocks. Per family: catch-up time and power on speed. Pilot on payments outage, banking crisis and severe pandemic, each independently checked; then one researcher per family.'],
   19: ['Old lead-time factors', 'Retire them from the engine; keep the files.'],
   20: ['Checking and committing', 'Tests for a smooth curve throughout and for yearly risk rising with speed; keep the ranking-reuse test; check the page in headless Chrome; commit each step; rebuild the site file uncommitted.'],
   21: ['Order of the four changes', 'Start this research, build the time-cost and discount-rate changes while it runs, then build this change, then the scenario comparison.'],
@@ -521,13 +521,13 @@ function render() {
   }).join('');
 
   const kinds = [['borrowed', 'Last phase grows slowly', col.s1, ''], ['fixed', 'Last phase fixed', col.s3, ''], ['prop', 'Steady progress', col.n, '5 4']];
-  chart('c4a', { title: 'Share of the road covered', x0: S, x1: A, ymax: 1, fmt: (v) => v.toFixed(2), h: 200, band: A > 2032 ? band : null, series: kinds.map(([k, name, color, dash]) => ({ name, color, dash, width: k === st.road ? 3 : 1.75, f: yearFn(road(k, L)) })) });
+  chart('c4a', { title: 'How far AI has advanced (0 = today, 1 = top-expert AI)', x0: S, x1: A, ymax: 1, fmt: (v) => v.toFixed(2), h: 200, band: A > 2032 ? band : null, series: kinds.map(([k, name, color, dash]) => ({ name, color, dash, width: k === st.road ? 3 : 1.75, f: yearFn(road(k, L)) })) });
   chart('c4b', { title: `${NAMES[hz]}: yearly probability under each road`, x0: S, x1: xEnd, band, vlines: vA, series: kinds.map(([k, name, color, dash]) => { const f = proposedRate(hz, L, k); return { name, color, dash, width: k === st.road ? 3 : 1.75, f: f ? yearFn(f) : zero }; }) });
 
   reads('r5', [[P ? pct(Math.min(P.share0, 9.99), 0) + (P.ok ? '' : ' ⚠') : '–', "share of today's rate that these figures imply is already AI-driven"]]);
   const cv = P ? P.cover : zero, off = P ? P.sim.o : zero;
-  chart('cOD', { title: `${NAMES[hz]}: offence and defence`, x0: S, x1: xEnd, ymax: 1, fmt: (v) => v.toFixed(2), h: 220, vlines: vA,
-    series: [{ name: 'Offence: attack capability arrived', color: col.s2, f: yearFn(off) }, { name: 'Defence: share of it covered', color: col.s3, f: yearFn(cv) }, { name: 'Uncovered (drives state risk)', color: col.s1, width: 3, f: (x) => (1 - cv(x - S)) * off(x - S) }] });
+  chart('cOD', { title: `${NAMES[hz]}: attack and defence`, x0: S, x1: xEnd, ymax: 1, fmt: (v) => v.toFixed(2), h: 220, vlines: vA,
+    series: [{ name: 'Ability to attack that has arrived', color: col.s2, f: yearFn(off) }, { name: 'Share of it that defences block', color: col.s3, f: yearFn(cv) }, { name: 'Attack ability not blocked (this is state risk)', color: col.s1, width: 3, f: (x) => (1 - cv(x - S)) * off(x - S) }] });
   chart('cOD2', { title: `${NAMES[hz]}: yearly probability, for the middle date`, x0: S, x1: xEnd, band, vlines: vA, series: [sTot, sState, sNow] });
   chart('c5', { title: `${NAMES[hz]}: yearly probability, for the middle date`, x0: S, x1: xEnd, band, vlines: vA, series: [sTot, sState, sNow] });
 
@@ -594,7 +594,7 @@ function writeOut() {
   const roadText = { borrowed: 'last phase grows slowly with the time left', fixed: 'last phase fixed at 3.5 years', prop: 'steady progress' }[st.road];
   const exText = { new: 'default', old: "today's engine", custom: st.x ? 'my own curve (' + Math.round(st.x.tot * 100) + '% in total; a tenth by ' + dateText(st.x.q10) + ', half by ' + dateText(st.x.q50) + ', nine tenths by ' + dateText(st.x.q90) + ')' : '' }[st.ex];
   const lines = Object.keys(DEC).map(Number).sort((a, b) => a - b).map((id) => { const d = st.dec[id] || {}; return `${id}. ${DEC[id][0]}: ${d.c || 'not marked'}${d.n ? ' — ' + d.n : ''}`; });
-  document.getElementById('out').value = `Decisions (from the second tour)\n${lines.join('\n')}\n\nLeft selected: road = ${roadText}; top-expert AI curve = 10% by ${dateText(st.q10 || 0)}, 50% by ${dateText(st.yr + 0.5)}, 90% by ${dateText(st.q90 || 0)}; existential curve = ${exText}.`;
+  document.getElementById('out').value = `Decisions (from the second tour)\n${lines.join('\n')}\n\nLeft selected: pace of AI progress = ${roadText}; top-expert AI curve = 10% by ${dateText(st.q10 || 0)}, 50% by ${dateText(st.yr + 0.5)}, 90% by ${dateText(st.q90 || 0)}; existential curve = ${exText}.`;
 }
 function saveDec() { try { localStorage.setItem('tour2cDec', JSON.stringify(st.dec)); } catch (e) {} writeOut(); }
 
