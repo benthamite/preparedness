@@ -1,220 +1,186 @@
 
-## 1. Invariants, every hazard, three views, dates 2027.5 to 2060
+## 1. Coverage: every AI-driven hazard, location and view; do the figures give a valid size?
 
-          hazard  view  scale  AIshare  refAvg=tr  min>=0  floor<=  smooth  issues
-  pandemicSevere    lo   1.31      10%    0.20/0.20     yes      yes    0.51  
-  pandemicSevere   mid   1.31      27%    1.50/1.50     yes      yes    0.51  
-  pandemicSevere    hi   1.31      55%  10.00/10.00     yes      yes    0.52  
-     cyberOutage    lo   1.30      12%    0.05/0.05     yes      yes    0.52  
-     cyberOutage   mid   1.30      26%    1.00/1.00     yes      yes    0.52  
-     cyberOutage    hi   1.30      15%    5.00/5.00     yes      yes    0.52  
-  paymentsOutage    lo   3.49       2%    0.05/0.05     yes      yes    0.51  
-  paymentsOutage   mid   2.61      10%    2.50/2.50     yes      yes    0.51  
-  paymentsOutage    hi   2.74       6%  10.00/10.00     yes      yes    0.51  
-         aiFraud    lo   1.98      27%    5.00/5.00     yes      yes    0.51  
-         aiFraud   mid   1.98      41%  12.00/12.00     yes      yes    0.51  
-         aiFraud    hi   1.98      82%  30.00/30.00     yes      yes    0.52  
-   bankingCrisis    lo   0.00       0%    0.10/0.10     yes      yes    0.51  transition<=today; scale outside 1-5
-   bankingCrisis   mid   1.53       2%    0.50/0.50     yes      yes    0.54  
-   bankingCrisis    hi   1.53       5%    3.00/3.00     yes      yes    0.53  
-     civilUnrest    lo   1.36       0%    0.40/0.40     yes      yes    0.52  
-     civilUnrest   mid   1.36       1%    2.00/2.00     yes      yes    0.52  
-     civilUnrest    hi   1.36       2%    8.00/8.00     yes      yes    0.53  
-   greatPowerWar    lo   1.47       0%    0.60/0.60     yes      yes    0.53  
-   greatPowerWar   mid   1.47       1%    4.00/4.00     yes      yes    0.53  
-   greatPowerWar    hi   1.47       2%  12.00/12.00     yes      yes    0.52  
+Sizes on the research's five years (default): 108 valid, 3 without a valid size.
+  aiFraud            3 cases, e.g. us/hi: the figures imply that 134% of today's rate is already AI-driven
+Sizes on the period up to superintelligence: 110 valid, 1 without a valid size.
+  supplyShock        1 cases, e.g. westernEurope/lo: the transition figure is below what the model gives with no AI-driven risk at all
 
-"smooth": worst ratio of slope jumps at a half-month step to those at a month step, on a model grid eight times finer. About 0.5 means smooth; near 1 means a corner.
+## 2. Sizes: the two ways of matching the research's transition rate (central view, United States)
 
-## 2. What each revision changes: average change over the next five years, percentage points (middle date alone)
+hazard               today  trans.   | five years:   size K   AI share   peak 2029   | to superintelligence:   size K   AI share   peak 2029
+pandemicModerate      2.20    2.80                    2.40         8%        4.12                               0.79         3%        2.83
+pandemicSevere        0.40    1.50                    2.33        43%        2.26                               1.44        27%        1.55
+cyberOutage           0.10    1.00                    1.84        42%        1.59                               1.17        26%        1.05
+gridLong              0.02    0.15                    0.27        30%        0.24                               0.17        19%        0.16
+waterSystemFailure    0.08    0.40                    0.68        19%        0.63                               0.42        12%        0.42
+paymentsOutage        0.50    2.50                   11.41        21%        8.45                               5.25        10%        4.13
+commsOutage           0.20    1.50                    3.26        29%        2.67                               1.88        17%        1.62
+cyberSupplyShock      1.10    5.50                   11.33        19%        9.68                               6.37        10%        5.92
+bankingCrisis         0.15    0.50                    0.94         4%        0.86                               0.54         2%        0.55
+supplyShock           5.00    8.00                   10.74         1%       13.08                               4.59         1%        8.45
+aiFraud               6.00   12.00                   21.93        76%       17.92                              11.85        41%       12.44
+greatPowerWar         1.60    4.00                    6.48         2%        6.81                               3.54         1%        4.44
+nuclearNear           0.04    0.10                    0.15         2%        0.17                               0.08         1%        0.11
+nuclearFar            0.60    1.20                    1.76         1%        2.01                               0.88         1%        1.31
+civilUnrest           0.80    2.00                    2.76         1%        3.23                               1.63         1%        2.23
+
+"peak 2029": the highest yearly rate, in %, when top-expert AI comes in mid-2029.
+
+## 3. Properties that must hold
+
+a. Reference average equals the transition rate: worst relative error 0.000%.
+b. State risk is the floor: path below the floor in 0 checks; after a 400-year stall the rate differs from the floor by at most 0.000% of today's rate.
+c. Backlog equation: worst relative error of the integral identity 0.001%.
+d. Smoothness: worst ratio of slope jumps (0.5 is smooth, 1 is a corner): 0.53 as delivered, 0.53 on a grid four times finer.
+e. Progress: slows in 0 steps before top-expert AI; the latest-arriving ability reaches at least 100% twenty years after it.
+f. Inputs: 6 of 6 bad-input checks behave (tied dates, a date before 2027, a zero horizon, a short horizon, figures implying more than 100%, a path refused).
+
+## 4. Five-year change in the yearly probability, percentage points, by middle date (whole reader curve, central view)
 
 pandemicSevere
-                                                                                        2028    2029    2030    2032    2035    2040    2050
-                                           today's engine (its year = this date + 1)    0.93    1.02    1.03    0.64    0.05    0.00    0.00
-               tour model (calendar defence, sized on the 3.5 years before mid-2032)    0.86    1.14    1.11    0.74    0.31    0.08    0.01
-                         + last phase from the AI Futures gap without the extra year    1.03    1.26    1.17    0.69    0.22    0.05    0.00
-                                    + defence counted from when each ability arrives    1.05    1.26    1.17    0.68    0.20    0.04   -0.01
-+ sized on the window the research meant (1 year before mid-2029, to superintelligence)    0.62    0.78    0.73    0.43    0.13    0.02   -0.00
-                                    final model, whole reader curve (0.4 to 3 times)    0.55    0.56    0.52    0.40    0.26    0.12    0.02
+                                                2028    2029    2030    2032    2035    2040    2050
+   today's engine (its year = this date + 1)    0.93    1.02    1.03    0.64    0.05    0.00    0.00
+          sizes on the research's five years    0.92    0.92    0.84    0.65    0.41    0.19    0.04
+ sizes on the period up to superintelligence    0.53    0.55    0.51    0.40    0.26    0.12    0.02
 cyberOutage
-                                                                                        2028    2029    2030    2032    2035    2040    2050
-                                           today's engine (its year = this date + 1)    0.99    0.93    0.88    0.51    0.04    0.00    0.00
-               tour model (calendar defence, sized on the 3.5 years before mid-2032)    0.80    0.97    0.92    0.58    0.18    0.03    0.00
-                         + last phase from the AI Futures gap without the extra year    0.97    1.10    0.99    0.53    0.12    0.02   -0.00
-                                    + defence counted from when each ability arrives    0.97    1.08    0.98    0.53    0.11    0.01   -0.00
-+ sized on the window the research meant (1 year before mid-2029, to superintelligence)    0.54    0.62    0.56    0.30    0.06    0.01   -0.00
-                                    final model, whole reader curve (0.4 to 3 times)    0.48    0.46    0.41    0.30    0.18    0.08    0.01
+                                                2028    2029    2030    2032    2035    2040    2050
+   today's engine (its year = this date + 1)    0.99    0.93    0.88    0.51    0.04    0.00    0.00
+          sizes on the research's five years    0.75    0.71    0.63    0.47    0.29    0.12    0.02
+ sizes on the period up to superintelligence    0.47    0.45    0.40    0.30    0.18    0.08    0.01
 paymentsOutage
-                                                                                        2028    2029    2030    2032    2035    2040    2050
-                                           today's engine (its year = this date + 1)    2.01    2.03    1.95    1.05    0.07    0.00    0.00
-               tour model (calendar defence, sized on the 3.5 years before mid-2032)    1.97    2.07    1.96    1.58    0.78   -0.06   -0.21
-                         + last phase from the AI Futures gap without the extra year    1.97    1.97    1.82    1.37    0.36   -0.15   -0.22
-                                    + defence counted from when each ability arrives    1.56    1.70    1.67    1.38    0.50    0.03   -0.03
-+ sized on the window the research meant (1 year before mid-2029, to superintelligence)    1.33    1.46    1.44    1.20    0.43    0.02   -0.02
-                                    final model, whole reader curve (0.4 to 3 times)    1.26    1.21    1.12    0.90    0.61    0.31    0.06
+                                                2028    2029    2030    2032    2035    2040    2050
+   today's engine (its year = this date + 1)    2.01    2.03    1.95    1.05    0.07    0.00    0.00
+          sizes on the research's five years    2.91    2.80    2.57    2.04    1.38    0.70    0.15
+ sizes on the period up to superintelligence    1.23    1.21    1.12    0.90    0.61    0.31    0.07
 greatPowerWar
-                                                                                        2028    2029    2030    2032    2035    2040    2050
-                                           today's engine (its year = this date + 1)    1.98    2.18    2.24    1.42    0.11    0.00    0.00
-               tour model (calendar defence, sized on the 3.5 years before mid-2032)    2.30    2.99    2.79    1.38    0.25    0.03   -0.01
-                         + last phase from the AI Futures gap without the extra year    3.04    3.67    3.26    1.22    0.14    0.01   -0.02
-                                    + defence counted from when each ability arrives    3.58    4.01    3.46    1.14    0.09    0.01   -0.00
-+ sized on the window the research meant (1 year before mid-2029, to superintelligence)    1.07    1.44    1.30    0.44    0.04    0.01   -0.00
-                                    final model, whole reader curve (0.4 to 3 times)    0.88    0.92    0.84    0.61    0.35    0.12    0.01
+                                                2028    2029    2030    2032    2035    2040    2050
+   today's engine (its year = this date + 1)    1.98    2.18    2.24    1.42    0.11    0.00    0.00
+          sizes on the research's five years    1.96    1.86    1.63    1.15    0.64    0.23    0.03
+ sizes on the period up to superintelligence    0.89    0.91    0.83    0.61    0.35    0.13    0.01
 
-## 3. Which figures matter: change in the five-year average when one figure moves across its plausible range (whole curve), percentage points
+## 5. Which figures matter: five-year change when one figure moves across a plausible range (base, low, high)
 
-pandemicSevere   (base, low, high) by middle date
-                            2029                    2032                    2040
-      a0          0.56 0.54 0.58          0.40 0.38 0.42          0.12 0.10 0.12
-    peak          0.56 0.62 0.55          0.40 0.50 0.38          0.12 0.18 0.10
-       h          0.56 0.55 0.56          0.40 0.40 0.41          0.12 0.11 0.12
-     res          0.56 0.55 0.57          0.40 0.39 0.41          0.12 0.11 0.13
-       g          0.56 0.56 0.54          0.40 0.41 0.38          0.12 0.12 0.11
-     old          0.56 0.56 0.55          0.40 0.40 0.40          0.12 0.12 0.11
-cyberOutage   (base, low, high) by middle date
-                            2029                    2032                    2040
-      a0          0.46 0.44 0.47          0.30 0.29 0.32          0.08 0.07 0.09
-    peak          0.46 0.52 0.45          0.30 0.39 0.28          0.08 0.13 0.06
-       h          0.46 0.45 0.46          0.30 0.30 0.31          0.08 0.08 0.08
-     res          0.46 0.45 0.46          0.30 0.30 0.31          0.08 0.07 0.08
-       g          0.46 0.46 0.43          0.30 0.31 0.27          0.08 0.08 0.06
-     old          0.46 0.46 0.46          0.30 0.30 0.30          0.08 0.08 0.08
-paymentsOutage   (base, low, high) by middle date
-                            2029                    2032                    2040
-      a0          1.21 1.17 1.25          0.90 0.86 0.92          0.31 0.29 0.31
-    peak          1.21 1.66 1.01          0.90 1.33 0.71          0.31 0.58 0.21
-       h          1.21 1.58 1.11          0.90 1.16 0.83          0.31 0.42 0.27
-     res          1.21 1.21 1.21          0.90 0.90 0.90          0.31 0.31 0.31
-       g          1.21 1.21 1.25          0.90 0.92 0.82          0.31 0.32 0.25
-     old          1.21 1.20 1.21          0.90 0.89 0.90          0.31 0.30 0.31
-greatPowerWar   (base, low, high) by middle date
-                            2029                    2032                    2040
-      a0          0.92 0.90 0.95          0.61 0.59 0.64          0.12 0.11 0.14
-    peak          0.92 1.02 1.02          0.61 0.77 0.64          0.12 0.22 0.10
-       h          0.92 0.87 0.97          0.61 0.58 0.64          0.12 0.12 0.12
-     res          0.92 0.90 0.94          0.61 0.59 0.63          0.12 0.11 0.13
-       g          0.92 0.98 0.90          0.61 0.69 0.59          0.12 0.15 0.11
-     old          0.92 0.92 0.89          0.61 0.61 0.59          0.12 0.12 0.12
+pandemicSevere
+                        2029                  2032                  2040     AI share of today (base, low, high)
+    a0         0.92 0.88 NaN         0.65 0.61 NaN         0.19 0.17 NaN                            43% 19% none
+  peak        0.92 1.07 0.86        0.65 0.83 0.57        0.19 0.31 0.15                             43% 43% 46%
+     h        0.92 0.94 0.90        0.65 0.67 0.64        0.19 0.19 0.19                             43% 45% 42%
+   res        0.92 0.94 0.90        0.65 0.65 0.65        0.19 0.18 0.20                             43% 39% 48%
+     g        0.92 0.92 0.91        0.65 0.66 0.62        0.19 0.20 0.18                             43% 52% 31%
+   old        0.92 0.92 0.92        0.65 0.65 0.65        0.19 0.19 0.19                             43% 43% 44%
+cyberOutage
+                        2029                  2032                  2040     AI share of today (base, low, high)
+    a0        0.71 0.69 0.74        0.47 0.45 0.50        0.12 0.11 0.14                             42% 19% 94%
+  peak        0.71 0.85 0.66        0.47 0.63 0.41        0.12 0.21 0.09                             42% 42% 44%
+     h        0.71 0.75 0.69        0.47 0.49 0.46        0.12 0.13 0.12                             42% 44% 40%
+   res        0.71 0.72 0.70        0.47 0.47 0.47        0.12 0.12 0.12                             42% 37% 46%
+     g        0.71 0.72 0.70        0.47 0.48 0.44        0.12 0.13 0.11                             42% 59% 24%
+   old        0.71 0.71 0.71        0.47 0.47 0.47        0.12 0.12 0.12                             42% 42% 42%
+paymentsOutage
+                        2029                  2032                  2040     AI share of today (base, low, high)
+    a0        2.80 2.71 2.91        2.04 1.96 2.12        0.70 0.66 0.70                              21% 9% 51%
+  peak        2.80 3.77 2.33        2.04 3.00 1.61        0.70 1.29 0.47                             21% 26% 19%
+     h        2.80 3.94 2.23        2.04 2.85 1.64        0.70 1.02 0.54                             21% 28% 17%
+   res        2.80 2.86 2.74        2.04 2.08 2.00        0.70 0.71 0.68                             21% 21% 21%
+     g        2.80 2.71 3.19        2.04 2.03 2.07        0.70 0.71 0.63                              21% 37% 4%
+   old        2.80 2.74 2.80        2.04 2.00 2.04        0.70 0.68 0.70                             21% 20% 21%
+greatPowerWar
+                        2029                  2032                  2040     AI share of today (base, low, high)
+    a0        1.86 1.81 1.93        1.15 1.10 1.22        0.23 0.21 0.26                                2% 1% 4%
+  peak        1.86 2.29 1.77        1.15 1.62 0.99        0.23 0.45 0.16                                2% 2% 2%
+     h        1.86 1.99 1.76        1.15 1.23 1.09        0.23 0.26 0.22                                2% 2% 2%
+   res        1.86 1.88 1.84        1.15 1.15 1.15        0.23 0.22 0.24                                2% 1% 3%
+     g        1.86 1.89 1.87        1.15 1.24 1.13        0.23 0.28 0.22                                2% 6% 2%
+   old        1.86 1.86 1.89        1.15 1.15 1.16        0.23 0.23 0.23                                2% 2% 2%
 
-## 4. Structural assumptions: five-year average change (whole curve), percentage points
+"none": the figures have no valid size. This table shows the five-year average only; it does not show the effect on the ranking, which needs the engine.
+
+## 6. Assumptions that are not hazard figures: five-year change (whole curve, central view)
 
 pandemicSevere
                                                       2028    2029    2030    2032    2035    2040    2050
-                                              base    0.55    0.56    0.52    0.40    0.26    0.12    0.02
-           half of progress before last phase: 0.3    0.51    0.50    0.45    0.32    0.18    0.06   -0.00
-           half of progress before last phase: 0.7    0.60    0.64    0.62    0.52    0.38    0.22    0.08
-                                   steady progress    0.56    0.60    0.58    0.50    0.38    0.24    0.12
-                     last phase fixed at 2.5 years    0.58    0.61    0.57    0.46    0.30    0.13    0.02
-                           reference date mid-2028    0.55    0.56    0.52    0.41    0.26    0.12    0.02
-                           reference date mid-2031    0.58    0.58    0.54    0.42    0.27    0.12    0.02
-            reference window ends at top-expert AI    0.57    0.58    0.53    0.42    0.27    0.12    0.02
-             reference window opens 2 years before    0.68    0.69    0.63    0.49    0.31    0.14    0.03
-              what has arrived did so over 2 years    0.55    0.56    0.51    0.40    0.26    0.12    0.02
-              what has arrived did so over 8 years    0.55    0.56    0.52    0.40    0.26    0.12    0.02
-                      superintelligence gap halved    0.49    0.51    0.48    0.38    0.25    0.12    0.02
-                     superintelligence gap doubled    0.64    0.63    0.57    0.43    0.26    0.12    0.02
-  risk half gone 0.5 years after superintelligence    0.31    0.39    0.40    0.35    0.24    0.12    0.02
-    risk half gone 4 years after superintelligence    0.80    0.70    0.60    0.43    0.26    0.12    0.02
-cyberOutage
-                                                      2028    2029    2030    2032    2035    2040    2050
-                                              base    0.48    0.46    0.41    0.30    0.18    0.08    0.01
-           half of progress before last phase: 0.3    0.46    0.42    0.36    0.25    0.14    0.04   -0.00
-           half of progress before last phase: 0.7    0.53    0.53    0.49    0.40    0.27    0.15    0.04
-                                   steady progress    0.49    0.48    0.45    0.37    0.27    0.15    0.06
-                     last phase fixed at 2.5 years    0.52    0.51    0.46    0.35    0.22    0.09    0.01
-                           reference date mid-2028    0.48    0.46    0.41    0.30    0.18    0.08    0.01
-                           reference date mid-2031    0.52    0.49    0.44    0.33    0.20    0.08    0.01
-            reference window ends at top-expert AI    0.49    0.46    0.41    0.31    0.19    0.08    0.01
-             reference window opens 2 years before    0.61    0.58    0.51    0.38    0.23    0.10    0.01
-              what has arrived did so over 2 years    0.48    0.46    0.41    0.30    0.18    0.08    0.01
-              what has arrived did so over 8 years    0.48    0.46    0.41    0.30    0.18    0.08    0.01
-                      superintelligence gap halved    0.44    0.42    0.38    0.29    0.18    0.08    0.01
-                     superintelligence gap doubled    0.55    0.51    0.45    0.32    0.19    0.08    0.01
-  risk half gone 0.5 years after superintelligence    0.33    0.36    0.34    0.27    0.17    0.08    0.01
-    risk half gone 4 years after superintelligence    0.63    0.54    0.46    0.32    0.19    0.08    0.01
+                                              base    0.92    0.92    0.84    0.65    0.41    0.19    0.04
+      share of progress before the last phase: 0.3    0.86    0.82    0.71    0.51    0.29    0.10    0.00
+      share of progress before the last phase: 0.7    0.95    0.99    0.95    0.79    0.58    0.34    0.13
+                                   steady progress    0.95    0.99    0.96    0.82    0.61    0.39    0.19
+                           reference date mid-2028    1.04    1.03    0.94    0.73    0.46    0.21    0.04
+                           reference date mid-2031    0.81    0.81    0.75    0.58    0.37    0.17    0.04
+ research's AGI is top-expert AI (no year between)    1.40    1.37    1.25    0.96    0.61    0.28    0.06
+     research's AGI two years before top-expert AI    0.77    0.78    0.72    0.55    0.35    0.16    0.03
+                      superintelligence gap halved    1.00    1.00    0.93    0.73    0.48    0.22    0.05
+                     superintelligence gap doubled    0.81    0.79    0.71    0.53    0.33    0.15    0.03
+  risk half gone 0.5 years after superintelligence    0.93    1.06    1.04    0.87    0.59    0.29    0.06
+    risk half gone 4 years after superintelligence    0.92    0.81    0.69    0.50    0.30    0.14    0.03
+       what has arrived did so over 2 years, not 4    0.92    0.92    0.84    0.65    0.41    0.19    0.04
 greatPowerWar
                                                       2028    2029    2030    2032    2035    2040    2050
-                                              base    0.88    0.92    0.84    0.61    0.35    0.12    0.01
-           half of progress before last phase: 0.3    0.91    0.91    0.80    0.56    0.30    0.09    0.00
-           half of progress before last phase: 0.7    0.95    1.02    0.97    0.76    0.49    0.21    0.04
-                                   steady progress    0.92    0.97    0.91    0.71    0.45    0.21    0.05
-                     last phase fixed at 2.5 years    0.95    1.00    0.93    0.70    0.41    0.15    0.01
-                           reference date mid-2028    0.92    0.95    0.86    0.63    0.36    0.13    0.01
-                           reference date mid-2031    0.98    1.01    0.91    0.66    0.38    0.13    0.01
-            reference window ends at top-expert AI    1.09    1.10    0.99    0.71    0.41    0.14    0.01
-             reference window opens 2 years before    1.41    1.38    1.22    0.87    0.49    0.17    0.01
-              what has arrived did so over 2 years    0.89    0.92    0.84    0.61    0.35    0.12    0.01
-              what has arrived did so over 8 years    0.88    0.92    0.84    0.61    0.35    0.12    0.01
-                      superintelligence gap halved    0.78    0.84    0.77    0.58    0.35    0.13    0.01
-                     superintelligence gap doubled    1.14    1.12    0.98    0.68    0.37    0.12    0.01
-  risk half gone 0.5 years after superintelligence    0.29    0.51    0.55    0.48    0.31    0.12    0.01
-    risk half gone 4 years after superintelligence    1.49    1.27    1.04    0.68    0.36    0.12    0.01
+                                              base    1.96    1.86    1.63    1.15    0.64    0.23    0.03
+      share of progress before the last phase: 0.3    1.88    1.74    1.49    1.00    0.52    0.16    0.00
+      share of progress before the last phase: 0.7    2.01    1.96    1.76    1.32    0.81    0.36    0.08
+                                   steady progress    2.01    1.96    1.77    1.33    0.83    0.39    0.11
+                           reference date mid-2028    2.19    2.06    1.80    1.26    0.70    0.25    0.03
+                           reference date mid-2031    1.77    1.69    1.48    1.05    0.59    0.21    0.02
+ research's AGI is top-expert AI (no year between)    3.13    2.89    2.50    1.74    0.97    0.35    0.04
+     research's AGI two years before top-expert AI    1.70    1.63    1.43    1.01    0.57    0.20    0.02
+                      superintelligence gap halved    2.13    2.02    1.78    1.28    0.73    0.27    0.03
+                     superintelligence gap doubled    1.73    1.62    1.39    0.95    0.52    0.18    0.02
+  risk half gone 0.5 years after superintelligence    1.86    2.02    1.91    1.47    0.88    0.34    0.04
+    risk half gone 4 years after superintelligence    2.02    1.68    1.37    0.90    0.47    0.17    0.02
+       what has arrived did so over 2 years, not 4    1.96    1.86    1.63    1.15    0.64    0.23    0.02
 
-## 5. Number of dates drawn from the reader curve: five-year average change, pandemicSevere
+## 7. Does arriving sooner mean more risk in total? Added risk summed over all years, percentage-point-years (one date, no reader curve)
 
- dates     2028     2029     2030     2032     2035     2040     2050
-     3    0.586    0.575    0.519    0.416    0.255    0.099    0.010
-     5    0.559    0.558    0.518    0.405    0.259    0.112    0.016
-    10    0.545    0.556    0.515    0.402    0.258    0.117    0.021
-    20    0.542    0.555    0.514    0.400    0.257    0.119    0.024
-    50    0.542    0.555    0.514    0.400    0.256    0.119    0.025
-   200    0.542    0.555    0.514    0.400    0.256    0.119    0.026
+hazard, view                 power      2029      2032      2040      2055    highest yearly rate %:     2029     2055
+pandemicSevere, mid              1      7.09      9.79     14.30     19.29                               2.24     1.80
+pandemicSevere, mid            1.5      7.01      9.37     13.31     18.21                               2.28     1.71
+pandemicSevere, mid              2      6.94      9.01     12.58     17.45                               2.32     1.65
+cyberOutage, mid                 1      5.30      7.02      9.69     12.47                               1.57     1.13
+cyberOutage, mid               1.5      5.20      6.54      8.59     11.02                               1.63     1.03
+cyberOutage, mid                 2      5.13      6.17      7.81     10.05                               1.70     0.96
+paymentsOutage, mid              1     16.74     17.71     17.24     15.21                               7.57     2.70
+paymentsOutage, mid            1.5     17.85     16.14     13.17     11.09                               9.85     2.22
+paymentsOutage, mid              2     19.02     14.71      9.98      7.75                              12.36     1.77
+paymentsOutage, hi               1     62.17     64.70     60.51     49.42                              29.73    11.03
+paymentsOutage, hi             1.5     66.39     58.72     45.01     33.73                              38.42     9.21
+paymentsOutage, hi               2     70.84     53.28     32.91     21.05                              47.97     7.53
+aiFraud, mid                     1     45.62     59.26     77.23     90.44                              17.92    14.12
+aiFraud, mid                   1.5     45.43     56.72     73.70     94.34                              18.10    13.67
+aiFraud, mid                     2     45.17     54.57     71.92     98.54                              18.31    13.47
+greatPowerWar, mid               1     15.59     19.74     26.01     32.41                               6.39     4.83
+greatPowerWar, mid             1.5     15.23     18.09     22.33     27.25                               6.69     4.50
+greatPowerWar, mid               2     15.03     16.88     19.76     23.82                               7.00     4.21
 
-Same, wide curve (a quarter to 8 times):
-    10    0.415    0.416    0.402    0.361    0.297    0.203    0.081
-    50    0.415    0.416    0.401    0.360    0.296    0.202    0.082
-   200    0.415    0.416    0.401    0.360    0.296    0.202    0.082
+Added risk is the rate less what today's rate would be with the same removal by superintelligence. It can be negative where defences remove old risk.
 
-## 6. Speed and totals: total added risk while above today's rate, percentage points, by date of top-expert AI and power on speed
+## 8. How many dates to draw from the reader's curve: five-year average rate, % a year
 
-pandemicSevere
- power     2029     2032     2040     2055     peak yearly rate %:    2029    2032    2040    2055
-     1     4.00     5.70     8.53    11.80                            1.55    1.47    1.36    1.28
-   1.5     3.90     5.37     7.81    10.85                            1.56    1.44    1.30    1.21
-     2     3.81     5.09     7.27    10.23                            1.56    1.42    1.25    1.16
-cyberOutage
- power     2029     2032     2040     2055     peak yearly rate %:    2029    2032    2040    2055
-     1     3.26     4.38     6.11     7.99                            1.05    0.96    0.85    0.76
-   1.5     3.12     3.97     5.26     6.80                            1.06    0.94    0.79    0.69
-     2     3.00     3.65     4.66     6.04                            1.08    0.91    0.74    0.62
-greatPowerWar
- power     2029     2032     2040     2055     peak yearly rate %:    2029    2032    2040    2055
-     1     7.66    10.11    13.82    17.80                            4.31    4.05    3.70    3.43
-   1.5     7.32     9.03    11.53    14.36                            4.41    4.01    3.54    3.20
-     2     7.08     8.21     9.91    12.17                            4.50    3.97    3.39    3.00
+case                                                        10        30       100      1000
+default curve, middle 2029, pandemic central             1.319     1.318     1.317     1.317
+default curve, middle 2040, pandemic central             0.589     0.592     0.592     0.592
+wide: 3, 20, 50 years, pandemic concerned                2.483     2.682     2.687     2.689
+narrow and near: 0.3, 0.6, 1.2 years, war central        3.211     3.215     3.216     3.215
+very wide: 1, 8, 60 years, payments central              1.965     1.960     1.960     1.960
 
-## 7. What superintelligence removing all risk does to hazards AI does not drive, and existential risk
+## 9. Superintelligence and existential risk: what is left of a hazard AI does not drive (an earthquake)
 
- middle date   risk kept, 5y   risk kept, 10y   P(exist)   survival 5y   rate: weighted   unweighted   (pandemicSevere, % a year)
-        2028             75%              44%        26%           90%            0.989        0.945
-        2029             86%              57%        25%           94%            0.975        0.956
-        2030             92%              67%        23%           96%            0.921        0.915
-        2032             97%              80%        21%           98%            0.799        0.802
-        2035            100%              90%        19%          100%            0.655        0.658
-        2040            100%              97%        15%          100%            0.517        0.517
-        2050            100%             100%        11%          100%            0.421        0.421
+ middle date   5y: rate kept   survival   weight kept   product  |   10y: rate kept   survival   weight kept   product  |   P(exist), middle   over the curve
+        2028             75%        89%         70.9%     67.1%  |              44%        83%         41.4%     36.5%  |                26%              25%
+        2029             86%        94%         83.3%     80.8%  |              57%        87%         54.8%     49.6%  |                25%              24%
+        2030             92%        96%         90.1%     88.5%  |              67%        90%         64.8%     60.1%  |                23%              22%
+        2032             97%        98%         96.3%     95.8%  |              80%        94%         78.3%     74.8%  |                21%              20%
+        2035            100%       100%         99.2%     99.1%  |              90%        97%         89.1%     87.2%  |                19%              18%
+        2040            100%       100%        100.0%    100.0%  |              97%        99%         96.4%     95.8%  |                15%              15%
+        2050            100%       100%        100.0%    100.0%  |             100%       100%         99.7%     99.7%  |                11%              13%
 
-## 8. Views: does the calibration hold for the sceptical and concerned figures?
+"weight kept" is the joint average the list must use. "product" multiplies the two separate averages; where they differ, applying survival after averaging would be wrong.
 
-  pandemicSevere   lo  today    0.100  transition    0.200  ratio    2.0
-  pandemicSevere   hi  today    1.500  transition   10.000  ratio    6.7
-     cyberOutage   lo  today    0.010  transition    0.050  ratio    5.0
-     cyberOutage   hi  today    0.800  transition    5.000  ratio    6.3
-  paymentsOutage   lo  today    0.030  transition    0.050  ratio    1.7
-  paymentsOutage   hi  today    3.000  transition   10.000  ratio    3.3
-         aiFraud   lo  today    3.000  transition    5.000  ratio    1.7
-         aiFraud   hi  today   10.000  transition   30.000  ratio    3.0
-   bankingCrisis   lo  today    0.100  transition    0.100  ratio    1.0
-   bankingCrisis   hi  today    0.500  transition    3.000  ratio    6.0
-     civilUnrest   lo  today    0.300  transition    0.400  ratio    1.3
-     civilUnrest   hi  today    2.000  transition    8.000  ratio    4.0
-   greatPowerWar   lo  today    0.400  transition    0.600  ratio    1.5
-   greatPowerWar   hi  today    3.500  transition   12.000  ratio    3.4
-
-## 9. Yearly path, pandemicSevere, middle date alone (% a year)
+## 10. Yearly path, severe pandemic, central view, one date (% a year)
 
   date    2027    2028    2029    2030    2031    2032    2033    2034    2036    2038    2040    2045    superintelligence
-  2028    0.99    1.59    1.48    0.82    0.25    0.04    0.00    0.00    0.00    0.00    0.00    0.00    2029.1
-  2029    0.59    1.28    1.55    1.51    1.02    0.37    0.07    0.01    0.00    0.00    0.00    0.00    2030.4
-  2032    0.43    0.54    0.74    1.06    1.35    1.46    1.43    1.35    0.27    0.00    0.00    0.00    2034.3
-  2040    0.40    0.41    0.42    0.43    0.46    0.49    0.54    0.61    0.86    1.19    1.33    0.65    2044.1
+  2028    1.08    2.34    2.18    1.19    0.36    0.06    0.01    0.00    0.00    0.00    0.00    0.00    2029.1
+  2029    0.70    1.83    2.25    2.19    1.47    0.53    0.10    0.01    0.00    0.00    0.00    0.00    2030.4
+  2032    0.45    0.62    0.96    1.47    1.94    2.10    2.06    1.93    0.39    0.01    0.00    0.00    2034.3
+  2040    0.40    0.41    0.43    0.45    0.49    0.55    0.63    0.74    1.14    1.68    1.91    0.91    2044.1
+
+All required properties hold.
