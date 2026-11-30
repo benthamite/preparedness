@@ -100,30 +100,32 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <div class="decs" data-ids="1"></div>
 </section>
 
-<section class="stop" data-title="2. The freeze test">
-  <h2>2. Telling the two apart: the freeze test</h2>
-  <p class="q">Question: for a given hazard, how much of the added risk is state risk and how much is transition risk?</p>
-  <p>The paper's test is to stop progress and see what is left. In the paper, transition risk vanishes the moment progress stops. Here it fades over a catch-up time, because defences do not appear on the day progress pauses. So the test has a time dimension: stop progress, wait for defences to catch up, and see what remains. What faded was transition risk. What remains is state risk. With progress stopped, defences keep being deployed, so the rate settles at what they will never cover.</p>
-  <div class="sl"><span>Progress stops in</span><input type="range" id="fz" min="2027.5" max="2045" step="any"><b id="fz_v"></b></div>
+<section class="stop" data-title="2. State risk: the floor">
+  <h2>2. State risk is the floor</h2>
+  <p class="q">Question: for a given hazard, how much of the risk is state risk and how much is transition risk?</p>
+  <p>State risk is the level below which the risk cannot fall, however slowly AI advances. Suppose AI reached some level of capability only very gradually, so that defenders had all the time they wanted. Some risk would still remain at that level, because some attacks are never blocked. That remainder is the state risk for that level of capability.</p>
+  <p>Transition risk is everything above that floor. It is there because AI did not advance that slowly, and it is larger the faster AI advances.</p>
+  <p>This is how Trammell and Aschenbrenner's formula separates the two: state risk depends only on how capable AI is, and transition risk is the extra that depends on speed.</p>
   <div class="sl"><span>Share of attacks defence never blocks</span><input type="range" id="p_res" min="0" max="0.9" step="0.01"><b id="p_res_v"></b></div>
   <div class="sl"><span>Catch-up time (years to halve)</span><input type="range" id="p_h" min="0.5" max="10" step="0.1"><b id="p_h_v"></b></div>
   <div class="chart" id="c2"></div>
-  <div class="look"><b>What to look for.</b> After progress stops, the rate falls towards a level and stays there. Raise the share of attacks defence never blocks and that level rises. Lengthen the catch-up time and the fall takes longer. These two figures are what the research would be asked for, hazard by hazard.</div>
-  <p class="note">For cyber attacks, the argument that state risk is positive: with progress frozen, capable attackers and unpatched systems still exist. Whether AI adds to that lasting part, or reduces it, is an open question the research has to argue.</p>
-  <div class="decs" data-ids="2,4,5"></div>
+  <p>How to read the chart. The bottom axis is not time. It is how far AI has advanced, from today to top-expert AI. Each solid line shows the yearly risk at each level of capability if AI gets there in a given number of years. The dashed line is the floor.</p>
+  <div class="look"><b>What to look for.</b> The slower AI advances, the closer the line sits to the floor, and no line goes below it. The gap between a line and the floor is that case's transition risk. Raise the share of attacks defence never blocks and the floor itself rises. Today's rate sits above the floor because some of what has already arrived is not blocked yet.</div>
+  <p class="note">For cyber attacks, the argument that the floor is above zero: however slowly AI advanced, capable attackers and systems that never get patched would still exist. Whether AI raises that floor or lowers it is an open question the research has to argue.</p>
+  <div class="decs" data-ids="2,5"></div>
 </section>
 
 <section class="stop" data-title="3. Attack and defence">
   <h2>3. Attack and defence</h2>
   <p class="q">Question: does AI raise every risk until superintelligence, or does defence overtake earlier for some hazards?</p>
-  <p>Each hazard gets two curves. The first shows how much of the ability to attack has arrived. It grows as AI gets more capable, so it moves faster when AI moves faster. The second shows how much of that ability defences block. It grows with the passing of years, whatever AI is doing, because patching, buying equipment and passing rules take the time they take. Some of the attack ability is never blocked, however long defences have: that part is state risk, and it is what the freeze test leaves standing. The rest is blocked eventually but not yet. That part is transition risk, because it fades with time.</p>
+  <p>Each hazard gets two curves. The first shows how much of the ability to attack has arrived. It grows as AI gets more capable, so it moves faster when AI moves faster. The second shows how much of that ability defences block. It grows with the passing of years, whatever AI is doing, because patching, buying equipment and passing rules take the time they take. Some of the attack ability is never blocked, however long defences have: that part is state risk, the floor from stop 2. The rest is blocked eventually but not yet. That part is transition risk, because it fades with time.</p>
   <p>Defences can do more than block what AI brings. A bank that uses AI to find and fix flaws also fixes the ones attackers were already using. So a third figure says what share of today's risk the same defences remove as they are put in place. Where it is above zero, AI ends up making the hazard safer than it is today, even before superintelligence. Garfinkel and Dafoe's model of software flaws has this same form.</p>
   <div class="sl"><span>Half of the eventual defence in place after (years)</span><input type="range" id="p_d50" min="0" max="15" step="0.1"><b id="p_d50_v"></b></div>
   <div class="sl"><span>Share of attacks defence never blocks</span><input type="range" id="p_res" min="0" max="0.9" step="0.01"><b id="p_res_v2"></b></div>
   <div class="sl"><span>Share of today's risk that the same defences also remove</span><input type="range" id="p_old" min="0" max="0.9" step="0.01"><b id="p_old_v"></b></div>
   <div class="chart" id="cOD"></div>
   <div class="chart" id="cOD2"></div>
-  <p>Reading the first chart: the solid blue line is attack ability not blocked yet, which is what drives the risk. The dashed line is the part that will never be blocked. The gap between them closes as defences are put in place. Under the freeze test at stop 2, the blue line would sink to the dashed one.</p>
+  <p>Reading the first chart: the solid blue line is attack ability not blocked yet, which is what drives the risk. The dashed line is the part that will never be blocked. The gap between them closes as defences are put in place. If AI advanced very slowly, the blue line would sit on the dashed one.</p>
   <div class="look"><b>What to look for.</b> Compare the payments outage with the cyber-caused blackout. For payments, a few operators can deploy fixes quickly, so defence catches up early: the rate peaks within a few years, then falls below today's, because the same defences also remove part of the old risk. Set the third slider to zero and it settles above today's instead. For the grid, thousands of utilities patch slowly and a quarter of flaws have no patch, so the rate climbs for longer and stays high until superintelligence. Then compare the two kinds of fraud. Both use sizes researched for the United States; only the defence differs.</div>
   <h3>What the literature review found</h3>
   <table>
@@ -290,7 +292,7 @@ const dateText = (d) => d.toFixed(1);
 const DEC = {
   1: { t: 'Two kinds of risk', done: true,
     q: `How should the model think about the way AI changes a hazard's yearly chance?`,
-    p: `Split the extra risk that AI brings into two kinds. State risk is harm made possible by abilities that exist and that defences will never block, however much time they get. Transition risk is harm made possible by abilities that defences will block but have not blocked yet. It shrinks as defences are put in place. A hazard's yearly chance is today's chance plus both.`,
+    p: `Split the extra risk that AI brings into two kinds. State risk is the level below which the risk cannot fall, however slowly AI advances: the harm from abilities that defences never block. Transition risk is whatever comes on top of that because AI advances faster than defenders can keep up. It shrinks as defences are put in place. A hazard's yearly chance is today's chance plus both.`,
     w: `This is the distinction Bostrom drew and that Trammell and Aschenbrenner turned into a formula. It captures your starting intuition, that fast progress leaves less time to prepare, and keeps it apart from a different fact: that more dangerous abilities exist at all.`,
     a: `Today's engine has neither. It adds one bump of risk before automation and removes it afterwards.` },
   2: { t: 'Transition risk fades gradually',
@@ -375,7 +377,7 @@ const DEC = {
     a: `Average over the whole curve for each possible set of figures before ranking. More exact, and far more computation.` },
   18: { t: 'The research needed',
     q: `Every figure in this tour is a placeholder. How do we get real ones?`,
-    p: `Write a new brief for research agents. For each hazard it asks: how much of the ability to attack is here today and when the rest arrives; the year by which half the defence is in place; the share of attacks defence never blocks; and the share of today's risk that the same defences remove. For each family of hazards it asks for the catch-up time and the number from decision 3. Run it first on three hazards (payments outage, banking crisis, severe pandemic) with an independent check of each, fix the brief, and then run one researcher per family.`,
+    p: `Write a new brief for research agents. Its central question for each hazard is: if AI reached a given level only very slowly, so that defenders had all the time they wanted, what yearly chance would remain? For each hazard it asks: how much of the ability to attack is here today and when the rest arrives; the year by which half the defence is in place; the share of attacks defence never blocks; and the share of today's risk that the same defences remove. For each family of hazards it asks for the catch-up time and the number from decision 3. Run it first on three hazards (payments outage, banking crisis, severe pandemic) with an independent check of each, fix the brief, and then run one researcher per family.`,
     w: `The earlier attempt sent out a brief that had never been tried and got figures that broke the formulas. Three hazards chosen to be as different as possible will show whether the questions can be answered before all the research is paid for.`,
     a: `Send the brief to every hazard at once.` },
   19: { t: 'Remove the old timing adjustments',
@@ -422,7 +424,7 @@ const DEC = {
 
 // ---- State ----
 const st = { hz: 'pandemicSevere', yr: 2032, concern: 'mid', road: 'borrowed', spread: 'aif', ex: 'new', fz: 2030, shape: JSON.parse(JSON.stringify(SHAPE0)), dec: Object.fromEntries(Object.entries(DEC).filter(([, d]) => d.done).map(([k]) => [k, { c: 'approve' }])), res: 1.5, stop: 0 };
-try { const s = JSON.parse(localStorage.getItem('tour2eDec') || 'null'); if (s && typeof s === 'object') st.dec = s; } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem('tour2fDec') || 'null'); if (s && typeof s === 'object') st.dec = s; } catch (e) {}
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const val = (t) => t[st.concern];
 const rates = (hz) => { const r = D.hz[hz]; return { now: val(r.now), tr: val(r.tr), af: val(r.af) }; };
@@ -475,9 +477,10 @@ const cover = (p) => { const w = Math.max(p.d50, 1) / 2.5; return (u) => (1 - p.
 // in full; ability they do block counts only while they are still catching up with
 // it (raised to the power on speed, against its usual size in the reference case).
 // State risk is the part defences will never block, `res` of what has arrived: it is
-// what remains under the freeze test. Everything else fades with time, so it is
+// the floor that no speed of progress can get below. Everything else fades with time, so it is
 // transition risk.
 const defProgress = (p) => { const D = cover(p), D0 = D(0), top = 1 - p.res - D0; return (u) => top > 1e-6 ? Math.max(0, (D(u) - D0) / top) : 0; };
+const offOf = (q) => { const lg = (x) => Math.log(x / (1 - x)), kk = (lg(0.9) - lg(q.a0)) / q.peak, mid = -lg(q.a0) / kk; return (x) => 1 / (1 + Math.exp(-kk * (x - mid))); };
 const lasting = (p, s) => (u) => p.res * s.o(u);
 const shape = (p, s, Bref) => { const D = cover(p); return (u) => (1 - D(u)) * s.o(u) + D(u) * Bref * Math.pow(Math.max(s.B(u), 0) / Bref, p.g); };
 // Calibration on the reference road (top-expert AI in mid-2032): the scale factor
@@ -624,10 +627,17 @@ function render() {
 
   chart('c1', { title: `${NAMES[hz]}: yearly probability, for the middle date`, x0: S, x1: xEnd, band, vlines: vA, series: [sTot, sState, sNow] });
 
-  st.fz = clamp(st.fz, S + 0.5, 2045);
-  const F = parts(hz, L, st.road, st.fz - S);
-  chart('c2', { title: `${NAMES[hz]}: if progress stopped in ${dateText(st.fz)}`, x0: S, x1: Math.max(xEnd, st.fz + 14), band, vlines: [{ x: st.fz, label: 'progress stops' }],
-    series: [{ name: 'Yearly risk, progress stopped', color: col.s1, width: 3, f: F ? yearFn(F.total) : zero }, { name: "Today's rate plus state risk", color: col.s3, f: F ? yearFn(F.state) : zero }, { name: 'Had progress continued', color: col.n, dash: '5 4', width: 1.5, f: yearFn(tot) }, sNow] });
+  if (P) {
+    const of = offOf(p), d = tr - now, cal0 = calib(hz, st.road), base = Math.max(0, now - d * cal0.N * cal0.G0) * p.old;
+    const floor = (x) => Math.max(0, now + d * cal0.N * (p.res * of(x / 100) - cal0.G0) - base);
+    const cases = [[3, col.s2], [8, col.s1], [30, col.s3]].map(([Lq, color]) => {
+      const Pq = parts(hz, Lq, st.road), c = road(st.road, Lq);
+      const when = (x) => { let lo = 0, hi = Lq; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (c(m) < x) lo = m; else hi = m; } return (lo + hi) / 2; };
+      return { name: `Top-expert AI reached in ${Lq} years`, color, f: (x) => Pq.total(when(x / 100)) };
+    });
+    chart('c2', { title: `${NAMES[hz]}: yearly risk at each level of capability, by how fast AI gets there`, x0: 0, x1: 100, xfmt: (v) => (v % 25 ? '' : v + '%'), xtip: (x) => `AI has advanced ${Math.round(x)}% of the way to top-expert AI`,
+      series: cases.concat([{ name: 'State risk: the floor', color: col.n, dash: '6 4', width: 2.5, f: floor }]) });
+  }
 
   const three = [2029, 2032, 2045].map((y) => ({ y, f: proposedRate(hz, leadOf(y), st.road) })), c3col = [col.s2, col.s1, col.s3];
   chart('c3', { title: `${NAMES[hz]}: three dates for top-expert AI`, x0: S, x1: 2050, band, series: three.map((t, i) => ({ name: 'Top-expert AI in ' + t.y, color: c3col[i], f: t.f ? yearFn(t.f) : zero })).concat([sNow]) });
@@ -698,7 +708,6 @@ function render() {
 
   for (const k of Object.keys(FMT)) { const i = document.getElementById('p_' + k); if (i) { i.value = p[k]; document.getElementById('p_' + k + '_v').textContent = FMT[k](+p[k]); } }
   const r2 = document.getElementById('p_res_v2'); if (r2) { r2.textContent = FMT.res(+p.res); document.querySelectorAll('#p_res').forEach((e) => (e.value = p.res)); }
-  document.getElementById('fz').value = st.fz; document.getElementById('fz_v').textContent = dateText(st.fz);
   writeOut();
 }
 
@@ -715,7 +724,7 @@ function writeOut() {
   const lines = Object.keys(DEC).map(Number).sort((a, b) => a - b).map((id) => { const d = st.dec[id] || {}; return `${id}. ${DEC[id].t}: ${d.c || 'not marked'}${d.n ? ' — ' + d.n : ''}`; });
   document.getElementById('out').value = `Decisions (from the second tour)\n${lines.join('\n')}\n\nLeft selected: pace of AI progress = ${roadText}; top-expert AI curve = 10% by ${dateText(st.q10 || 0)}, 50% by ${dateText(st.yr + 0.5)}, 90% by ${dateText(st.q90 || 0)}; existential curve = ${exText}.`;
 }
-function saveDec() { try { localStorage.setItem('tour2eDec', JSON.stringify(st.dec)); } catch (e) {} writeOut(); }
+function saveDec() { try { localStorage.setItem('tour2fDec', JSON.stringify(st.dec)); } catch (e) {} writeOut(); }
 
 // ---- Wiring ----
 const stops = [...document.querySelectorAll('section.stop')], nav = document.getElementById('nav');
