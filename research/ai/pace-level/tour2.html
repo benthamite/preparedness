@@ -89,7 +89,7 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <p class="q">Question: how does a hazard's yearly risk depend on how far AI has got, and on how fast it is moving?</p>
   <p>The model follows a distinction from Bostrom, worked out by Trammell and Aschenbrenner (2026).</p>
   <ul>
-    <li><b>State risk</b> comes from the capabilities that exist. It is there every year they exist, whether or not anything new is arriving.</li>
+    <li><b>State risk</b> comes from the capabilities that exist and that defences do not cover. It is there every year, whether or not anything new is arriving.</li>
     <li><b>Transition risk</b> comes from change: new capability that defences have not yet caught up with. The faster capability arrives, the more of it is unanswered at any moment.</li>
   </ul>
   <p>A hazard's yearly rate is today's rate, plus the state risk AI adds, plus the transition risk.</p>
@@ -101,18 +101,42 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
 <section class="stop" data-title="2. The freeze test">
   <h2>2. Telling the two apart: the freeze test</h2>
   <p class="q">Question: for a given hazard, how much of the added risk is state risk and how much is transition risk?</p>
-  <p>The paper's test is to stop progress and see what is left. In the paper, transition risk vanishes the moment progress stops. Here it fades over a catch-up time, because defences do not appear on the day progress pauses. So the test has a time dimension: stop progress, wait for defences to catch up, and see what remains. What faded was transition risk. What remains is state risk.</p>
+  <p>The paper's test is to stop progress and see what is left. In the paper, transition risk vanishes the moment progress stops. Here it fades over a catch-up time, because defences do not appear on the day progress pauses. So the test has a time dimension: stop progress, wait for defences to catch up, and see what remains. What faded was transition risk. What remains is state risk. With progress stopped, defences keep being deployed, so the rate settles at what they will never cover.</p>
   <div class="sl"><span>Progress stops in</span><input type="range" id="fz" min="2027.5" max="2045" step="any"><b id="fz_v"></b></div>
-  <div class="sl"><span>State risk: share not answered before superintelligence</span><input type="range" id="p_phi" min="0" max="0.8" step="0.01"><b id="p_phi_v"></b></div>
+  <div class="sl"><span>Share defence leaves uncovered</span><input type="range" id="p_res" min="0" max="0.9" step="0.01"><b id="p_res_v"></b></div>
   <div class="sl"><span>Catch-up time (years to halve)</span><input type="range" id="p_h" min="0.5" max="10" step="0.1"><b id="p_h_v"></b></div>
   <div class="chart" id="c2"></div>
-  <div class="look"><b>What to look for.</b> After progress stops, the rate falls towards a level and stays there. Raise the state-risk share and that level rises. Lengthen the catch-up time and the fall takes longer. These two figures are what the research would be asked for, hazard by hazard.</div>
+  <div class="look"><b>What to look for.</b> After progress stops, the rate falls towards a level and stays there. Raise the share defence leaves uncovered and that level rises. Lengthen the catch-up time and the fall takes longer. These two figures are what the research would be asked for, hazard by hazard.</div>
   <p class="note">For cyber attacks, the argument that state risk is positive: with progress frozen, capable attackers and unpatched systems still exist. Whether AI adds to that lasting part, or reduces it, is an open question the research has to argue.</p>
   <div class="decs" data-ids="2,4,5"></div>
 </section>
 
-<section class="stop" data-title="3. Speed">
-  <h2>3. Does faster mean riskier?</h2>
+<section class="stop" data-title="3. Offence and defence">
+  <h2>3. Offence and defence</h2>
+  <p class="q">Question: does AI raise every risk until superintelligence, or does defence overtake earlier for some hazards?</p>
+  <p>Each hazard gets two curves. The offence curve says how much attack capability has arrived; it follows AI progress along the road. The defence curve says what share of that capability deployed defences cover; it runs in calendar years, because patching, procurement and regulation take the time they take. State risk is the part of the offence curve that defence does not cover. Garfinkel and Dafoe's model of software flaws has this same form.</p>
+  <div class="sl"><span>Half of the eventual defence deployed by (years from 2027)</span><input type="range" id="p_d50" min="0" max="15" step="0.1"><b id="p_d50_v"></b></div>
+  <div class="sl"><span>Share defence leaves uncovered</span><input type="range" id="p_res" min="0" max="0.9" step="0.01"><b id="p_res_v2"></b></div>
+  <div class="chart" id="cOD"></div>
+  <div class="chart" id="cOD2"></div>
+  <div class="look"><b>What to look for.</b> Compare the payments outage with the cyber-caused blackout. For payments, a few operators can deploy fixes quickly, so defence overtakes early: the rate peaks within a few years and falls back most of the way. Lower the uncovered share far enough and it ends below today's. For the grid, thousands of utilities patch slowly and a quarter of flaws have no patch, so the rate climbs for longer and stays high until superintelligence. Then compare the two kinds of fraud. Both use sizes researched for the United States; only the defence differs.</div>
+  <h3>What the literature review found</h3>
+  <table>
+    <tr><th>Hazard</th><th style="text-align:left">AI's lasting effect before superintelligence</th></tr>
+    <tr><td>Payments outage</td><td style="text-align:left">Rises, then falls below today's rate</td></tr>
+    <tr><td>Cyber-caused blackout</td><td style="text-align:left">Rises to the end, from a low base</td></tr>
+    <tr><td>Deliberate pandemic</td><td style="text-align:left">Rises to the end</td></tr>
+    <tr><td>Fraud</td><td style="text-align:left">Depends on the country: falling in Singapore, rising in the United States</td></tr>
+    <tr><td>Banking crisis, unrest, nuclear war</td><td style="text-align:left">Rises</td></tr>
+    <tr><td>Great-power war</td><td style="text-align:left">Mixed early, rises in the last phase</td></tr>
+    <tr><td>Storms, floods, heat, earthquakes</td><td style="text-align:left">No change in the chance; lowers the harm</td></tr>
+  </table>
+  <p class="note">What separates the cases is whether defenders are few and central or many and scattered. Timing figures here are placeholders drawn from the reviewers' judgments; no source measures them.</p>
+  <div class="decs" data-ids="4,23,24,25"></div>
+</section>
+
+<section class="stop" data-title="4. Speed">
+  <h2>4. Does faster mean riskier?</h2>
   <p class="q">Question: does transition risk rise in proportion to the speed of progress, or more than in proportion?</p>
   <p>The paper writes transition risk as speed raised to a power. At a power of 1, doubling the speed doubles the yearly risk for half as long: the total is the same. Above 1, a fast transition is worse in total too. The paper gives two reasons the power could exceed 1: society can absorb crises one at a time but not all at once, and safety measures fit the threats of the day worse when things change fast. Nobody has measured it.</p>
   <div class="sl"><span>Power on speed</span><input type="range" id="p_g" min="1" max="2" step="0.01"><b id="p_g_v"></b></div>
@@ -123,8 +147,8 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <div class="decs" data-ids="3"></div>
 </section>
 
-<section class="stop" data-title="4. The road">
-  <h2>4. The shape of the road</h2>
+<section class="stop" data-title="5. The road">
+  <h2>5. The shape of the road</h2>
   <p class="q">Question: if top-expert AI is further away, does progress slow down evenly, or is the last phase always about the same length?</p>
   <div class="opts">
     <label><input type="radio" name="road" value="borrowed"> Last phase grows slowly with the time left (recommended)</label>
@@ -138,20 +162,20 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <div class="decs" data-ids="8"></div>
 </section>
 
-<section class="stop" data-title="5. Each hazard's capability">
-  <h2>5. When each hazard's capability arrives</h2>
+<section class="stop" data-title="6. Each hazard's capability">
+  <h2>6. When each hazard's capability arrives</h2>
   <p class="q">Question: where on the road does the capability behind this hazard arrive, and how much is here already?</p>
-  <p>Each hazard's capability arrives along an S-curve, fixed by two researched figures: how much of it has already arrived today, and the point on the road where nine tenths has. Neither is a calendar year. The first describes today and is the same for every reader. The second moves with the reader's curve. A third figure says how much of today's rate is transition risk from capability that has already arrived. The values here are placeholders.</p>
+  <p>This is the offence curve. Each hazard's attack capability arrives along an S-curve, fixed by two researched figures: how much of it has already arrived today, and the point on the road where nine tenths has. Neither is a calendar year. The first describes today and is the same for every reader. The second moves with the reader's curve. Together with today's rate and the transition rate, these figures imply how much of today's rate is already AI-driven. That share cannot exceed 100%, which limits how much can be said to have arrived already. The values here are placeholders.</p>
   <div class="sl"><span>Already arrived today (share)</span><input type="range" id="p_a0" min="0.01" max="0.6" step="0.01"><b id="p_a0_v"></b></div>
   <div class="sl"><span>Nine tenths arrived at (share of road)</span><input type="range" id="p_peak" min="0.1" max="1" step="0.01"><b id="p_peak_v"></b></div>
-  <div class="sl"><span>Share of today's rate that is transition risk</span><input type="range" id="p_s0" min="0" max="0.8" step="0.01"><b id="p_s0_v"></b></div>
+  <div class="read" id="r5"></div>
   <div class="chart" id="c5"></div>
-  <div class="look"><b>What to look for.</b> Lower the share already arrived and the whole rise comes later. Raise the last slider and the first years flatten or dip, as defences absorb what has already arrived. The rate can fall only as far as the part of today's rate that has nothing to do with AI.</div>
+  <div class="look"><b>What to look for.</b> Lower the share already arrived and the whole rise comes later. Raise it and the implied AI-driven share of today's rate grows; past 100% the figures contradict each other and the page says so.</div>
   <div class="decs" data-ids="6,7"></div>
 </section>
 
-<section class="stop" data-title="6. After superintelligence">
-  <h2>6. After superintelligence</h2>
+<section class="stop" data-title="7. After superintelligence">
+  <h2>7. After superintelligence</h2>
   <p class="q">Question: what happens to the risks once superintelligence exists?</p>
   <p>Your position: superintelligence either destroys humanity or lets the survivors reduce every risk to virtually zero. The list only ever values items in worlds where no existential catastrophe has happened, so in the model's terms the second half applies: after superintelligence, every hazard's rate falls to zero. That covers the whole rate, today's part included, and every hazard in the model, storms and earthquakes too.</p>
   <p>Two figures set when. The gap from top-expert AI to superintelligence comes from the AI Futures Project's runs, and it is longer on longer timelines: about 0.7 years when top-expert AI is 2 years away, 2 years when it is 6 away, 3 when it is 12 away. The second figure is how long superintelligence takes to remove the risks once it exists, since defences still have to be built and deployed.</p>
@@ -162,8 +186,8 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <div class="decs" data-ids="9,10,22,19"></div>
 </section>
 
-<section class="stop" data-title="7. Sizes">
-  <h2>7. Where the sizes come from</h2>
+<section class="stop" data-title="8. Sizes">
+  <h2>8. Where the sizes come from</h2>
   <p class="q">Question: the framework gives a shape. What sets how big the risk is?</p>
   <p>The existing research gives each hazard a rate for today and a rate during the transition, each for a sceptic, a central and a concerned view. Those stay. Its third rate, for after automation, is no longer used. The new shape is scaled so that, for top-expert AI in mid-2032, the rate over the last 3.5 years averages the existing transition figure. The view chosen at the top moves only these sizes, never the shape.</p>
   <div class="read" id="r7"></div>
@@ -172,11 +196,11 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <div class="decs" data-ids="11,12,17"></div>
 </section>
 
-<section class="stop" data-title="8. The reader's curve">
-  <h2>8. When top-expert AI arrives: the reader's curve</h2>
+<section class="stop" data-title="9. The reader's curve">
+  <h2>9. When top-expert AI arrives: the reader's curve</h2>
   <p class="q">Question: how should the reader say when top-expert AI arrives?</p>
   <p>The curve at the top is the reader's only input for timing. It says how likely it is, in each year, that AI becomes at least as good as top experts at virtually all cognitive tasks. The reader shapes it by dragging three dots: the dates by which they give that a 10%, 50% and 90% chance.</p>
-  <p>Stops 1 to 7 draw the risk for the middle date alone, so that each mechanism stays visible. This stop and stop 10 use the whole curve: the model runs ten dates drawn evenly from it and averages them.</p>
+  <p>Stops 1 to 8 draw the risk for the middle date alone, so that each mechanism stays visible. This stop and stop 11 use the whole curve: the model runs ten dates drawn evenly from it and averages them.</p>
   <p>Starting shapes: <button class="b" data-preset="x2">Narrow (half to double the time left)</button> <button class="b" data-preset="aif">Default (0.4 to 3 times)</button> <button class="b" data-preset="wide">Wide (a quarter to 8 times)</button></p>
   <div class="chart" id="c8a"></div>
   <div class="chart" id="c8b"></div>
@@ -184,8 +208,8 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <div class="decs" data-ids="13,15,16"></div>
 </section>
 
-<section class="stop" data-title="9. Existential catastrophe">
-  <h2>9. Existential catastrophe</h2>
+<section class="stop" data-title="10. Existential catastrophe">
+  <h2>10. Existential catastrophe</h2>
   <p class="q">Question: over which years should the chance of an existential catastrophe be spread?</p>
   <p>The model has one figure for the total chance that such a catastrophe ever happens. The question here is in which years that chance sits. It matters because an item is worth something only while no such catastrophe has happened, and the list plans for the next five years.</p>
   <div class="opts">
@@ -201,8 +225,8 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <div class="decs" data-ids="14"></div>
 </section>
 
-<section class="stop" data-title="10. What reaches the list">
-  <h2>10. What reaches the list</h2>
+<section class="stop" data-title="11. What reaches the list">
+  <h2>11. What reaches the list</h2>
   <p class="q">The ranking uses one number per hazard: the average change in its yearly probability over the planning horizon.</p>
   <div class="chart" id="c10"></div>
   <h3>All hazards, for the curve at the top</h3>
@@ -213,8 +237,8 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   <div class="decs" data-ids="18,20,21"></div>
 </section>
 
-<section class="stop" data-title="11. Your decisions">
-  <h2>11. Your decisions</h2>
+<section class="stop" data-title="12. Your decisions">
+  <h2>12. Your decisions</h2>
   <p>Everything you marked on the way. Copy it and paste it into the session.</p>
   <textarea id="out" readonly></textarea>
   <p><button class="b" id="copy">Copy</button> <span class="note" id="copied"></span></p>
@@ -228,7 +252,7 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
   </ul>
 </section>
 
-<p class="note" style="margin-top:14px">Sizes (today's and transition rates, and the existential figure) are the engine's own. Today's engine is drawn as if its year of full labour automation were the same date. Each hazard's figures (state share, catch-up time, power on speed, arrival, share of today's rate) are placeholders chosen for illustration. The research would replace them.</p>
+<p class="note" style="margin-top:14px">Sizes (today's and transition rates, and the existential figure) are the engine's own. Today's engine is drawn as if its year of full labour automation were the same date. Each hazard's figures (arrival, defence timing, share left uncovered, catch-up time, power on speed) are placeholders chosen for illustration. The research would replace them.</p>
 </div>
 </main>
 <div class="tip" id="tip"></div>
@@ -237,17 +261,21 @@ textarea { width: 100%; height: 260px; font: 13px/1.4 ui-monospace, Menlo, monos
 'use strict';
 // ---- Data: the engine's central AI figures for the United States (data/model.json) ----
 const D = {"startYear":2027,"T":3.5,"R":2,"leads":[1,3,5,8,12,20,30],"afterShare":[0.9,0.8,0.7,0.45,0.2,0.05,0],"pX":{"lo":0.01,"mid":0.2,"hi":0.8},"exF":[1.6,1.35,1.15,1,0.8,0.58,0.42],"hz":{"pandemicSevere":{"now":{"lo":0.001,"mid":0.004,"hi":0.015},"tr":{"lo":0.002,"mid":0.015,"hi":0.1},"af":{"lo":0.00005,"mid":0.001,"hi":0.02},"f":[1.7,1.15,1,0.93,0.86,0.76,0.72]},"cyberOutage":{"now":{"lo":0.0001,"mid":0.001,"hi":0.008},"tr":{"lo":0.0005,"mid":0.01,"hi":0.05},"af":{"lo":0.00002,"mid":0.0003,"hi":0.005},"f":[2.9,1.3,1,0.9,0.78,0.65,0.6]},"paymentsOutage":{"now":{"lo":0.0003,"mid":0.005,"hi":0.03},"tr":{"lo":0.0005,"mid":0.025,"hi":0.1},"af":{"lo":0.00003,"mid":0.0003,"hi":0.005},"f":[2.45,1.3,1,0.75,0.5,0.38,0.33]},"aiFraud":{"now":{"lo":0.03,"mid":0.06,"hi":0.1},"tr":{"lo":0.05,"mid":0.12,"hi":0.3},"af":{"lo":0.01,"mid":0.05,"hi":0.2},"f":[1.35,1.05,1,0.97,0.92,0.86,0.8]},"bankingCrisis":{"now":{"lo":0.001,"mid":0.0015,"hi":0.005},"tr":{"lo":0.001,"mid":0.005,"hi":0.03},"af":{"lo":0.0003,"mid":0.001,"hi":0.01},"f":[2,1.2,1,0.88,0.76,0.67,0.63]},"civilUnrest":{"now":{"lo":0.003,"mid":0.008,"hi":0.02},"tr":{"lo":0.004,"mid":0.02,"hi":0.08},"af":{"lo":0.001,"mid":0.006,"hi":0.04},"f":[1.75,1.15,1,0.87,0.72,0.6,0.55]},"greatPowerWar":{"now":{"lo":0.004,"mid":0.016,"hi":0.035},"tr":{"lo":0.006,"mid":0.04,"hi":0.12},"af":{"lo":0.001,"mid":0.005,"hi":0.025},"f":[1.9,1.15,1,0.97,0.9,0.82,0.77]}}};
-const NAMES = { pandemicSevere: 'Severe pandemic', cyberOutage: 'Cyber-caused blackout', paymentsOutage: 'Payments outage', aiFraud: 'Fraud', bankingCrisis: 'Banking crisis', civilUnrest: 'Civil unrest', greatPowerWar: 'Great-power war' };
-// Placeholder figures, for illustration only. phi: state share; h: catch-up time; g: power on speed;
-// a0: share of capability already arrived; peak: share of the road where 90% has arrived; s0: share of today's rate that is transition risk.
+const NAMES = { pandemicSevere: 'Severe pandemic', cyberOutage: 'Cyber-caused blackout', paymentsOutage: 'Payments outage', aiFraud: 'Fraud, scattered rules', aiFraudStrong: 'Fraud, strong central rules', bankingCrisis: 'Banking crisis', civilUnrest: 'Civil unrest', greatPowerWar: 'Great-power war' };
+D.hz.aiFraudStrong = D.hz.aiFraud;
+// Placeholder figures, for illustration only, loosely following the literature reviews.
+// a0: share of attack capability already arrived; peak: share of the road where 90% has arrived;
+// d50: years from 2027 until half of the eventual defence is deployed; res: share left uncovered by
+// defence before superintelligence; h: catch-up time for newly arrived capability; g: power on speed.
 const SHAPE0 = {
-  pandemicSevere: { a0: 0.25, peak: 0.7, phi: 0.25, h: 4,   g: 1.2, s0: 0.1 },
-  cyberOutage:    { a0: 0.25, peak: 0.6, phi: 0.3,  h: 1.5, g: 1.2, s0: 0.3 },
-  paymentsOutage: { a0: 0.3,  peak: 0.5, phi: 0.2,  h: 1.5, g: 1.2, s0: 0.3 },
-  aiFraud:        { a0: 0.25, peak: 1.0, phi: 0.5,  h: 2,   g: 1.0, s0: 0.3 },
-  bankingCrisis:  { a0: 0.02, peak: 1.0, phi: 0.15, h: 3,   g: 1.5, s0: 0 },
-  civilUnrest:    { a0: 0.01, peak: 1.0, phi: 0.2,  h: 6,   g: 1.5, s0: 0 },
-  greatPowerWar:  { a0: 0.01, peak: 1.0, phi: 0.15, h: 3,   g: 1.7, s0: 0 },
+  pandemicSevere: { a0: 0.1,  peak: 0.8, d50: 7,   res: 0.5,  h: 4,   g: 1.2 },
+  cyberOutage:    { a0: 0.04, peak: 0.8, d50: 5,   res: 0.3,  h: 2,   g: 1.2 },
+  paymentsOutage: { a0: 0.04, peak: 0.5, d50: 1.5, res: 0.1,  h: 1,   g: 1.2 },
+  aiFraud:        { a0: 0.25, peak: 1.0, d50: 4,   res: 0.5,  h: 2,   g: 1.0 },
+  aiFraudStrong:  { a0: 0.25, peak: 1.0, d50: 0.8, res: 0.35, h: 1,   g: 1.0, sizeAs: 'aiFraud' },
+  bankingCrisis:  { a0: 0.03, peak: 1.0, d50: 4,   res: 0.1,  h: 3,   g: 1.5 },
+  civilUnrest:    { a0: 0.02, peak: 1.0, d50: 8,   res: 0.1,  h: 6,   g: 1.5 },
+  greatPowerWar:  { a0: 0.02, peak: 1.0, d50: 4,   res: 0.2,  h: 3,   g: 1.7 },
 };
 const S = 2027, REF_L = 5, REF_FROM = 1.5;
 const leadOf = (yr) => yr + 0.5 - S;
@@ -256,10 +284,10 @@ const DEC = {
   1: ['Framework', 'Yearly risk = today\'s rate + state risk + transition risk, after Bostrom and Trammell and Aschenbrenner. You approved this.'],
   2: ['Transition risk fades, it does not vanish', 'When progress stops, transition risk halves every catch-up time. In the paper it vanishes at once.'],
   3: ['Power on speed', 'An explicit figure between 1 and 2 for each family of hazards, argued by the research as a judgment, and labelled as one. You approved this.'],
-  4: ['State risk', 'For each hazard, the lasting risk that AI adds on top of today\'s rate: the share of arrived capability that defences do not answer before superintelligence. For cyber the research should also test zero, and the case where AI leaves the lasting risk below today\'s because defenders gain more than attackers.'],
+  4: ['Offence and defence', 'Two curves per hazard. Offence follows the road. Defence runs in calendar years: the year by which half of the eventual defence is deployed, and the share it leaves uncovered before superintelligence. State risk is the uncovered part. Fraud follows the country\'s rules; cyber stays as four hazards. You approved this.'],
   5: ['Catch-up time', 'One per family, in calendar years. AI does not speed it up, because deployment is the bottleneck.'],
   6: ['Capability arrival', 'An S-curve for each hazard, fixed by two researched figures: the share already arrived today, and the point on the road where nine tenths has arrived. You approved the S-curve.'],
-  7: ['Transition risk already present', 'A researched share, per family, of today\'s rate that is transition risk from capability already arrived.'],
+  7: ['Risk already present', 'Not a separate figure. The arrival figures and the two existing rates imply what share of today\'s rate is already AI-driven; the research check rejects figures that imply more than 100%.'],
   8: ['Shape of the road', 'Progress accelerates smoothly; the second half of the road takes the last phase, 1.25 × (time left)^0.45 years, from the AI Futures runs. The other two shapes become switches when comparing scenarios.'],
   9: ['After superintelligence', 'Every hazard\'s whole rate falls to zero once superintelligence exists, in the worlds the list values (no existential catastrophe). This applies to all hazards, including those AI does not drive. You decided this.'],
   10: ['A worse world after a rush', 'Not built in.'],
@@ -270,16 +298,19 @@ const DEC = {
   15: ['What the date means', 'AI at least as good as top experts at virtually all cognitive tasks, in place of full labour automation. You decided this.'],
   16: ['The real page', 'Show the curve, with its finer controls and the existential curve behind an "adjust" control.'],
   17: ['Uncertainty in the hazards\' figures', 'The headline uses each figure\'s average; the sampled pass draws them.'],
-  18: ['Research plan', 'A new brief built on the freeze test. Per hazard: state share and the two arrival figures. Per family: catch-up time, power on speed, share of today\'s rate. Pilot on payments outage, banking crisis and severe pandemic, each independently checked; then one researcher per family.'],
+  18: ['Research plan', 'A new brief built on the freeze test and the offence-defence criteria. Per hazard: the two arrival figures, the year half the defence is deployed, and the share left uncovered. Per family: catch-up time and power on speed. Pilot on payments outage, banking crisis and severe pandemic, each independently checked; then one researcher per family.'],
   19: ['Old lead-time factors', 'Retire them from the engine; keep the files.'],
   20: ['Checking and committing', 'Tests for a smooth curve throughout and for yearly risk rising with speed; keep the ranking-reuse test; check the page in headless Chrome; commit each step; rebuild the site file uncommitted.'],
   21: ['Order of the four changes', 'Start this research, build the time-cost and discount-rate changes while it runs, then build this change, then the scenario comparison.'],
   22: ['When superintelligence arrives, and how fast it removes risk', 'The gap after top-expert AI follows the AI Futures runs: about 0.45 × (time left)^0.8 years. Half the risk is gone a researched number of years after that (placeholder: 1.5).'],
+  23: ['AI\'s help with natural hazards', 'Better forecasts and warnings lower the harm of storms, floods, heat and earthquakes, not their chance. A separate, later change to the harm side. You approved this.'],
+  24: ['Biology and nuclear weapons after superintelligence', 'Keep the rule that superintelligence removes the risk, by prevention, surveillance and deterrence where no defence blocks every attack. Show one sensitivity where removal takes longer for these hazards. You approved this.'],
+  25: ['Left out', 'Banking risk if AI progress stalls, and data-centre demand raising the chance of power cuts. You approved this.'],
 };
 
 // ---- State ----
-const st = { hz: 'pandemicSevere', yr: 2032, concern: 'mid', road: 'borrowed', spread: 'aif', ex: 'new', fz: 2030, shape: JSON.parse(JSON.stringify(SHAPE0)), dec: { 1: { c: 'approve' }, 3: { c: 'approve' }, 9: { c: 'approve' }, 15: { c: 'approve' } }, res: 1.5, stop: 0 };
-try { const s = JSON.parse(localStorage.getItem('tour2bDec') || 'null'); if (s && typeof s === 'object') st.dec = s; } catch (e) {}
+const st = { hz: 'pandemicSevere', yr: 2032, concern: 'mid', road: 'borrowed', spread: 'aif', ex: 'new', fz: 2030, shape: JSON.parse(JSON.stringify(SHAPE0)), dec: { 1: { c: 'approve' }, 3: { c: 'approve' }, 4: { c: 'approve' }, 9: { c: 'approve' }, 15: { c: 'approve' }, 23: { c: 'approve' }, 24: { c: 'approve' }, 25: { c: 'approve' } }, res: 1.5, stop: 0 };
+try { const s = JSON.parse(localStorage.getItem('tour2cDec') || 'null'); if (s && typeof s === 'object') st.dec = s; } catch (e) {}
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const val = (t) => t[st.concern];
 const rates = (hz) => { const r = D.hz[hz]; return { now: val(r.now), tr: val(r.tr), af: val(r.af) }; };
@@ -318,36 +349,39 @@ const DT = 1 / 24, UEND = 34, NSTEP = Math.round(UEND / DT);
 function simulate(p, L, kind, stopAt) {
   const c = road(kind, L, stopAt), lg = (x) => Math.log(x / (1 - x)), kk = (lg(0.9) - lg(p.a0)) / p.peak, mid = -lg(p.a0) / kk;
   const off = (x) => 1 / (1 + Math.exp(-kk * (x - mid))), k = Math.LN2 / p.h;
-  let o = off(0), B = Math.min(p.b0 || 0, o);
+  // What has arrived in the last few years and is not yet caught up with.
+  let o = off(0), B = Math.min(o, (p.a0 / 4) * p.h / Math.LN2);
   const o_ = [o], B_ = [B];
   for (let i = 1; i <= NSTEP; i++) { const o2 = off(c(i * DT)); B = B * Math.exp(-k * DT) + (o2 - o) * Math.exp(-k * DT / 2); o = o2; o_.push(o); B_.push(B); }
   const at = (arr) => (u) => { const x = clamp(u / DT, 0, NSTEP), i = Math.min(NSTEP - 1, Math.floor(x)); return arr[i] + (arr[i + 1] - arr[i]) * (x - i); };
   return { o: at(o_), B: at(B_), o0: o_[0], B0: B_[0] };
 }
-// State part and transition part of the shape. Transition risk is the unanswered
-// capability raised to the power on speed, measured against its usual size on the
-// reference road, so that the power changes nothing at the reference speed.
-const statePart = (p, s) => (u) => p.phi * (s.o(u) - s.o0);
-const transPart = (p, s, Bref) => (u) => (1 - p.phi) * Bref * (Math.pow(Math.max(s.B(u), 0) / Bref, p.g) - Math.pow(s.B0 / Bref, p.g));
-// Calibration on the reference road (top-expert AI in mid-2032): the usual unanswered
-// stock, the scale factor that reproduces the transition figure, and the unanswered
-// stock present today that accounts for the stated share of today's rate.
+// Defence in calendar years: the share of arrived attack capability that deployed
+// defences cover. It rises along an S-curve to its ceiling, 1 - res.
+const cover = (p) => { const w = Math.max(p.d50, 1) / 2.5; return (u) => (1 - p.res) / (1 + Math.exp(-(u - p.d50) / w)); };
+// The shape of AI-driven risk. The uncovered share of what has arrived counts in
+// full: that is state risk. The covered share counts only while defences are still
+// catching up with it: that is transition risk, raised to the power on speed and
+// measured against its usual size on the reference road.
+const lasting = (p, s) => { const D = cover(p); return (u) => (1 - D(u)) * s.o(u); };
+const shape = (p, s, Bref) => { const D = cover(p), st0 = lasting(p, s); return (u) => st0(u) + D(u) * Bref * Math.pow(Math.max(s.B(u), 0) / Bref, p.g); };
+// Calibration on the reference road (top-expert AI in mid-2032): the scale factor
+// that reproduces the transition figure, and the share of today's rate that the
+// figures imply is already AI-driven. That share cannot exceed 1.
 const CAL = new Map();
 function calib(hz, kind) {
   const key = hz + kind; if (CAL.has(key)) return CAL.get(key);
-  const q = st.shape[hz], { now, tr } = rates(hz), d = tr - now;
-  let b0 = 0, res = null;
-  for (let it = 0; it < 6; it++) {
-    const p = { ...q, b0 }, s = simulate(p, REF_L, kind);
-    let sb = 0, m = 0; for (let u = REF_FROM + DT / 2; u < REF_L; u += DT) { sb += s.B(u); m++; }
-    const Bref = sb / m; if (!(Bref > 1e-4)) { res = null; break; }
-    const sp = statePart(p, s), tp = transPart(p, s, Bref);
-    let sg = 0; for (let u = REF_FROM + DT / 2; u < REF_L; u += DT) sg += sp(u) + tp(u);
-    const avg = sg / m; if (!(avg > 0.02)) { res = null; break; }
-    const N = 1 / avg; res = { p, Bref, N };
-    const want = d > 0 && q.s0 > 0 ? Bref * Math.pow(q.s0 * now / (d * N * (1 - q.phi) * Bref), 1 / q.g) : 0;
-    b0 = Math.min(q.a0, want);
+  const p = st.shape[hz], { now, tr } = rates(hz), d = tr - now, s = simulate(p, REF_L, kind);
+  let sb = 0, m = 0; for (let u = REF_FROM + DT / 2; u < REF_L; u += DT) { sb += s.B(u); m++; }
+  const Bref = sb / m; let res = null;
+  if (Bref > 1e-4) {
+    const G = shape(p, s, Bref), G0 = G(0); let sg = 0; for (let u = REF_FROM + DT / 2; u < REF_L; u += DT) sg += G(u);
+    const rise = sg / m - G0;
+    if (rise > 0.02) { const N = 1 / rise, share0 = d * N * G0 / now; res = { p, Bref, N, G0, share0, ok: share0 <= 1 }; }
   }
+  // A hazard marked `sizeAs` takes its scale from another hazard's figures: the
+  // sizes were researched for that case, and here only the defence differs.
+  if (p.sizeAs) { const base = calib(p.sizeAs, kind); if (base) { const G0 = shape(p, s, base.Bref)(0), share0 = d * base.N * G0 / now; res = { p, Bref: base.Bref, N: base.N, G0, share0, ok: share0 <= 1 }; } else res = null; }
   CAL.set(key, res); return res;
 }
 // The rate path for one date of top-expert AI: the total, and today's rate plus state risk alone.
@@ -358,11 +392,11 @@ const remaining = (L) => (u) => { const Ua = L + asiGap(L); return u <= Ua ? 1 :
 function parts(hz, L, kind, stopAt) {
   const cal = calib(hz, kind); if (!cal) return null;
   const { p, Bref, N } = cal, { now, tr } = rates(hz), d = tr - now;
-  const s = simulate(p, L, kind, stopAt), sp = statePart(p, s), tp = transPart(p, s, Bref);
+  const s = simulate(p, L, kind, stopAt), G = shape(p, s, Bref), Ls = lasting(p, s), s0 = simulate(p, REF_L, kind), G0 = cal.G0, L0 = lasting(p, s0)(0);
   // Superintelligence arrives a while after top-expert AI and then removes all
   // risk: none at first, half after `st.res` years. A freeze before it prevents this.
   const Ua = L + asiGap(L), pull = (r, u) => (stopAt !== undefined && stopAt < Ua) || u <= Ua ? r : r * Math.pow(2, -Math.pow((u - Ua) / st.res, 2));
-  return { total: (u) => pull(Math.max(0, now + d * N * (sp(u) + tp(u))), u), state: (u) => pull(Math.max(0, now + d * N * sp(u)), u), N, sim: s };
+  return { total: (u) => pull(Math.max(0, now + d * N * (G(u) - G0)), u), state: (u) => pull(Math.max(0, now + d * N * (Ls(u) - L0)), u), N, sim: s, cover: cover(p), share0: cal.share0, ok: cal.ok };
 }
 const proposedRate = (hz, L, kind) => { const P = parts(hz, L, kind); return P ? P.total : null; };
 const Z10 = [-1.645, -1.036, -0.674, -0.385, -0.126, 0.126, 0.385, 0.674, 1.036, 1.645];
@@ -447,7 +481,7 @@ const reads = (id, items) => { document.getElementById(id).innerHTML = items.map
 const pts = (x) => (x >= 0 ? '+' : '−') + Math.abs(x * 100).toFixed(2) + ' pts';
 
 // ---- Rendering ----
-const FMT = { phi: (v) => v.toFixed(2), h: (v) => v.toFixed(1) + ' years', g: (v) => v.toFixed(2), a0: (v) => v.toFixed(2), peak: (v) => v.toFixed(2), s0: (v) => v.toFixed(2) };
+const FMT = { h: (v) => v.toFixed(1) + ' years', g: (v) => v.toFixed(2), a0: (v) => v.toFixed(2), peak: (v) => v.toFixed(2), d50: (v) => v.toFixed(1) + ' years', res: (v) => v.toFixed(2) };
 function render() {
   CAL.clear();
   const hz = st.hz, L = leadOf(st.yr), A = st.yr + 0.5, { now, tr } = rates(hz), p = st.shape[hz];
@@ -467,6 +501,7 @@ function render() {
   const sNow = { name: "Today's rate", color: col.n, dash: '2 4', width: 1.5, f: () => now };
   const sCur = { name: "Today's engine", color: col.s2, f: yearFn(cur) };
   document.querySelectorAll('.badshape').forEach((e) => e.remove());
+  if (P && !P.ok) document.querySelectorAll('section.stop.on .chart').forEach((e, i) => { if (!i) e.insertAdjacentHTML('beforebegin', `<div class="badshape"><p class="warn">These figures imply that ${Math.round(P.share0 * 100)}% of today's rate is already AI-driven, which is impossible. Too much is said to have arrived already, given how far the transition rate is above today's. Lower "already arrived today" at stop 6, or press Reset.</p></div>`); });
   if (!P) document.querySelectorAll('section.stop.on .chart').forEach((e) => e.insertAdjacentHTML('beforebegin', '<div class="badshape"><p class="warn">These figures contradict the existing transition rate: no scale factor exists. Move the sliders back or press Reset.</p></div>'));
 
   chart('c1', { title: `${NAMES[hz]}: yearly probability, for the middle date`, x0: S, x1: xEnd, band, vlines: vA, series: [sTot, sState, sNow] });
@@ -489,6 +524,11 @@ function render() {
   chart('c4a', { title: 'Share of the road covered', x0: S, x1: A, ymax: 1, fmt: (v) => v.toFixed(2), h: 200, band: A > 2032 ? band : null, series: kinds.map(([k, name, color, dash]) => ({ name, color, dash, width: k === st.road ? 3 : 1.75, f: yearFn(road(k, L)) })) });
   chart('c4b', { title: `${NAMES[hz]}: yearly probability under each road`, x0: S, x1: xEnd, band, vlines: vA, series: kinds.map(([k, name, color, dash]) => { const f = proposedRate(hz, L, k); return { name, color, dash, width: k === st.road ? 3 : 1.75, f: f ? yearFn(f) : zero }; }) });
 
+  reads('r5', [[P ? pct(Math.min(P.share0, 9.99), 0) + (P.ok ? '' : ' ⚠') : '–', "share of today's rate that these figures imply is already AI-driven"]]);
+  const cv = P ? P.cover : zero, off = P ? P.sim.o : zero;
+  chart('cOD', { title: `${NAMES[hz]}: offence and defence`, x0: S, x1: xEnd, ymax: 1, fmt: (v) => v.toFixed(2), h: 220, vlines: vA,
+    series: [{ name: 'Offence: attack capability arrived', color: col.s2, f: yearFn(off) }, { name: 'Defence: share of it covered', color: col.s3, f: yearFn(cv) }, { name: 'Uncovered (drives state risk)', color: col.s1, width: 3, f: (x) => (1 - cv(x - S)) * off(x - S) }] });
+  chart('cOD2', { title: `${NAMES[hz]}: yearly probability, for the middle date`, x0: S, x1: xEnd, band, vlines: vA, series: [sTot, sState, sNow] });
   chart('c5', { title: `${NAMES[hz]}: yearly probability, for the middle date`, x0: S, x1: xEnd, band, vlines: vA, series: [sTot, sState, sNow] });
 
   const Ua = L + asiGap(L);
@@ -506,7 +546,7 @@ function render() {
   const fan = leadsFor(L).map((l) => { const f = proposedRate(hz, l, st.road); return { color: col.n, width: 1, faint: true, f: f ? yearFn(f) : zero }; });
   chart('c8a', { title: `${NAMES[hz]}: ten dates from the curve, and their average`, x0: S, x1: xEnd, band, vlines: [{ x: A, label: 'middle date' }],
     series: fan.concat([{ name: 'Middle date alone', color: col.s3, dash: '5 4', f: yearFn(tot) }, { name: 'Average over the whole curve', color: col.s1, width: 3, f: whole ? yearFn(whole) : zero }]) });
-  const heavy = !drag && (st.stop === 7 || st.stop === 9);
+  const heavy = !drag && (st.stop === 8 || st.stop === 10);
   if (heavy) {
     const memo = (g) => { const m = {}; return (y) => (y in m ? m[y] : (m[y] = g(y))); }, byYear = (g) => (x) => g(Math.round(x));
     const sMid = memo((y) => { const f = proposedRate(hz, leadOf(y), st.road); return f ? shift5(f, now) : 0; });
@@ -518,12 +558,12 @@ function render() {
     sweep('c8b', [{ name: 'Middle date alone', color: col.s3, dash: '5 4', f: up(byYear(sMid)) }, { name: 'Whole curve', color: col.s1, width: 3, f: up(byYear(sWhole)) }, { name: "Today's engine", color: col.s2, f: up(byYear(sEngine)) }]);
     sweep('c10', [{ name: 'This model, whole curve', color: col.s1, width: 3, f: up(byYear(sWhole)) }, { name: "Today's engine", color: col.s2, f: up(byYear(sEngine)) }]);
   }
-  if (st.stop === 9) document.getElementById('t10').innerHTML = `<tr><th>Hazard</th><th>Today's rate</th><th>Today's engine</th><th>This model</th></tr>` + Object.keys(NAMES).map((h) => {
+  if (st.stop === 10) document.getElementById('t10').innerHTML = `<tr><th>Hazard</th><th>Today's rate</th><th>Today's engine</th><th>This model</th></tr>` + Object.keys(NAMES).map((h) => {
     const r = rates(h), f = curveRate(h, L, st.road);
     return `<tr><td>${NAMES[h]}</td><td>${pct(r.now)}</td><td>${pts(shift5(currentRate(h, L), r.now))}</td><td>${f ? pts(shift5(f, r.now)) : 'no valid figures'}</td></tr>`;
   }).join('');
 
-  if (st.stop === 9) { const ls = leadsFor(L); let keep = 0; for (const l of ls) { const g = remaining(l); for (let i = 0; i < 60; i++) keep += g((i + 0.5) / 12); } reads('r10', [[pct(keep / (60 * ls.length), 0), "share of the next five years' risk that remains for hazards AI does not drive"]]); }
+  if (st.stop === 10) { const ls = leadsFor(L); let keep = 0; for (const l of ls) { const g = remaining(l); for (let i = 0; i < 60; i++) keep += g((i + 0.5) / 12); } reads('r10', [[pct(keep / (60 * ls.length), 0), "share of the next five years' risk that remains for hazards AI does not drive"]]); }
   const pX = pExist(L), Fo = exCdf('old', L), Fn = exCdf('new', L);
   if (!st.x || (st.ex !== 'custom' && !st.xTouched)) st.x = { tot: Math.round(pX * 100) / 100, q10: A + 0.8, q50: A + 1.7, q90: A + 2.7 };
   st.x.q10 = Math.min(st.x.q10, st.x.q50 - 0.2); st.x.q90 = Math.max(st.x.q90, st.x.q50 + 0.2);
@@ -539,6 +579,7 @@ function render() {
   reads('r9', [[pct(pX, 0) + (own ? ' / ' + pct(pC, 0) : ''), 'total chance: the model' + (own ? ' / my own curve' : ', at this date and view')], [trio((Fq, Pq) => Pq * Fq(5)), 'of which inside the next five years: ' + who], [trio(surv), "share of an item's value that remains: " + who]]);
 
   for (const k of Object.keys(FMT)) { const i = document.getElementById('p_' + k); if (i) { i.value = p[k]; document.getElementById('p_' + k + '_v').textContent = FMT[k](+p[k]); } }
+  const r2 = document.getElementById('p_res_v2'); if (r2) { r2.textContent = FMT.res(+p.res); document.querySelectorAll('#p_res').forEach((e) => (e.value = p.res)); }
   document.getElementById('fz').value = st.fz; document.getElementById('fz_v').textContent = dateText(st.fz);
   writeOut();
 }
@@ -555,7 +596,7 @@ function writeOut() {
   const lines = Object.keys(DEC).map(Number).sort((a, b) => a - b).map((id) => { const d = st.dec[id] || {}; return `${id}. ${DEC[id][0]}: ${d.c || 'not marked'}${d.n ? ' — ' + d.n : ''}`; });
   document.getElementById('out').value = `Decisions (from the second tour)\n${lines.join('\n')}\n\nLeft selected: road = ${roadText}; top-expert AI curve = 10% by ${dateText(st.q10 || 0)}, 50% by ${dateText(st.yr + 0.5)}, 90% by ${dateText(st.q90 || 0)}; existential curve = ${exText}.`;
 }
-function saveDec() { try { localStorage.setItem('tour2bDec', JSON.stringify(st.dec)); } catch (e) {} writeOut(); }
+function saveDec() { try { localStorage.setItem('tour2cDec', JSON.stringify(st.dec)); } catch (e) {} writeOut(); }
 
 // ---- Wiring ----
 const stops = [...document.querySelectorAll('section.stop')], nav = document.getElementById('nav');
