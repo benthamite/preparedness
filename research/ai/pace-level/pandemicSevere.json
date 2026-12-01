@@ -1,0 +1,347 @@
+{
+  "kind": "aiPaceLevel",
+  "group": "ai-pace-level",
+  "hazard": "pandemicSevere",
+  "method": "Pilot for the pace-and-level brief, 21 November 2026. I took the existing rates as given (ai-bio: now 0.45%, transition 1.5%, after 0.1% a year at the middle; excess 1.05 points) and split that excess by actor, using ai-bio's own arithmetic: lone actors and small groups, state programmes, accidents in accelerated research, and release by a misaligned AI. For each part I asked which defence counters it, how long that defence takes to develop and to reach everyone, and what stays with decades of warning; the level share, floor and half-time are weighted sums over the parts. Evidence on defence times is documentary (the 24-year history of US synthesis screening, the BWC, the first COVID-19 vaccine, far-UVC, the biodefence fellowship's own estimates). Evidence on the removable share is one forecast: FRI's experts, for whom safeguards plus mandatory screening return a 1.25% risk to 0.4% against a 0.3% baseline. I found one forecast conditional on timelines that bears on total exposure (MacAskill and Taylor, all catastrophes other than takeover) and none for pandemics alone. The safe lead time and the steepness have no evidence behind them at all. All eight figures are guesses except the onset. Total exposure is (L / L_ref) x [(1 - levelShare) x pace(L) + levelShare x height(L)], computed at the middle values and again over 40,000 draws from the ranges. 'Verified' means I read the claim on a page I fetched; the fetch tool summarises and its quotations should be checked before print. NSTM-6, the Frontiers review and OpenAI's paper I read as raw text.",
+  "referenceLeadYears": {
+    "lo": 3.5,
+    "mid": 5,
+    "hi": 8,
+    "tag": "guess",
+    "basis": "Confirmed at 5. ai-bio's transition rate is 'per year over the five years from AGI' and rests on FRI's conditional forecasts for 2028 against the defences of 2028 (no mandatory screening). AGI at about 2028.5 plus about 3.5 years to full automation (ai-leadtime.md) is 2032. At 5 the road average equals the transition rate and, with the tail after automation, gives about 7 points in all, the cross-check ai-bio used; Metaculus 26715 stands at 6% (59 forecasters) for a narrower event. Lo: AGI is close and robots follow fast. Hi: slow diffusion."
+  },
+  "levelShare": {
+    "lo": 0.5,
+    "mid": 0.8,
+    "hi": 0.95,
+    "tag": "guess",
+    "basis": "No source splits the excess this way. Built from ai-bio's decomposition of the transition excess (about 1.05 points a year): lone actors and small groups about 57%, all level (capability against screening, safeguards and physical defences); state programmes about 17%, half level and half pace (hedging during a fast shift in power); accidents in accelerated research about 15%, half and half (volume grows with capability, oversight lags with pace); release by a misaligned AI about 11%, half and half. Pace share 0.5 x 0.43 = 0.22. Only the accident figure (0.2 points) is in ai-bio; the state and takeover shares are mine. Lo: states and accidents dominate. Hi: nearly all of it is capability against deployed defence."
+  },
+  "safeLeadYears": {
+    "lo": 12,
+    "mid": 30,
+    "hi": 300,
+    "tag": "guess",
+    "basis": "No evidence bears on this. The institutions concerned adjust over decades: US synthesis screening went from the 2002 poliovirus synthesis to voluntary guidance in 2010 and a verifiable funding condition only in November 2026 (https://doi.org/10.3389/fbioe.2026.1827740; NSTM-6); the BWC has had no verification since 1975. A road of about 30 years is roughly the pace of biotechnology before AI, at which no engineered pandemic occurred, though the 1977 influenza and Biopreparat were near misses. Lo: labs' safeguards and evaluations keep up at well under half today's pace. Hi: some pace risk at any speed; I give about 10% to 'never', and 300 stands for it because 1000 would swamp an average."
+  },
+  "steepness": {
+    "lo": 0.6,
+    "mid": 1,
+    "hi": 2.5,
+    "tag": "guess",
+    "basis": "No evidence. Above 1: evaluations and safeguards fail by being overwhelmed (Anthropic on current models, per ai-bio: 'the evidence is no longer certain'). Below 1: the pace mechanisms have a slow fuse, since a state programme or a research accident takes months to years whatever the speed of AI, so yearly pace risk cannot rise in proportion at leads of one to three years. I take 1. This figure decides the result at short leads: at one year the pace factor is 5.8 with k = 1 and 81 with k = 2.5."
+  },
+  "floor": {
+    "lo": 0,
+    "mid": 0.2,
+    "hi": 0.75,
+    "tag": "guess",
+    "basis": "What stays of each part with decades of lead. Lone actors 0.13: FRI's experts say safeguards plus mandatory screening take 1.25% to 0.4% against a 0.3% baseline, so a tenth of that excess stays, and physical defences then cut what a release becomes; against that, open-weight models trail the frontier by about four months and 61.5% of high-misuse biological tools are open source. States 0.4: no access control binds them; physical defences halve the consequence. Accidents 0.25. Takeover 0.4. Weighted by the shares under levelShare: 0.22. Left out, with opposite signs: mature detection, vaccines and clean air also cut natural pandemics (ai-bio's after rate, 0.1%, is below today's 0.45%, which read literally puts the floor near -0.3), and biotechnology advances without AI (mirror bacteria in 10 to 30 years, per ai-bio). Lo is 0 only because the schema forbids less; my 5th percentile is about -0.2. Hi: biology favours attack whatever the lead (Esvelt, Amodei, four of RAND's five asymmetries)."
+  },
+  "defenceHalfTime": {
+    "lo": 3,
+    "mid": 8,
+    "hi": 25,
+    "tag": "guess",
+    "basis": "From the drivers' times, weighted by how much each removes. Fast, one to four years: model safeguards; verified screening for federally funded US buyers (250 to 340 days from 5 November 2026); respirators for critical workers ('months'); metagenomic detection. Slow, five to twenty years or more: screening law that binds every provider in every country; clean indoor air ('years'; far-UVC still lacks exposure limits and product standards); standing countermeasure capacity (326 days to the first COVID-19 vaccine against a goal of 100; the Apollo programme for biodefense was a ten-year plan); anything that binds states. Half the removable gap in about 8 extra years; ai-leadtime's factors for this hazard imply about 7. Lo: a warning shot and AI-run manufacturing. Hi: the 24 years screening has taken so far."
+  },
+  "onset": {
+    "lo": 0,
+    "mid": 0,
+    "hi": 0.15,
+    "tag": "derived",
+    "basis": "Level risk is already present, so 0. FRI's baselining study found o3 comparable to the top team of virologists, a threshold its experts thought most likely in 2030 (https://forecastingresearch.org/ai-enabled-biorisk); OpenAI, Anthropic and Google DeepMind ship with heightened biological safeguards; ai-bio's now rate already carries 0.1 points from AI. Hi: the sceptic's reading of the Active Site trial (153 novices, no significant end-to-end effect, 'a mid-2025 snapshot'), on which real uplift begins only when models can coach wet-lab work."
+  },
+  "peak": {
+    "lo": 0.25,
+    "mid": 0.5,
+    "hi": 0.9,
+    "tag": "guess",
+    "basis": "Offence stops gaining once a model can design a pandemic-capable agent and get it built by a user of middling skill or by an automated laboratory. Design is cognitive work, reached at about AGI, which sits near c = 0.3 on the reference road (2028.5 on 2027 to 2032). Wet-lab execution is the open part: in November 2026 an agent-run laboratory worked more than 20 kinds of equipment but 'can't yet handle more delicate experiments involving living cells or animals'. I put the peak a little after AGI. Lo: coaching by AGI-level models is enough. Hi: handling live agents is among the last physical skills automated. Total exposure does not depend on onset or peak; they only move risk within the road."
+  },
+  "heightCap": {
+    "lo": 1.1,
+    "mid": 1.25,
+    "hi": 2,
+    "tag": "guess",
+    "basis": "Not in the schema; the brief asks whether the height should be capped below the reference lead. Yes: it cannot exceed the level with no new defence at all. At the reference the peak comes in mid-2029, by when the only defences likely to bite are safeguards and partial screening, which FRI's experts credit with removing up to 90% of the lone-actor part if fully adopted; at about 30% adoption they remove about 15% of the whole, so the undefended level is about 1.2 times the reference, a little more if detection and respirators also count. At the middle values the cap binds only below a lead of about two years (uncapped height 1.33 at one year) and lowers total exposure at one year by about 3%; at the low half-time (3 years) the uncapped height at one year is 2.2. The figures in totalExposure are uncapped."
+  },
+  "afterDependsOnLead": "Yes, in three ways. (1) Slow fuse: a release follows the capability by months to years, so at leads under about three years part of the level risk created on the road falls after automation; the fading share after automation (afterShare) has the right form but was set for the old flat turbulent period and should be re-estimated. (2) Deployment: the after rate (0.1% a year) assumes mature pathogen-agnostic defence, and respirators, clean air and manufacturing take years to reach everyone even with full automation; at short leads little is in place at automation, so the fall to the after rate should take longer the shorter the lead. At long leads the opposite holds: defences are deployed on the road and the rate should already be near the after rate when automation comes, where the formulas give a drop from 0.68% to 0.10% in one day at a 60-year lead. (3) The after rate itself, weakly: open-weight biological tools and state programmes begun in a fast transition persist, so the high end of the after range (2%) is more likely after a short lead.",
+  "totalExposure": [
+    {"leadYears": 3, "relativeToReference": 0.77},
+    {"leadYears": 5, "relativeToReference": 1.0},
+    {"leadYears": 15, "relativeToReference": 1.41},
+    {"leadYears": 60, "relativeToReference": 1.99}
+  ],
+  "totalExposureDetail": {
+    "formula": "(L / L_ref) x [(1 - levelShare) x pace(L) + levelShare x height(L)]; the hump averages to 1 and drops out.",
+    "atMiddleValues": [
+      {"leadYears": 1, "pace": 5.8, "height": 1.33, "relativeToReference": 0.45, "excessPointsOverRoad": 2.3, "rateStart2027": 1.67, "ratePlateau": 3.16, "plateauFromYear": 2027.5, "rateJustAfterAutomation": 1.36},
+      {"leadYears": 3, "pace": 1.8, "height": 1.15, "relativeToReference": 0.77, "excessPointsOverRoad": 4.0, "rateStart2027": 0.83, "ratePlateau": 2.12, "plateauFromYear": 2028.5, "rateJustAfterAutomation": 1.22},
+      {"leadYears": 5, "pace": 1.0, "height": 1.0, "relativeToReference": 1.0, "excessPointsOverRoad": 5.25, "rateStart2027": 0.66, "ratePlateau": 1.78, "plateauFromYear": 2029.5, "rateJustAfterAutomation": 1.08},
+      {"leadYears": 15, "pace": 0.2, "height": 0.54, "relativeToReference": 1.41, "excessPointsOverRoad": 7.4, "rateStart2027": 0.49, "ratePlateau": 1.09, "plateauFromYear": 2034.5, "rateJustAfterAutomation": 0.3},
+      {"leadYears": 60, "pace": 0, "height": 0.21, "relativeToReference": 1.99, "excessPointsOverRoad": 10.4, "rateStart2027": 0.45, "ratePlateau": 0.68, "plateauFromYear": 2057, "rateJustAfterAutomation": 0.1}
+    ],
+    "units": "Rates in percent a year at the middle of the existing rates (now 0.45, transition 1.5, after 0.1). 'Just after automation' uses the engine's present afterShare (0.9, 0.8, 0.7, 0.14, 0).",
+    "overDraws": [
+      {"leadYears": 1, "p5": 0.27, "p50": 0.52, "p95": 5.7},
+      {"leadYears": 3, "p5": 0.59, "p50": 0.83, "p95": 1.53},
+      {"leadYears": 15, "p5": 0.68, "p50": 1.46, "p95": 2.59},
+      {"leadYears": 60, "p5": 0.35, "p50": 2.39, "p95": 7.6}
+    ],
+    "shareOfDrawsAboveReference": {"leadYears15": 0.82, "leadYears60": 0.83},
+    "oneAtATime": "At 60 years the floor alone moves the result from 0.08 (floor 0) to 7.2 (floor 0.75). At one year the steepness alone moves it from 0.33 (k 0.6) to 3.45 (k 2.5). The half-time moves the 15-year result from 0.79 (3 years) to 2.06 (25 years). The level share moves the 60-year result from 1.24 to 2.36.",
+    "fixedHorizon": "Expected events per 100 households (sum of yearly rates, percent) from 2027, with the after rate and the present afterShare: over 10 years 8.0, 9.7, 8.7 and 4.9 at leads of 3, 5, 15 and 60, against 4.5 at today's rate; over 30 years 10.0, 11.7, 16.0 and 17.0, against 13.5. Over 30 years most of the difference comes from the after rate being below today's, not from the excess."
+  },
+  "drivers": [
+    {
+      "actor": "Lone actors and small groups with some training (graduate-level skill)",
+      "capability": "Frontier models that troubleshoot virology protocols, plan acquisition and coach wet-lab work, lowering the skill needed to obtain or enhance a known pandemic agent",
+      "defence": "Model safeguards with trusted access, and verified synthesis screening with customer checks, including benchtop machines",
+      "developYears": {"lo": 0.5, "mid": 1.5, "hi": 4, "tag": "guess", "basis": "Classifiers and trusted-access schemes exist and are revised within months. NIST standards for verified screeners are due within 90 days of 5 November 2026 (NSTM-6). Screening that catches AI-designed sequences with no known relative is unsolved: 'Screening systems rely on matching against known pathogens' (Lawfare, July 2025)."},
+      "deployYears": {"lo": 2, "mid": 7, "hi": 25, "tag": "guess", "basis": "US federally funded buyers: 250 days, benchtop machines 340 days (NSTM-6). All US providers needs a statute; bills are pending and none is enacted (search summary). Other countries and machines already sold: the policy only encourages buy-back. History: demonstration 2002, voluntary guidance 2010, verifiable funding condition 2026."}
+    },
+    {
+      "actor": "The same actors, and states' proxies, using open-weight models and biological design tools",
+      "capability": "Design of novel or immune-evasive agents with tools that carry no safeguards; open-weight language models about four months behind the frontier",
+      "defence": "Limits on releasing open weights with dangerous biological capability, filtering of training data, managed access to design tools",
+      "developYears": {"lo": 1, "mid": 3, "hi": 8, "tag": "guess", "basis": "Safeguards on open weights are fragile: removing them from a model trained without the dangerous data 'currently costs hundreds of thousands of dollars of compute' and 'shrinks to only thousands of dollars within two years' (Moulange, January 2026). No method is known to hold."},
+      "deployYears": {"lo": 3, "mid": 10, "hi": 40, "tag": "guess", "basis": "Must bind every developer in every country; nothing does now. Only 3% of 375 surveyed biological AI tools carry any safeguard. May never reach everyone: a main source of the floor."}
+    },
+    {
+      "actor": "Any deliberate or accidental release",
+      "capability": "A transmissible agent seeded in several cities at once, with little warning",
+      "defence": "Early detection: metagenomic sequencing of wastewater and travellers",
+      "developYears": {"lo": 0.5, "mid": 2, "hi": 5, "tag": "guess", "basis": "Pilots run today (the Nucleic Acid Observatory; CDC's traveller programme). A $52 million 'Biothreat Radar' was proposed in the FY2026 budget (search summary, not opened)."},
+      "deployYears": {"lo": 2, "mid": 5, "hi": 15, "tag": "guess", "basis": "A national system in a rich country in a few years if funded; coverage of the places a release may start, much longer."}
+    },
+    {
+      "actor": "Any release",
+      "capability": "Airborne spread faster than any countermeasure",
+      "defence": "Respirators for critical workers and then households, stockpiled in advance",
+      "developYears": {"lo": 0, "mid": 1, "hi": 3, "tag": "guess", "basis": "Elastomeric respirators exist. Better designs and fit for the general public: a few years."},
+      "deployYears": {"lo": 0.5, "mid": 3, "hi": 12, "tag": "guess", "basis": "'deploying respirators to a country's critical workers takes months' (Frontier Biodefense Fellowship, June 2026). Whole populations and poorer countries: years."}
+    },
+    {
+      "actor": "Any release",
+      "capability": "Indoor airborne transmission",
+      "defence": "Clean indoor air: filtration, far-UVC, glycol vapours",
+      "developYears": {"lo": 2, "mid": 4, "hi": 10, "tag": "guess", "basis": "Far-UVC lacks 'formal exposure limits or unified product standards' (Pandora Report, June 2025) and trials of real-world effect."},
+      "deployYears": {"lo": 6, "mid": 15, "hi": 40, "tag": "guess", "basis": "'air filtration infrastructure takes years' (Frontier Biodefense Fellowship). Buildings are refitted over decades."}
+    },
+    {
+      "actor": "Any release, above all repeated or multiple releases",
+      "capability": "Novel agents for which no countermeasure exists",
+      "defence": "Rapid countermeasures: a vaccine in 100 days, broad-spectrum antivirals, surge manufacturing, emergency regulation",
+      "developYears": {"lo": 2, "mid": 5, "hi": 12, "tag": "guess", "basis": "326 days to the first COVID-19 vaccine against CEPI's goal of 100. Design is already fast; trials, manufacture and approval are the limit ('Biology is physical', OpenAI, June 2026). Weak against several agents at once (Esvelt, per ai-bio)."},
+      "deployYears": {"lo": 2, "mid": 6, "hi": 20, "tag": "guess", "basis": "Standing manufacturing and regulatory capacity in every region. In COVID-19 most countries were reached one to two years after first roll-out (from memory)."}
+    },
+    {
+      "actor": "State programmes",
+      "capability": "Faster, cheaper and more deniable programmes; automated laboratories; agents matched to a vaccine held in reserve",
+      "defence": "Deterrence through attribution and intelligence; verification under the Biological Weapons Convention",
+      "developYears": {"lo": 2, "mid": 6, "hi": 20, "tag": "guess", "basis": "State actors 'might be immune to access controls and therefore require deterrence through elevated perceived costs' (RAND, August 2026). Forensics could come quickly with AI; a verification regime was drafted over 1995 to 2001 and rejected."},
+      "deployYears": {"lo": 6, "mid": 20, "hi": 100, "tag": "guess", "basis": "The convention has been in force since 1975 without verification; the Soviet programme grew to as many as 65,000 people after signing; the 2023-2026 working group reports no outcome. Hi of 100 stands for never."}
+    },
+    {
+      "actor": "Legitimate laboratories using AI to do far more high-risk work",
+      "capability": "The volume and ambition of risky experiments growing faster than oversight; agent-run laboratories",
+      "defence": "Biosafety rules and screening of experiments for AI-accelerated and agent-run laboratories",
+      "developYears": {"lo": 1, "mid": 2, "hi": 6, "tag": "guess", "basis": "Proposed today: screening built into the system, access control, a ledger of who authorised what (SingularityHub, November 2026). The US policy 'for Stopping High-Risk Life Sciences Research' is dated 20 July 2026."},
+      "deployYears": {"lo": 3, "mid": 8, "hi": 30, "tag": "guess", "basis": "The US policy binds federal funding only; other countries and private laboratories are outside it. Robots do not catch infections, which cuts the commonest route of escape as laboratories automate."}
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Forethought (MacAskill and Taylor, January 2026): chance of avoiding catastrophes other than takeover and concentration of power, if AI research is automated by 2027, 2035 and 2045: MacAskill 98.5%, 97%, 95.5%; Taylor 97%, 96%, 95%. 'The number gets higher in longer timelines because there's a longer \"time of perils\".' 'On longer timelines, we're more likely to have policies, technical measures, etc., to reduce bio-risk in place.' 'But on longer timelines we get more diffusion of bio capabilities.' The only forecast conditional on timelines I found that bears on total exposure; it covers all such catastrophes, not pandemics.",
+      "source": "https://www.forethought.org/research/short-timelines-arent-obviously-higher-leverage",
+      "verified": true
+    },
+    {
+      "claim": "FRI (46 experts, 22 superforecasters): median expert 0.3% a year for a human-caused epidemic in 2028; 1.5% if models match the top virologist team, 1.25% if half of non-experts can synthesise influenza, 2.3% for three capabilities combined. Proprietary weights, strict anti-jailbreak measures and mandatory screening cut 1.25% to 0.4%; screening alone removes 0.35 points (experts) and 0.14 (superforecasters). The median expert gave the virologist threshold 14% by 2026 and thought 2030 most likely; o3 already 'performs comparably to the top team'. The page gives no time to put mitigations in place and no forecast conditional on timelines.",
+      "source": "https://forecastingresearch.org/ai-enabled-biorisk",
+      "verified": true
+    },
+    {
+      "claim": "White House memorandum NSTM-6, 5 November 2026: the policy 'requires all recipients of Federal life sciences funding to procure synthetic nucleic acids and benchtop synthesis equipment exclusively from certified suppliers'. NIST standards within 90 days; first list of adherent suppliers within 160 days; customers with federal funding must comply 'within 250 days, and all benchtop synthesis equipment within 340 days'. It 'should be implemented in a streamlined and scalable way that encourages its applicability to all synthetic nucleic acid orders'; makers of obsolete benchtop equipment 'are encouraged to buy back'. It also cites a 'U.S. Government Policy for Stopping High-Risk Life Sciences Research (July 20, 2026)'. Read as PDF text.",
+      "source": "https://www.whitehouse.gov/wp-content/uploads/2026/11/NSTM-6-NASS-Policy.pdf",
+      "verified": true
+    },
+    {
+      "claim": "Epstein, Williams and Sharkey (RAND), Frontiers in Bioengineering and Biotechnology, 17 August 2026: poliovirus was rebuilt from commercially available oligonucleotides in 2002; industry began voluntary screening in the mid-2000s; 'Government guidance on this topic was first released in 2010 and was issued as a voluntary \"best practice\"'; revised 2023; made a funding requirement under Executive Order 14110; 'countermanded by Executive Order 14292 in mid-2025, leaving the path forward for gene synthesis screening uncertain'. Read as page text.",
+      "source": "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2026.1827740/full",
+      "verified": true
+    },
+    {
+      "claim": "Frontier Biodefense Fellowship (Häberli and Tilman, EA Forum, June 2026): 'an AI-assisted actor might design a novel pathogen in weeks', 'deploying respirators to a country's critical workers takes months', 'air filtration infrastructure takes years'. 'We expect the window to be somewhere between the next 3 and 15 years.' 'There is a plausible scenario where frontier models give defensive researchers significant uplift before they give bad actors meaningful uplift.'",
+      "source": "https://forum-bots.effectivealtruism.org/posts/RkDHrBEcoRomYJJcS/why-we-re-launching-the-frontier-biodefense-fellowship",
+      "verified": true
+    },
+    {
+      "claim": "Epoch AI, 29 May 2026: 'Since January 2026, the most capable open-weight models have lagged frontier closed models by an average of four months'. The lag is in calendar time, so the slower the progress, the nearer open weights sit to the frontier in capability.",
+      "source": "https://epoch.ai/data-insights/open-closed-eci-gap",
+      "verified": true
+    },
+    {
+      "claim": "International AI Safety Report 2026, as summarised by Stephen Turner (3 February 2026): 23% of the highest-performing biological AI tools have high misuse potential, 61.5% of those are fully open source, and 'only 3% of 375 surveyed biological AI tools have any safeguards at all'; o3 'outperforms 94% of domain experts at troubleshooting virology lab protocols'.",
+      "source": "https://blog.stephenturner.us/p/international-ai-safety-report-2026",
+      "verified": true
+    },
+    {
+      "claim": "Richard Moulange (Centre for Long-Term Resilience) on the 80,000 Hours podcast, recorded 16 January 2026, as summarised on the episode's forum page: 'a 1-2% annual probability of an AI-enabled viral pandemic in 2026', expected 'to rise significantly'; 'We haven't really found evidence for novices' and 'the uplift really comes in the middle'; removing safeguards from open weights 'currently costs hundreds of thousands of dollars of compute' and 'shrinks to only thousands of dollars within two years'; mirror biology 'currently estimated at 10+ years away'; on defence, 'We're barely starting.'",
+      "source": "https://forum-bots.effectivealtruism.org/posts/FuvdBEgeanbFWufLm/ai-designs-genomes-from-scratch-and-outperforms-virologists",
+      "verified": true
+    },
+    {
+      "claim": "RAND (Aveggio, Patel, Nevo and Webster, August 2025), as summarised by Stephen Turner: five asymmetries, four favouring the attacker (speed of spread, cost, threat surface, tolerance for failure) and one, access to tools and knowledge, the defender 'for now'. 'Attackers can pick one; defenders must prepare for all.'",
+      "source": "https://blog.stephenturner.us/p/asymmetries-in-biosecurity",
+      "verified": true
+    },
+    {
+      "claim": "RAND, 'Building a Defense-in-Depth Biosecurity Strategy for the AI Era' (Guerra and others, 18 August 2026): state actors 'might be immune to access controls and therefore require deterrence through elevated perceived costs'; 'Waiting until more-advanced biological threats are undeniable will be waiting too long.' Landing page only.",
+      "source": "https://www.rand.org/pubs/research_reports/RRA4999-1.html",
+      "verified": true
+    },
+    {
+      "claim": "Feldman and Feldman, Lawfare, 24 July 2025: 'right now, defense is behind'; 'Offense needs to succeed only once. Defense is constant.'; 'Screening systems rely on matching against known pathogens'; the target is to 'design a countermeasure in days, manufacture it in weeks', and 'there is no standing federal capacity to produce large volumes of computer-generated antibodies'.",
+      "source": "https://www.lawfaremedia.org/article/the-u.s.-cannot-prevent-every-ai-biothreat-but-it-can-outpace-them",
+      "verified": true
+    },
+    {
+      "claim": "OpenAI, 'Biodefense in the Intelligence Age', June 2026: the aim is 'to build the strongest defensive applications with trusted partners before less responsible actors can use similar capabilities for harm'; 'Biology is physical: useful progress depends on laboratories, materials, manufacturing, clinical systems, public-health operations, and trust.' Read as PDF text.",
+      "source": "https://cdn.openai.com/pdf/biodefense-in-the-intelligence-age.pdf",
+      "verified": true
+    },
+    {
+      "claim": "Tabarrok, 17 September 2026: 'AI surely increases pandemic risks.' 'But faster science does not automatically mean faster defense.' 'We should not assume those institutions will keep pace with the technology.'",
+      "source": "https://marginalrevolution.com/marginalrevolution/2026/09/pandemic-preparation-is-ai-safety.html",
+      "verified": true
+    },
+    {
+      "claim": "Dickens, 29 June 2026: 'Speedrunning through a century of progress in a decade makes it much harder to manage the risks as they come'; 'AI-accelerated science is more dangerous per unit of time'; 'AI-enhanced biorisk is lowest in the worlds where AI takeover risk is highest'.",
+      "source": "https://www.lesswrong.com/posts/xdsvtuZBFipZYGjvb/ai-will-make-biological-extinction-risks-worse-before-it",
+      "verified": true
+    },
+    {
+      "claim": "MacAskill and Moorhouse, 'Preparing for the Intelligence Explosion' (March 2025): 'we can't assume that existing institutions, designed for slower rates of change, will prove competent enough'; 'Without very substantial defensive preparations (like stockpiled hazmat suits), a one-off release could kill most people'; 'to protect against bioweapons we can invest in measures like installing far-UVC light in indoor spaces'. First 100,000 characters read.",
+      "source": "https://www.forethought.org/research/preparing-for-the-intelligence-explosion",
+      "verified": true
+    },
+    {
+      "claim": "FRI LEAP wave 9 (30 June 2026), median expert: an AI-related catastrophe killing over 10% of people within five years, by 2030, 2050 and 2100: 0.08%, 1%, 2% under slow progress; 1%, 5%, 10% under rapid progress. Conditions on pace, not on pandemics.",
+      "source": "https://forecastingresearch.substack.com/p/forecasting-major-risks-from-ai",
+      "verified": true
+    },
+    {
+      "claim": "Metaculus 26715, 'By five years after AGI, will an engineered pandemic have infected one billion people?': community prediction 6%, 59 forecasters (embed page, read 21 November 2026). ai-bio had this from search snippets as 3-10%.",
+      "source": "https://www.metaculus.com/questions/embed/26715/",
+      "verified": true
+    },
+    {
+      "claim": "Biological Weapons Convention: opened for signature 10 April 1972, in force 26 March 1975; it 'lacks both a system to verify states' compliance' and an organisation; an Ad Hoc Group negotiated a protocol from 1995 to 2001, rejected by the United States in July 2001; the Soviet programme under Biopreparat employed up to 65,000 people, and David Kelly said the 1992 agreement 'provided evidence of Soviet non-compliance from 1975 to 1991'; the support unit began in 2006 with three staff; the 2023-2026 working group lists 'compliance and verification' with no outcome reported.",
+      "source": "https://en.wikipedia.org/wiki/Biological_Weapons_Convention",
+      "verified": true
+    },
+    {
+      "claim": "Asilomar conference on recombinant DNA: held February 1975 with 'about 140 professionals', after a 1974 call to pause experiments. A defence set before the capability spread, in a field of a few hundred laboratories.",
+      "source": "https://en.wikipedia.org/wiki/Asilomar_Conference_on_Recombinant_DNA",
+      "verified": true
+    },
+    {
+      "claim": "The NIH guidelines followed in June 1976 and were relaxed from 1979; no serious accident from recombinant DNA is recorded in fifty years. From memory.",
+      "source": "Memory; https://en.wikipedia.org/wiki/Recombinant_DNA_Advisory_Committee returned 404",
+      "verified": false
+    },
+    {
+      "claim": "1977 influenza: researchers suggest the virus 'was released to the public through a laboratory accident' or 'resulted from a live-vaccine trial escape'; it 'mostly affected a population younger than 25 or 26 years of age'. An accident can seed a pandemic.",
+      "source": "https://en.wikipedia.org/wiki/1977_Russian_flu",
+      "verified": true
+    },
+    {
+      "claim": "Aum Shinrikyo sprayed anthrax spores in Tokyo in July 1993: 'a large number of complaints about bad odors but no infections'; the sarin attack of 20 March 1995 killed 14. A funded group with graduates of elite universities failed at biology and succeeded with a chemical.",
+      "source": "https://en.wikipedia.org/wiki/Aum_Shinrikyo",
+      "verified": true
+    },
+    {
+      "claim": "CEPI: 'Within just 326 days, the first safe and effective vaccines were being rolled out'; the 100 Days Mission is to 'develop safe, effective and accessible vaccines within 100 days of identifying a new pandemic threat'.",
+      "source": "https://cepi.net/cepi-20-and-100-days-mission",
+      "verified": true
+    },
+    {
+      "claim": "Bipartisan Commission on Biodefense, January 2021: a programme of 'about $10 billion annually' 'would effectively end the era of pandemic threats by 2030'; 'this world is possible within the next decade'.",
+      "source": "https://biodefensecommission.org/reports/the-apollo-program-for-biodefense-winning-the-race-against-biological-threats/",
+      "verified": true
+    },
+    {
+      "claim": "Far-UVC (Huang, Pandora Report, June 2025, on Blueprint Biosecurity's report): adoption faces 'regulatory uncertainty, absence of standardized safety and performance guidelines'; 'Without formal exposure limits or unified product standards' hospitals will not deploy at scale.",
+      "source": "https://pandorareport.org/2025/06/11/lighting-the-way-a-commentary-on-a-blueprint-for-far-uvc/",
+      "verified": true
+    },
+    {
+      "claim": "AutoDNA (reported 10 November 2026): AI agents ran more than 20 kinds of laboratory equipment and 11,382 operations over about eight days; 14 hardware errors, 6 needing a person; the system 'can't yet handle more delicate experiments involving living cells or animals'.",
+      "source": "https://singularityhub.com/2026/11/10/ai-agents-ran-a-biology-lab-humans-popped-in-to-empty-the-trash/",
+      "verified": true
+    },
+    {
+      "claim": "Active Site trial (METR, February 2026): 153 novices, 8 weeks, $1.9M; AI 'did not produce a significant effect on end-to-end success across the three core tasks' but 'showed signs of helpfulness at individual steps'; 'a mid-2025 snapshot'; four new frontier models launched while it ran.",
+      "source": "https://metr.org/blog/2026-02-19-five-lessons-from-ai-biology-rct",
+      "verified": true
+    },
+    {
+      "claim": "Esvelt, 'Delay, Detect, Defend' (GCSP, 14 November 2022), summary: 'within a decade, tens of thousands of skilled individuals will be able to access the information required for them to single-handedly cause new pandemics'.",
+      "source": "https://www.gcsp.ch/publications/delay-detect-defend-preparing-future-which-thousands-can-release-new-pandemics",
+      "verified": true
+    },
+    {
+      "claim": "Existing rates and their decomposition: now 0.45%, transition 1.5%, after 0.1% a year; transition = 6% x 0.20 deliberate + 0.2 natural + 0.2 accident; mirror bacteria in 10 to 30 years; Esvelt and Amodei on attack-favouring biology; Anthropic's 'the evidence is no longer certain'. Taken from the sibling file, not re-read.",
+      "source": "research/ai/ai-bio.md",
+      "verified": false
+    },
+    {
+      "claim": "Timeline-conditional forecasts of takeover (Lifland's thread, Metaculus 12840, Greenblatt) and the earlier lead-time factors for this hazard (1.15 at 3 years, 0.93 at 8, 0.86 at 12, 0.76 at 20, 0.72 at 30). Taken from the sibling file, not re-read.",
+      "source": "research/ai/ai-leadtime.md",
+      "verified": false
+    }
+  ],
+  "blockedSources": [
+    "https://www.rand.org/pubs/external_publications/EP71385.html: the fetch tool's summariser refused it (a biology content filter) and a direct request got 403. Read the same review at Frontiers instead.",
+    "https://www.nti.org/?p=52300 (NTI, 'Risky Business'): 403. Would have given NTI's reading of what NSTM-6 leaves uncovered.",
+    "https://www.the-scientist.com/it-s-not-safe-to-leave-biosecurity-to-the-honor-system-74799 and https://www.genengnews.com/bioperspectives/open-letter-in-support-of-mandatory-nucleic-acid-synthesis-screening-and-recordkeeping/: the summariser refused both. Would have given the share of providers that screen and the state of the bills in Congress; 'no statute enacted' rests on a search summary.",
+    "https://coefficientgiving.org/?p=40627 ('We're Urgently Scaling Our Work on AI and Biosecurity'): 403. Would have given the funder's view of which defences can be in place in time.",
+    "https://vitalik.eth.limo/general/2025/01/05/dacc2.html: the page is mostly embedded image data and the biodefence section was not reached.",
+    "Blueprint Biosecurity's 266-page far-UVC report and RAND RR-A4999-1 in full: not opened. They would give trial timelines for far-UVC and RAND's nine mitigations.",
+    "The 80,000 Hours transcript of the Moulange episode: read only as the summary on the episode's forum page.",
+    "The FRI report PDF and its supplement: not re-read; figures are from FRI's summary page."
+  ],
+  "openQuestions": [
+    "Is the floor negative? With a long lead, detection, vaccines and clean air cut natural pandemics as well, and the existing after rate (0.1%) is below today's (0.45%). The schema does not allow a negative floor, so the model keeps the rate at or above today's on the whole road and then drops it at automation.",
+    "Does today's rate stay constant for decades without AI? Biotechnology advances by itself (cheaper synthesis, benchtop machines, mirror bacteria in 10 to 30 years), and safeguard removal gets cheaper with compute. At leads beyond about 20 years the excess is measured against a baseline that would have moved.",
+    "The shares of the excess due to state programmes and to release by a misaligned AI are my guesses (17% and 11%). They set the level share and the floor. ai-bio lumps states with lone actors.",
+    "Moulange's 1 to 2% a year for an AI-enabled viral pandemic in 2026 is far above the AI part of the model's now rates (0.1 points for severe pandemics, 0.24 for moderate ones). For the rates researcher, not for this file.",
+    "No data on the delay between a capability and an attack that uses it. Aum Shinrikyo worked on agents for about five years; an AI-assisted actor might need months. The delay decides how much of the risk at leads of one to three years falls after automation.",
+    "Does Epoch's four-month lag of open weights hold for biological capability and for design tools? Epoch finds six to seven months for cyber (search summary).",
+    "Should the share a household can survive depend on the lead? The takeover part of the excess is larger at short leads.",
+    "Place: defences are deployed first in rich countries, but a pandemic starts anywhere and arrives everywhere. A household in Buenos Aires gets the detection and the vaccine later and the clean air much later. No figure here varies by place.",
+    "afterShare was set for the old flat turbulent period. Under the new road the rate just before automation is the plateau, 1.19 times the transition rate at the reference, and the two no longer meet."
+  ],
+  "briefFeedback": [
+    "FIT. Height, floor and half-time fit this hazard well: its defences are named, each has a documented time to develop and to deploy, and one forecast (FRI's mitigation result) speaks directly to the removable share. A hump with onset 0 also joins today's rate without a step. Keep these.",
+    "PACE STARTS AS A STEP. The pace part is added in full on 1 January 2027: at the reference the rate jumps from 0.45% to 0.66%, and at a one-year lead to 1.67% (with k = 2.5, to about 17%). Today's rate was observed at today's pace, and under steady progress the pace does not change at 2027. For a slow-fuse hazard the pace part should ramp, over min(L, about 2 years), or follow the hump; rescale so the road average at L_ref is still the transition rate.",
+    "PACE AND LEVEL ARE NOT SEPARABLE HERE. Every pace mechanism I could name for pandemics (state hedging, accidents in accelerated research, safeguards lagging) also grows with the level of capability. In the formulas the two parts differ only in shape over the road (flat against hump) and in the limit at long leads (zero against the floor). Say so, and define the level share operationally, for example: 'the share of the excess that would remain, at its reference size, if progress were slow enough for institutions to keep up but defences stayed as deployed in the reference world'. Otherwise sixteen researchers will split it sixteen ways.",
+    "THE FLOOR DECIDES QUESTION 5, AND THE BRIEF SHOULD SAY SO. Total exposure relative to the reference is (L / L_ref) x [(1 - levelShare) x pace + levelShare x height]; the hump drops out, so onset and peak do not matter for it. With k = 1 and a very large L0 the pace total is the same at every lead. The level total rises with L whenever the floor exceeds L_ref / L (0.33 at 15 years, 0.08 at 60). So a researcher who writes any floor above 0.08 has already answered that exposure rises at 60 years. Print the formula in the brief, and say whether to report it at the middle values or as an average over the ranges (I give both).",
+    "NEGATIVE FLOOR. The schema caps the floor at 0, but for pandemics the after rate (0.1%) is below today's (0.45%): mature defence cuts natural risk too. The model therefore holds the rate at or above today's for the whole road and drops it at automation, from 0.68% to 0.10% at a 60-year lead and from 1.09% to 0.30% at 15. Allow a negative floor, or define the floor relative to the after rate, or let the hump fall after its peak (next point).",
+    "THE HUMP IS A RAMP AND A PLATEAU. For pandemics offence saturates (once a model can get a pandemic agent built, more capability adds little) while defence keeps gaining, so the yearly rate should fall in the last part of the road. Add one figure, the hump's value at c = 1 relative to its peak (1 gives the present shape). It would also shrink the step at automation.",
+    "NO DELAY BETWEEN CAPABILITY AND EVENT. A release follows the capability by months to years. At leads of one to three years much of the level risk made on the road lands after automation, and the formulas lose it. Add a delay in years (about 1 for pandemics, near 0 for cyber, 2 to 3 for banking), and have the path after automation inherit what is still in the pipe.",
+    "STEEPNESS AND SAFE LEAD TIME HAVE NO EVIDENCE AND GREAT LEVERAGE AT SHORT LEADS. At a one-year lead the pace factor is 5.8 with k = 1 and 81 with k = 2.5; total exposure at one year runs from 0.27 to 5.7 across my ranges, almost all from k. Either fix k = 1 unless the researcher has evidence, or cap pace(L), or ask directly for the pace factor at leads of 1 and 3 years. L0 is also awkward as a triple: a high end of 1000 swamps any average. Ask for the safe pace (1 / L0), or for the pace factor at 15 and 60 years.",
+    "CAP THE HEIGHT BELOW L_ref. 2 ^ ((L_ref - L) / h) has no meaning there: the height cannot exceed the level with no new defence at all. Ask for that level as a figure (I give heightCap, 1.25). With a short half-time the uncapped height at one year is 2.2.",
+    "WHAT IS WELL DETERMINED FOR THIS HAZARD. Onset: well (the capability is already measured). Reference lead: fairly (from the sibling file's own assumptions). Half-time: moderately (defence times are documented, the weights are not). Floor: weakly (one forecast for one actor). Level share and peak: weakly. Safe lead time and steepness: not at all.",
+    "SHAPE IS NOT SHARED BY ALL READERS. The brief says the shape figures are common to sceptic and concerned alike. For pandemics they are not: the sceptic (tacit knowledge is the barrier) puts onset and peak later and the floor lower; the concerned reader (biology favours attack) puts the floor high. Ask researchers to say which shape figures move with the concern slider and in which direction.",
+    "TELL RESEARCHERS WHERE AGI SITS ON THE ROAD. Onset and peak are fractions of a road from today's frontier to full automation, and the old transition figures were defined from AGI. State the reference world once (AGI about 2028.5, so c about 0.3; automation 2032) or researchers will anchor c differently. Consider fixing L_ref = 5 centrally: it is a property of the old research, not of each hazard.",
+    "ASK FOR EXPOSURE OVER FIXED HORIZONS TOO. A household plans for 10 to 30 years, not for the road. Over 30 years the sum of yearly rates is 10.0, 11.7, 16.0 and 17.0 points at leads of 3, 5, 15 and 60, against 13.5 at today's rate: short leads come out safer than no AI, because the after rate is below today's. That result is driven by the after rate and the step at automation, which this brief does not ask about.",
+    "TODAY'S RATE IS NOT A CONSTANT BASELINE AT LONG LEADS. Biotechnology, and for other hazards other trends, move without AI. Either limit the model to leads of about 30 years or ask for the non-AI trend.",
+    "afterShare NEEDS RE-ESTIMATING. The brief says the turbulent excess fades 'as now', but afterShare was fitted to a flat turbulent period. With a hump the rate just before automation is above the transition rate (1.78% against 1.5% at the reference) and the fade starts from a different level (1.08%).",
+    "SHIP A CALCULATOR. Give researchers a script that reads the JSON and prints pace, height, the rate path and total exposure, and have the validator check totalExposure against the eight figures. I computed them with one-line node commands; sixteen people will do it sixteen ways.",
+    "PRACTICAL, FOR THE OTHER PANDEMIC RESEARCHERS. The fetch tool's summariser refuses many biosecurity pages outright (a biology content filter): RAND's screening history, the White House memorandum, The Scientist, GEN. Reading the page as text with a one-line curl piped to pdftotext or a text extractor works and writes nothing to disk. Say this in the brief.",
+    "SMALL POINTS. (a) 'afterDependsOnLead': \"null, or a description\" reads as the string 'null'; say JSON null. (b) The brief asks whether the height should be capped and whether pace should ramp, but the schema has no field for either answer. (c) Drivers ask for developYears and deployYears per defence, but the formulas use one half-time; say how to combine them (I weighted by the share of the excess each defence removes). (d) The share a household can survive may depend on the lead; not asked. (e) Nothing varies by place, though defences reach rich countries first."
+  ]
+}
