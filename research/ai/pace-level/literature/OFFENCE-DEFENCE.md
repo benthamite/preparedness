@@ -33,22 +33,22 @@ weapons.
 
 **3. The assumption holds for some hazards and fails for others.**
 
-| Hazard | AI's lasting effect before superintelligence | Why |
-|---|---|---|
-| Payments outage | Rises, then falls below today's rate on roads over about 4 years | Few operators, regulators, same skill both sides |
-| Retail and ordinary firms' systems | Rises, then settles above today's | Long tail of firms that patch late |
-| Communications outage | Rises | Old network equipment, weak regulation |
-| Cyber blackout | Rises to the end, from a low base | Thousands of utilities; a quarter of flaws have no patch |
-| Pandemic, deliberate | Rises to the end | Design is cheap, defence is physical |
-| Fraud, strong central rules | Flat or falling | Singapore's losses fell about 18% in 2025; UK impersonation losses fell 12% |
-| Fraud, scattered rules | Rises, no peak | US losses rose 25% |
-| Banking crisis | Rises | Debt-financed AI boom, faster runs |
-| Civil unrest | Rises, years after displacement | Slow adjustment |
-| Great-power war | Mixed early, rises in the last phase | Cheap drones favour defence now; power shifts late |
-| Nuclear war | Rises | Accident risk now; fear for arsenals' survival late |
-| Storms, floods, heat, earthquakes | Lowers the harm, not the chance | Better forecasts and warnings |
-| Wildfire, seasonal illness | Lowers the chance slightly | Detection |
-| Ordinary power cuts | Rises now, falls late | Data-centre load now; better maintenance later |
+| Hazard                             | AI's lasting effect before superintelligence                     | Why                                                                         |
+|------------------------------------|------------------------------------------------------------------|-----------------------------------------------------------------------------|
+| Payments outage                    | Rises, then falls below today's rate on roads over about 4 years | Few operators, regulators, same skill both sides                            |
+| Retail and ordinary firms' systems | Rises, then settles above today's                                | Long tail of firms that patch late                                          |
+| Communications outage              | Rises                                                            | Old network equipment, weak regulation                                      |
+| Cyber blackout                     | Rises to the end, from a low base                                | Thousands of utilities; a quarter of flaws have no patch                    |
+| Pandemic, deliberate               | Rises to the end                                                 | Design is cheap, defence is physical                                        |
+| Fraud, strong central rules        | Flat or falling                                                  | Singapore's losses fell about 18% in 2025; UK impersonation losses fell 12% |
+| Fraud, scattered rules             | Rises, no peak                                                   | US losses rose 25%                                                          |
+| Banking crisis                     | Rises                                                            | Debt-financed AI boom, faster runs                                          |
+| Civil unrest                       | Rises, years after displacement                                  | Slow adjustment                                                             |
+| Great-power war                    | Mixed early, rises in the last phase                             | Cheap drones favour defence now; power shifts late                          |
+| Nuclear war                        | Rises                                                            | Accident risk now; fear for arsenals' survival late                         |
+| Storms, floods, heat, earthquakes  | Lowers the harm, not the chance                                  | Better forecasts and warnings                                               |
+| Wildfire, seasonal illness         | Lowers the chance slightly                                       | Detection                                                                   |
+| Ordinary power cuts                | Rises now, falls late                                            | Data-centre load now; better maintenance later                              |
 
 **4. What separates the cases.** In the data, the deciding factor is whether
 defenders are few and central or many and scattered: Singapore against the

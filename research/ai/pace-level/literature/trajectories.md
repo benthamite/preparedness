@@ -34,7 +34,7 @@ Compiled 29 November 2026. "Read: yes" means I opened the page or PDF and saw th
 ### Epoch GATE (2025)
 - URLs: https://epoch.ai/gate ; https://arxiv.org/html/2503.04941v2 ; https://epoch.ai/gradient-updates/ai-and-explosive-growth-redux . Read: yes.
 - Equation 13: share of tasks automated is piecewise log-linear in effective compute: flat at the initial share (about 10%) below `T/10^ΔFLOP`, rising linearly in log compute to 1 at T, then 1. Defaults: T = 1e36.5 (range 1e33 to 1e41, from Cotra 2020); FLOP gap fraction 0.55 (0.4 to 0.8), justified by "a decade involves 5 OOMs compute scaling".
-- No robotics or diffusion in the model; the authors call its default 2027 growth figure "extremely unlikely".
+- Growth exceeds 20% a year at about 30% of tasks automated. The authors call the default 2027 growth figure "extremely unlikely". No robotics or diffusion in the model.
 
 ### Korinek & Suh, "Scenarios for the Transition to AGI" (2024)
 - URL: https://arxiv.org/abs/2403.12107 . Read: yes (PDF, section 3.1).
@@ -61,13 +61,15 @@ Compiled 29 November 2026. "Read: yes" means I opened the page or PDF and saw th
 - After AI R&D is fully automated: ~60% chance of compressing more than 3 years of AI progress into 1 year, ~20% for more than 10 years. Each software doubling takes `2^(p(1/r − 1))` times the previous one; r median 1.2 (0.4 to 3.6), p 0.3, initial speed-up 8× (2 to 32).
 - Before that point: "AI progress will likely speed up as we approach ASARA."
 - Three loops in order of lag: software (months), chip technology, chip production (years).
+- "A century's worth of technological progress in a decade seems likely."
 - Bearing on shape: back-loaded. The pace over the last stretch is several times the pace before it.
 
 ### Other
 - Cotra's biological anchors (https://www.cold-takes.com/forecasting-transformative-ai-the-biological-anchors-method-in-a-nutshell/). Read: yes. A milestone date only (~50% by 2055 in the original); no intermediate capability path. Davidson and GATE are its path extensions.
 - Epoch Direct Approach (https://epoch.ai/blog/direct-approach-interactive-model). Read: yes. Median 2029; milestone only.
 - Erdil & Besiroglu (https://arxiv.org/abs/2309.11690). Read: yes (PDF). No path form. Constraints would still permit explosive growth "if the transition to full automation took 20 years or less"; "delays on the order of 30-40 years seem like the slowest that takeoff could end up being."
-- Trammell & Korinek survey (https://philiptrammell.com/static/economic_growth_under_transformative_ai.pdf). Read: yes (PDF, searched). No form for the automation path.
+- Trammell & Korinek survey (https://philiptrammell.com/static/economic_growth_under_transformative_ai.pdf). Read: yes (PDF, searched). No functional form for the automation path.
+- Epoch, "Challenges in predicting AI automation" (https://epoch.ai/publications/challenges-in-predicting-ai-automation). Read: yes. Task-exposure measures barely agree (one explains 8% of another's variance); no method yet says when a given task is automated.
 
 ## 2. Stretch the whole path, or a fixed final phase?
 
@@ -81,12 +83,12 @@ Sizes of the gap:
 - AI 2027 scenario (https://ai-2027.com/race, read: yes): a million robots a month by end of 2028; "Humans realize that they are obsolete" in 2029. About 2 years from superhuman coder to physical automation.
 - Lifland, Dec 2025: coding automation to superintelligence in under 1 year, 30%; under 3 years, 60%.
 - SAR to TED-AI: 4 to 13 months across the project's forecasters (https://www.lesswrong.com/posts/8wEAJtLRA3YtaQDxj/, read: yes).
-- Kokotajlo (https://80000hours.org/podcast/episodes/daniel-kokotajlo-ai-2027-updates-china-robot-economy/, read: partial): industrial conversion "maybe like five times faster" than wartime mobilisation.
+- Kokotajlo (https://80000hours.org/podcast/episodes/daniel-kokotajlo-ai-2027-updates-china-robot-economy/, read: partial): industrial conversion "maybe like five times faster" than wartime mobilisation; "it takes a whole year in AI 2027".
 - Forethought, industrial explosion (https://www.forethought.org/research/the-industrial-explosion, read: yes): starts after the intelligence explosion and is slower at first; first robot doubling time about a year; once humanoid robots are perfected "it will take years before we produce millions."
 - Cotra against Lee (Asterisk, April 2026, https://asteriskmag.com/issues/14/how-long-until-ai-doesn-t-need-humans, read: yes): self-sufficient AI "more likely than not within 10 years" (Cotra); median 50 years, under 10% within 20 (Lee).
 - AI Impacts 2023 survey (https://wiki.aiimpacts.org/ai_timelines/predictions_of_human-level_ai_timelines/ai_timeline_surveys/2023_expert_survey_on_progress_in_ai, read: yes): 50% for human-level machine intelligence by 2047, for full automation of labour by 2116. A 69-year gap (my subtraction), partly a framing effect.
 - Anthropic, "What work can robots do" (Sept 2026, https://www.anthropic.com/research/what-work-can-robots-do, read: yes): robots are cost-competitive for 0.3% of job tasks; at the historical 3% yearly price decline, half of physical work is not reached until 2085; in the fast scenario, 2050.
-- Forecasting Research Institute panel, wave 8 (June 2026, https://forecastingresearch.substack.com/p/leap-wave-8-ai-timelines, read: yes): 8-hour METR tasks by 2030; AGI (non-physical) conditional median 2050.
+- Forecasting Research Institute panel, wave 8 (June 2026, https://forecastingresearch.substack.com/p/leap-wave-8-ai-timelines, read: yes): 8-hour METR tasks by 2030; AGI (non-physical only) conditional median 2050.
 - Erdil (https://epochai.substack.com/p/the-case-for-multi-decade-ai-timelines, read: yes): ~20 years to full automation of remote work. Narayanan & Kapoor (https://knightcolumbia.org/content/ai-as-normal-technology, read: partial): "Diffusion occurs over decades, not years."
 
 *Inference*:
@@ -122,14 +124,14 @@ Sizes of the gap:
 
 ## 4. What to copy, and the cost
 
-| Change | Source | New figures |
-|---|---|---|
-| Keep c linear in log capability; cite Korinek & Suh's T-year form as precedent | Korinek & Suh; Davidson; GATE | 0 |
-| Shape `c = 1 − (1 − τ)^β`, β = 1 central, range 0.6 to 1.2, one draw shared by all hazards | Korinek & Suh's β; Forethought and AI Futures for back-loading | 1 global |
-| Final phase G ≈ 3 years fixed, compressed for short leads; the earlier part stretches | Davidson, crunch-time update, AI 2027 | 0 if G = T |
-| Allow negative onsets, or start the road in 2024 | Labs' threshold decisions, AISI | 0 |
-| Printed check: implied pace against METR's measured pace | METR | 0 |
-| Optional permanent tail ω (mixed form) for "the last tasks take decades" | Korinek & Suh; Jones & Tonetti | 1 global; skip by default |
+| Change                                                                                     | Source                                                         | New figures               |
+|--------------------------------------------------------------------------------------------|----------------------------------------------------------------|---------------------------|
+| Keep c linear in log capability; cite Korinek & Suh's T-year form as precedent             | Korinek & Suh; Davidson; GATE                                  | 0                         |
+| Shape `c = 1 − (1 − τ)^β`, β = 1 central, range 0.6 to 1.2, one draw shared by all hazards | Korinek & Suh's β; Forethought and AI Futures for back-loading | 1 global                  |
+| Final phase G ≈ 3 years fixed, compressed for short leads; the earlier part stretches      | Davidson, crunch-time update, AI 2027                          | 0 if G = T                |
+| Allow negative onsets, or start the road in 2024                                           | Labs' threshold decisions, AISI                                | 0                         |
+| Printed check: implied pace against METR's measured pace                                   | METR                                                           | 0                         |
+| Optional permanent tail ω (mixed form) for "the last tasks take decades"                   | Korinek & Suh; Jones & Tonetti                                 | 1 global; skip by default |
 
 Not worth copying: Davidson's full model, GATE and the AI Futures model need a milestone in compute or time-horizon units, not a date, and 16 to 50+ parameters. Aghion-Jones-Jones's exponential approach has no date of full automation.
 
@@ -140,10 +142,12 @@ Open tension: recommendation 3 (fixed final phase) makes long roads back-loaded,
 - Davidson's full report: https://www.openphilanthropy.org/research/what-a-compute-centric-framework-says-about-takeoff-speeds/ (redirects to coefficientgiving.org, 403). Claims taken from the author's summary post.
 - https://takeoffspeeds.com/ and https://www.aifuturesmodel.com/ : interactive pages; no outputs rendered. No median durations between the AI Futures milestones were verified.
 - GATE's year-by-year default path (playground only).
+- NBER page for Korinek & Suh showed the abstract only; the arXiv PDF was read instead.
 - DeepMind Frontier Safety Framework: blog page opened, no threshold definitions on it; the technical report was not opened.
 - Anthropic RSP PDF (v3.4) and the Mythos Preview system card: not opened; only the policy's changelog page and the Glasswing page.
 - OpenAI system cards for GPT-5.3-Codex, GPT-5.4 and GPT-5.6 (cyber and bio "High" ratings): search snippets only.
 - Forecasting Research Institute's virology result (matched April 2025; experts expected 2030): snippet only.
 - Epoch Capabilities Index breakpoint (April 2024, about 8 to 15 points a year): snippet only; the related "Have AI capabilities accelerated?" post was read.
+- "METR time horizons: now 10×/year" (https://www.lesswrong.com/posts/EYb2K9acKfyG2bome/) was read (2024 to 2025 models double every ~3.5 months; the author expects a slowdown in 2026 to 2027), but it is commentary, not METR.
 - Nordhaus, "Are we approaching an economic singularity?": not opened.
 - AXRP 50 and the 80,000 Hours Kokotajlo episode: first 100,000 characters only.

@@ -53,10 +53,10 @@ I wrote that the power on speed "never makes an early arrival worse in total".
 The reviewer showed this false for payments, and the extended test confirms it:
 
 | Added risk over all years, percentage-point-years | 2029 | 2055 |
-|---|---|---|
-| Severe pandemic, power 2 | 6.9 | 17.5 |
-| Payments outage, power 1 | 16.7 | 15.2 |
-| Payments outage, power 2 | 19.0 | 7.8 |
+|---------------------------------------------------|------|------|
+| Severe pandemic, power 2                          | 6.9  | 17.5 |
+| Payments outage, power 1                          | 16.7 | 15.2 |
+| Payments outage, power 2                          | 19.0 | 7.8  |
 
 Where little risk is permanent (payments), arriving sooner is worse in total,
 and more so at a higher power. Where much of it is permanent until
@@ -74,13 +74,13 @@ five years falls after the risk is gone.
 
 Two ways to reconcile them, both tested:
 
-| | Match the five-year average, including the fall | Match the rate up to superintelligence |
-|---|---|---|
-| Severe pandemic, highest yearly rate, date mid-2029 | 2.3% | 1.6% |
-| Payments outage, same | 8.5% | 4.1% |
-| Five-year change, pandemic, middle date 2029 | 0.92 | 0.55 |
-| Today's engine, same | 1.02 | 1.02 |
-| Cases with no valid size, of 111 | 3 (concerned fraud) | 1 |
+|                                                     | Match the five-year average, including the fall | Match the rate up to superintelligence |
+|-----------------------------------------------------|-------------------------------------------------|----------------------------------------|
+| Severe pandemic, highest yearly rate, date mid-2029 | 2.3%                                            | 1.6%                                   |
+| Payments outage, same                               | 8.5%                                            | 4.1%                                   |
+| Five-year change, pandemic, middle date 2029        | 0.92                                            | 0.55                                   |
+| Today's engine, same                                | 1.02                                            | 1.02                                   |
+| Cases with no valid size, of 111                    | 3 (concerned fraud)                             | 1                                      |
 
 The first keeps the research's total and concentrates it before
 superintelligence, so rates there run two to three times the research's figure.
@@ -110,13 +110,13 @@ has not been measured, because that needs the engine.
 
 Assumptions that are not hazard figures matter as much or more:
 
-| Assumption | Five-year change, pandemic, middle date 2029 |
-|---|---|
-| Base | 0.92 |
-| Research's AGI is top-expert AI, against two years before | 1.37 to 0.78 |
-| Share of progress before the last phase 0.3, against 0.7 | 0.82 to 0.99 |
-| Risk half gone 0.5 years after superintelligence, against 4 | 1.06 to 0.81 |
-| Superintelligence gap halved, against doubled | 1.00 to 0.79 |
+| Assumption                                                  | Five-year change, pandemic, middle date 2029 |
+|-------------------------------------------------------------|----------------------------------------------|
+| Base                                                        | 0.92                                         |
+| Research's AGI is top-expert AI, against two years before   | 1.37 to 0.78                                 |
+| Share of progress before the last phase 0.3, against 0.7    | 0.82 to 0.99                                 |
+| Risk half gone 0.5 years after superintelligence, against 4 | 1.06 to 0.81                                 |
+| Superintelligence gap halved, against doubled               | 1.00 to 0.79                                 |
 
 ## Consequences the owner should know
 
